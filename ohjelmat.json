@@ -1,0 +1,4496 @@
+{
+ "versio": 15,
+ "paivitetty": "2026-12-24",
+ "muutos": "Uutta: ruokaviikko Viikko-sivulla ja kehityskuvat Kehitys-sivulla.",
+ "tyypit": {
+  "palaava": {
+   "nimi": "Palaan liikkumaan",
+   "kuvaus": "Pitkä tauko tai en ole juuri liikkunut",
+   "suositus": "paluu"
+  },
+  "aloitteleva": {
+   "nimi": "Aloittelen salia",
+   "kuvaus": "Voimatreeniä takana alle puoli vuotta",
+   "suositus": "koko"
+  },
+  "kuntoileva": {
+   "nimi": "Kuntoilen säännöllisesti",
+   "kuvaus": "Treenannut yli puoli vuotta, 2–4 kertaa viikossa",
+   "suositus": "jako2"
+  },
+  "kokenut": {
+   "nimi": "Olen kokenut treenaaja",
+   "kuvaus": "Treenannut vuosia, 4–5 kertaa viikossa",
+   "suositus": "jako4"
+  }
+ },
+ "ohjelmat": {
+  "paluu": {
+   "nimi": "Paluu liikkumaan",
+   "kuvaus": "Lyhyt kotitreeni ja kevyttä liikkumista",
+   "sopii": "Pitkän tauon jälkeen",
+   "jako": 1,
+   "osumat": 1,
+   "min": 2,
+   "max": 2,
+   "viikot": 8,
+   "treenit": {
+    "koti": [
+     "paluu"
+    ]
+   },
+   "lisat": {
+    "koti": [
+     "paluu_lyhyt",
+     "paluu_seisten"
+    ]
+   },
+   "kunto": {
+    "tapa": "Liiku omaa tahtia. Voit jakaa ajan kahteen osaan.",
+    "tavat": [
+     "Kävely",
+     "Sauvakävely",
+     "Kuntopyörä",
+     "Vesijuoksu tai uinti"
+    ],
+    "kertoja": {
+     "2": 3
+    },
+    "minuutit": [
+     15,
+     15,
+     18,
+     20,
+     22,
+     25,
+     28,
+     30
+    ]
+   },
+   "alku": {
+    "viikot": 2,
+    "max": 1,
+    "t": [
+     5,
+     8
+    ]
+   }
+  },
+  "koko": {
+   "nimi": "1-jakoinen: koko keho",
+   "kuvaus": "Kaikki lihasryhmät joka kerralla",
+   "sopii": "Aloittelijalle ja kiireiselle",
+   "jako": 1,
+   "osumat": 1,
+   "min": 2,
+   "max": 3,
+   "viikot": 8,
+   "treenit": {
+    "sali": [
+     "koko_a",
+     "koko_b"
+    ],
+    "koti": [
+     "kkoko_a",
+     "kkoko_b"
+    ]
+   },
+   "lisat": {
+    "sali": [
+     "pika",
+     "laite"
+    ],
+    "koti": [
+     "kpika",
+     "kilman"
+    ]
+   },
+   "kunto": {
+    "tapa": "Valitse laji, joka tuntuu hyvältä.",
+    "tavat": [
+     "Reipas kävely",
+     "Juoksu",
+     "Pyöräily",
+     "Soutulaite",
+     "Crosstrainer",
+     "Uinti",
+     "Hiihto"
+    ],
+    "kertoja": {
+     "2": 2,
+     "3": 2,
+     "4": 1,
+     "5": 1
+    },
+    "minuutit": [
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30
+    ]
+   },
+   "alku": {
+    "viikot": 2,
+    "max": 2
+   }
+  },
+  "jako2": {
+   "nimi": "2-jakoinen: ylä ja ala",
+   "kuvaus": "Ylävartalo ja alavartalo eri päivinä",
+   "sopii": "Säännölliselle kuntoilijalle",
+   "jako": 2,
+   "osumat": 1,
+   "min": 4,
+   "max": 4,
+   "viikot": 8,
+   "treenit": {
+    "sali": [
+     "yla",
+     "ala"
+    ],
+    "koti": [
+     "kyla",
+     "kala"
+    ]
+   },
+   "lisat": {
+    "sali": [
+     "pika",
+     "laite"
+    ],
+    "koti": [
+     "kpika",
+     "kilman"
+    ]
+   },
+   "kunto": {
+    "tapa": "Valitse laji, joka tuntuu hyvältä.",
+    "tavat": [
+     "Reipas kävely",
+     "Juoksu",
+     "Pyöräily",
+     "Soutulaite",
+     "Crosstrainer",
+     "Uinti",
+     "Hiihto"
+    ],
+    "kertoja": {
+     "2": 2,
+     "3": 2,
+     "4": 1,
+     "5": 1
+    },
+    "minuutit": [
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30
+    ]
+   }
+  },
+  "jako3": {
+   "nimi": "3-jakoinen: työntö, veto, jalat",
+   "kuvaus": "Kolme erilaista treeniä",
+   "sopii": "Salilla jo tottuneelle",
+   "jako": 3,
+   "osumat": 1,
+   "min": 4,
+   "max": 5,
+   "viikot": 8,
+   "treenit": {
+    "sali": [
+     "tyonto",
+     "veto",
+     "jalat"
+    ]
+   },
+   "lisat": {
+    "sali": [
+     "pika",
+     "laite"
+    ]
+   },
+   "kunto": {
+    "tapa": "Valitse laji, joka tuntuu hyvältä.",
+    "tavat": [
+     "Reipas kävely",
+     "Juoksu",
+     "Pyöräily",
+     "Soutulaite",
+     "Crosstrainer",
+     "Uinti",
+     "Hiihto"
+    ],
+    "kertoja": {
+     "2": 2,
+     "3": 2,
+     "4": 1,
+     "5": 1
+    },
+    "minuutit": [
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30
+    ]
+   }
+  },
+  "jako4": {
+   "nimi": "4-jakoinen: ylä ja ala, A ja B",
+   "kuvaus": "Raskaampi ja toistopainotteinen päivä",
+   "sopii": "Kokeneelle, neljä päivää viikossa",
+   "jako": 4,
+   "osumat": 2,
+   "min": 4,
+   "max": 4,
+   "viikot": 8,
+   "treenit": {
+    "sali": [
+     "yla_a",
+     "ala_a",
+     "yla_b",
+     "ala_b"
+    ]
+   },
+   "lisat": {
+    "sali": [
+     "pika",
+     "laite"
+    ]
+   },
+   "kunto": {
+    "tapa": "Valitse laji, joka tuntuu hyvältä.",
+    "tavat": [
+     "Reipas kävely",
+     "Juoksu",
+     "Pyöräily",
+     "Soutulaite",
+     "Crosstrainer",
+     "Uinti",
+     "Hiihto"
+    ],
+    "kertoja": {
+     "2": 2,
+     "3": 2,
+     "4": 1,
+     "5": 1
+    },
+    "minuutit": [
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30
+    ]
+   }
+  },
+  "jako5": {
+   "nimi": "5-jakoinen: työntö, veto, jalat, ylä, ala",
+   "kuvaus": "Viisi eri treeniä viikossa",
+   "sopii": "Kokeneelle, viisi päivää viikossa",
+   "jako": 5,
+   "osumat": 2,
+   "min": 5,
+   "max": 5,
+   "viikot": 8,
+   "treenit": {
+    "sali": [
+     "tyonto",
+     "veto",
+     "jalat",
+     "yla",
+     "ala"
+    ]
+   },
+   "lisat": {
+    "sali": [
+     "pika",
+     "laite"
+    ]
+   },
+   "kunto": {
+    "tapa": "Valitse laji, joka tuntuu hyvältä.",
+    "tavat": [
+     "Reipas kävely",
+     "Juoksu",
+     "Pyöräily",
+     "Soutulaite",
+     "Crosstrainer",
+     "Uinti",
+     "Hiihto"
+    ],
+    "kertoja": {
+     "2": 2,
+     "3": 2,
+     "4": 1,
+     "5": 1
+    },
+    "minuutit": [
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30
+    ]
+   }
+  }
+ },
+ "treenit": {
+  "paluu": {
+   "nimi": "Kotitreeni",
+   "kuvaus": "Koko keho kevyesti",
+   "liikkeet": [
+    {
+     "l": "tuoliltanousu",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "seinapunnerrus",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "lantionnosto",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "reppusoutu",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "lintukoira",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 45
+    }
+   ]
+  },
+  "paluu_lyhyt": {
+   "nimi": "Lyhyt treeni",
+   "kuvaus": "Kolme liikettä",
+   "liikkeet": [
+    {
+     "l": "tuoliltanousu",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "seinapunnerrus",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "lantionnosto",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60
+    }
+   ]
+  },
+  "paluu_seisten": {
+   "nimi": "Ilman lattialle menoa",
+   "kuvaus": "Tuolin ja seinän avulla",
+   "liikkeet": [
+    {
+     "l": "tuoliltanousu",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "seinapunnerrus",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "reppusoutu",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "pohjenousu",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 45
+    }
+   ]
+  },
+  "koko_a": {
+   "nimi": "Koko keho A",
+   "kuvaus": "Laitteilla, helppo oppia",
+   "liikkeet": [
+    {
+     "l": "jalkaprassi",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "rintaprassi",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "alasoutu",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "reisikoukistus",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "lankku",
+     "s": 2,
+     "t": [
+      20,
+      45
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "hauiskaanto",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true,
+     "min": 60
+    },
+    {
+     "l": "pohjeprassi",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true,
+     "min": 60
+    }
+   ]
+  },
+  "koko_b": {
+   "nimi": "Koko keho B",
+   "kuvaus": "Laitteilla ja käsipainolla",
+   "liikkeet": [
+    {
+     "l": "maljakyykky",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "rintaprassi",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "ylatalja",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "reisikoukistus",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "hartiaprassi",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75,
+     "lisa": true
+    },
+    {
+     "l": "kuollutotokka",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "ojentajatalja",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true,
+     "min": 60
+    },
+    {
+     "l": "vipunosto",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true,
+     "min": 60
+    }
+   ]
+  },
+  "kkoko_a": {
+   "nimi": "Koko keho A",
+   "kuvaus": "Repulla tai käsipainoilla",
+   "liikkeet": [
+    {
+     "l": "maljakyykky",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "poytapunnerrus",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "reppusoutu",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "lantionnosto",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "lankku",
+     "s": 2,
+     "t": [
+      20,
+      45
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "hauiskaanto",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true,
+     "min": 60
+    },
+    {
+     "l": "vipunosto",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true,
+     "min": 60
+    }
+   ]
+  },
+  "kkoko_b": {
+   "nimi": "Koko keho B",
+   "kuvaus": "Repulla tai käsipainoilla",
+   "liikkeet": [
+    {
+     "l": "romanialainen",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "poytapunnerrus",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "reppusoutu",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "askelkyykky",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "pystypunnerrus",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75,
+     "lisa": true
+    },
+    {
+     "l": "kuollutotokka",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "pohjenousu",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true,
+     "min": 60
+    }
+   ]
+  },
+  "yla": {
+   "nimi": "Ylävartalo",
+   "kuvaus": "Rinta, selkä, hartiat ja kädet",
+   "liikkeet": [
+    {
+     "l": "penkkipunnerrus",
+     "s": 3,
+     "t": [
+      6,
+      10
+     ],
+     "lepo": 120
+    },
+    {
+     "l": "rintaprassi",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "alasoutu",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "hartiaprassi",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "ylatalja",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "hauiskaanto",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "ojentajatalja",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "takaolkapaa",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true,
+     "min": 60
+    },
+    {
+     "l": "vipunosto",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true,
+     "min": 60
+    }
+   ]
+  },
+  "ala": {
+   "nimi": "Alavartalo",
+   "kuvaus": "Jalat, pakarat ja keskivartalo",
+   "liikkeet": [
+    {
+     "l": "takakyykky",
+     "s": 3,
+     "t": [
+      6,
+      10
+     ],
+     "lepo": 120
+    },
+    {
+     "l": "romanialainen",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 120
+    },
+    {
+     "l": "polvenojennus",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "reisikoukistus",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "pohjeprassi",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "lankku",
+     "s": 2,
+     "t": [
+      20,
+      45
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "vatsarutistus",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true,
+     "min": 60
+    }
+   ]
+  },
+  "kyla": {
+   "nimi": "Ylävartalo",
+   "kuvaus": "Rinta, selkä, hartiat ja kädet",
+   "liikkeet": [
+    {
+     "l": "punnerrus",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "poytapunnerrus",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "reppusoutu",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "pystypunnerrus",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "kuminaylaveto",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "hauiskaanto",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "ojentajakp",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "kvipu",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true,
+     "min": 60
+    },
+    {
+     "l": "vipunosto",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true,
+     "min": 60
+    }
+   ]
+  },
+  "kala": {
+   "nimi": "Alavartalo",
+   "kuvaus": "Jalat, pakarat ja keskivartalo",
+   "liikkeet": [
+    {
+     "l": "maljakyykky",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "romanialainen",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "askelkyykky",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "lantionnosto1",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "pohjenousu",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 45,
+     "lisa": true
+    },
+    {
+     "l": "kuollutotokka",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "vatsarutistus",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true,
+     "min": 60
+    }
+   ]
+  },
+  "tyonto": {
+   "nimi": "Työntävät",
+   "kuvaus": "Rinta, hartiat ja ojentajat",
+   "liikkeet": [
+    {
+     "l": "penkkipunnerrus",
+     "s": 3,
+     "t": [
+      6,
+      10
+     ],
+     "lepo": 120
+    },
+    {
+     "l": "hartiaprassi",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "vinopenkki",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "vipunosto",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "ojentajatalja",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    }
+   ]
+  },
+  "veto": {
+   "nimi": "Vetävät",
+   "kuvaus": "Selkä, takaolkapäät ja hauikset",
+   "liikkeet": [
+    {
+     "l": "ylatalja",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "alasoutu",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "takaolkapaa",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "hauiskaanto",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "vasarakaanto",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    }
+   ]
+  },
+  "jalat": {
+   "nimi": "Jalat",
+   "kuvaus": "Reidet, pakarat ja pohkeet",
+   "liikkeet": [
+    {
+     "l": "takakyykky",
+     "s": 3,
+     "t": [
+      6,
+      10
+     ],
+     "lepo": 120
+    },
+    {
+     "l": "romanialainen",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 120
+    },
+    {
+     "l": "jalkaprassi",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "reisikoukistus",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "pohjeprassi",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "vatsarutistus",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    }
+   ]
+  },
+  "yla_a": {
+   "nimi": "Ylävartalo A",
+   "kuvaus": "Raskaampi päivä",
+   "liikkeet": [
+    {
+     "l": "penkkipunnerrus",
+     "s": 4,
+     "t": [
+      5,
+      8
+     ],
+     "lepo": 150
+    },
+    {
+     "l": "kulmasoutu",
+     "s": 4,
+     "t": [
+      6,
+      8
+     ],
+     "lepo": 120
+    },
+    {
+     "l": "pystypunnerrus",
+     "s": 3,
+     "t": [
+      6,
+      10
+     ],
+     "lepo": 120
+    },
+    {
+     "l": "ylatalja",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "hauiskaanto",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "ojentajatalja",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    }
+   ]
+  },
+  "ala_a": {
+   "nimi": "Alavartalo A",
+   "kuvaus": "Raskaampi päivä",
+   "liikkeet": [
+    {
+     "l": "takakyykky",
+     "s": 4,
+     "t": [
+      5,
+      8
+     ],
+     "lepo": 150
+    },
+    {
+     "l": "romanialainen",
+     "s": 3,
+     "t": [
+      6,
+      10
+     ],
+     "lepo": 120
+    },
+    {
+     "l": "polvenojennus",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "pohjeprassi",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "lankku",
+     "s": 2,
+     "t": [
+      20,
+      45
+     ],
+     "lepo": 60,
+     "lisa": true
+    }
+   ]
+  },
+  "yla_b": {
+   "nimi": "Ylävartalo B",
+   "kuvaus": "Enemmän toistoja",
+   "liikkeet": [
+    {
+     "l": "vinopenkki",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "alasoutu",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "ristitalja",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "takaolkapaa",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "vasarakaanto",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "ojentajakp",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "vipunosto",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true,
+     "min": 60
+    }
+   ]
+  },
+  "ala_b": {
+   "nimi": "Alavartalo B",
+   "kuvaus": "Enemmän toistoja",
+   "liikkeet": [
+    {
+     "l": "maastaveto",
+     "s": 3,
+     "t": [
+      5,
+      8
+     ],
+     "lepo": 150
+    },
+    {
+     "l": "jalkaprassi",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "askelkyykky",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "reisikoukistus",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "pohjeprassi",
+     "s": 3,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60,
+     "lisa": true
+    },
+    {
+     "l": "kiertoesto",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60,
+     "lisa": true
+    }
+   ]
+  },
+  "pika": {
+   "nimi": "Pikatreeni",
+   "kuvaus": "Kolme liikettä, koko keho",
+   "liikkeet": [
+    {
+     "l": "jalkaprassi",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "rintaprassi",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "alasoutu",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75
+    }
+   ]
+  },
+  "laite": {
+   "nimi": "Laitetreeni",
+   "kuvaus": "Vain laitteita",
+   "liikkeet": [
+    {
+     "l": "jalkaprassi",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "rintaprassi",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "ylatalja",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "reisikoukistus",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "kiertoesto",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60,
+     "lisa": true
+    }
+   ]
+  },
+  "kpika": {
+   "nimi": "Pikatreeni",
+   "kuvaus": "Kolme liikettä, koko keho",
+   "liikkeet": [
+    {
+     "l": "maljakyykky",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "poytapunnerrus",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "reppusoutu",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60
+    }
+   ]
+  },
+  "kilman": {
+   "nimi": "Ilman välineitä",
+   "kuvaus": "Tarvitset vain tukevan askelman",
+   "liikkeet": [
+    {
+     "l": "porrasnousu",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 75
+    },
+    {
+     "l": "punnerrus",
+     "s": 3,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 90
+    },
+    {
+     "l": "lantionnosto1",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "selanojennus",
+     "s": 2,
+     "t": [
+      10,
+      15
+     ],
+     "lepo": 60
+    },
+    {
+     "l": "lankku",
+     "s": 2,
+     "t": [
+      20,
+      45
+     ],
+     "lepo": 60,
+     "lisa": true
+    }
+   ]
+  },
+  "p_koko": {
+   "nimi": "Pikatreeni: koko keho",
+   "kuvaus": "Kiireiseen päivään",
+   "liikkeet": [
+    {
+     "l": "maljakyykky",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 30
+    },
+    {
+     "l": "poytapunnerrus",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 30
+    },
+    {
+     "l": "reppusoutu",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 30
+    }
+   ]
+  },
+  "p_keski": {
+   "nimi": "Pikatreeni: keskivartalo",
+   "kuvaus": "Kiireiseen päivään, lattialla",
+   "liikkeet": [
+    {
+     "l": "lantionnosto1",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 30
+    },
+    {
+     "l": "kuollutotokka",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 30
+    },
+    {
+     "l": "lankku",
+     "s": 2,
+     "t": [
+      20,
+      45
+     ],
+     "lepo": 30
+    }
+   ]
+  },
+  "p_kevyt": {
+   "nimi": "Pikatreeni: kevyt",
+   "kuvaus": "Kiireiseen päivään, seisten ja tuolilla",
+   "liikkeet": [
+    {
+     "l": "tuoliltanousu",
+     "s": 2,
+     "t": [
+      6,
+      10
+     ],
+     "lepo": 45
+    },
+    {
+     "l": "seinapunnerrus",
+     "s": 2,
+     "t": [
+      6,
+      10
+     ],
+     "lepo": 45
+    },
+    {
+     "l": "lintukoira",
+     "s": 1,
+     "t": [
+      6,
+      10
+     ],
+     "lepo": 30
+    }
+   ]
+  },
+  "loma": {
+   "nimi": "Lomatreeni",
+   "kuvaus": "Ilman välineitä, 10–15 min",
+   "liikkeet": [
+    {
+     "l": "kavelyaskel",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 30
+    },
+    {
+     "l": "polvipunnerrus",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 30
+    },
+    {
+     "l": "lantionnosto1",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 30
+    },
+    {
+     "l": "lankku",
+     "s": 2,
+     "t": [
+      20,
+      45
+     ],
+     "lepo": 30
+    }
+   ]
+  },
+  "loma_kevyt": {
+   "nimi": "Lomatreeni",
+   "kuvaus": "Ilman välineitä, noin 10 min",
+   "liikkeet": [
+    {
+     "l": "tuoliltanousu",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 30
+    },
+    {
+     "l": "seinapunnerrus",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 30
+    },
+    {
+     "l": "lantionnosto",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 30
+    },
+    {
+     "l": "lintukoira",
+     "s": 2,
+     "t": [
+      8,
+      12
+     ],
+     "lepo": 30
+    }
+   ]
+  }
+ },
+ "liikkeet": {
+  "jalkaprassi": {
+   "nimi": "Jalkaprässi",
+   "tyyppi": "kg",
+   "askel": 5,
+   "alku": 30,
+   "rasitus": [
+    "polvi",
+    "lonkka"
+   ],
+   "ohje": [
+    "Jalat hartioiden levyisesti, koko jalkapohja kiinni levyssä.",
+    "Laske hitaasti, kunnes polvet ovat noin 90 asteen kulmassa.",
+    "Työnnä ylös. Älä lukitse polvia."
+   ],
+   "ryhma": "jalat",
+   "sali": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/jalkaprassi.webp",
+    812,
+    400
+   ],
+   "lihakset": "Etureidet, pakarat",
+   "valine": "Laite",
+   "muut": "leg press"
+  },
+  "maljakyykky": {
+   "nimi": "Kyykky, paino rinnalla",
+   "tyyppi": "kg",
+   "askel": 2,
+   "alku": 8,
+   "rasitus": [
+    "polvi",
+    "lonkka"
+   ],
+   "ohje": [
+    "Pidä käsipaino tai täytetty reppu rintaa vasten.",
+    "Istu alas kuin tuolille, polvet varpaiden suuntaan.",
+    "Nouse ylös koko jalkapohjalla työntäen."
+   ],
+   "ryhma": "jalat",
+   "xp": 20,
+   "kuva": [
+    "kuvat/maljakyykky.webp",
+    812,
+    400
+   ],
+   "lihakset": "Etureidet, pakarat",
+   "valine": "Käsipaino tai reppu",
+   "muut": "goblet squat, maljakyykky"
+  },
+  "penkkipunnerrus": {
+   "nimi": "Penkkipunnerrus",
+   "tyyppi": "kg",
+   "askel": 2.5,
+   "alku": 20,
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Lapaluut yhteen ja jalat tukevasti lattiaan.",
+    "Laske paino hallitusti rinnalle.",
+    "Työnnä ylös. Käytä varmistajaa tai turvarautoja."
+   ],
+   "ryhma": "työntö",
+   "sali": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/penkkipunnerrus.webp",
+    812,
+    400
+   ],
+   "tanko": true,
+   "lihakset": "Rinta, ojentajat, etuolkapäät",
+   "valine": "Tanko ja penkki",
+   "muut": "bench press, penkki"
+  },
+  "rintaprassi": {
+   "nimi": "Rintaprässi laitteessa",
+   "tyyppi": "kg",
+   "askel": 5,
+   "alku": 20,
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Säädä istuin niin, että kahvat ovat rinnan korkeudella.",
+    "Työnnä eteen hartiat alhaalla.",
+    "Palauta hitaasti."
+   ],
+   "ryhma": "työntö",
+   "sali": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/rintaprassi.webp",
+    812,
+    400
+   ],
+   "lihakset": "Rinta, ojentajat, etuolkapäät",
+   "valine": "Laite",
+   "muut": "chest press"
+  },
+  "punnerrus": {
+   "nimi": "Punnerrus",
+   "tyyppi": "keho",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Kädet hieman hartioita leveämmällä, vartalo suorana.",
+    "Laske rinta lähelle lattiaa.",
+    "Tee polvet maassa, jos lantio notkahtaa."
+   ],
+   "ryhma": "työntö",
+   "vaativa": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/punnerrus.webp",
+    812,
+    400
+   ],
+   "lihakset": "Rinta, ojentajat, keskivartalo",
+   "valine": "Ei välineitä",
+   "muut": "push-up, etunojapunnerrus"
+  },
+  "poytapunnerrus": {
+   "nimi": "Punnerrus pöytää vasten",
+   "tyyppi": "keho",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Kädet tukevan pöydän reunalla. Varmista, ettei pöytä liiku.",
+    "Vartalo suorana, laske rinta kohti reunaa.",
+    "Työnnä takaisin ylös."
+   ],
+   "vaikeampi": "punnerrus",
+   "ryhma": "työntö",
+   "xp": 20,
+   "kuva": [
+    "kuvat/poytapunnerrus.webp",
+    812,
+    400
+   ],
+   "lihakset": "Rinta, ojentajat, etuolkapäät",
+   "valine": "Tukeva pöytä",
+   "muut": "incline push-up"
+  },
+  "seinapunnerrus": {
+   "nimi": "Punnerrus seinää vasten",
+   "tyyppi": "keho",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Seiso käsivarren mitan päässä, kädet seinällä rinnan korkeudella.",
+    "Koukista kyynärpäitä ja vie rinta kohti seinää.",
+    "Työnnä takaisin. Vartalo pysyy suorana."
+   ],
+   "vaikeampi": "poytapunnerrus",
+   "ryhma": "työntö",
+   "xp": 20,
+   "kuva": [
+    "kuvat/seinapunnerrus.webp",
+    400,
+    400
+   ],
+   "lihakset": "Rinta, ojentajat, etuolkapäät",
+   "valine": "Seinä",
+   "muut": "wall push-up"
+  },
+  "alasoutu": {
+   "nimi": "Alasoutu taljassa",
+   "tyyppi": "kg",
+   "askel": 5,
+   "alku": 25,
+   "rasitus": [
+    "selkä",
+    "olkapää"
+   ],
+   "ohje": [
+    "Istu selkä suorana, polvet hieman koukussa.",
+    "Vedä kahva kohti vatsaa ja lapaluut yhteen.",
+    "Palauta hitaasti ilman heilautusta."
+   ],
+   "ryhma": "veto",
+   "sali": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/alasoutu.webp",
+    812,
+    400
+   ],
+   "lihakset": "Yläselkä, leveä selkälihas, hauis",
+   "valine": "Talja",
+   "muut": "cable row, seated row"
+  },
+  "reppusoutu": {
+   "nimi": "Soutu repulla tai käsipainolla",
+   "tyyppi": "kg",
+   "askel": 1,
+   "alku": 4,
+   "puolet": true,
+   "rasitus": [
+    "selkä",
+    "olkapää"
+   ],
+   "ohje": [
+    "Tue toinen käsi tuoliin tai pöytään, selkä suorana.",
+    "Vedä paino kohti kylkeä.",
+    "Laske hitaasti. Tee molemmat puolet."
+   ],
+   "ryhma": "veto",
+   "xp": 20,
+   "kuva": [
+    "kuvat/reppusoutu.webp",
+    812,
+    400
+   ],
+   "lihakset": "Leveä selkälihas, yläselkä, hauis",
+   "valine": "Käsipaino tai reppu",
+   "muut": "dumbbell row, kulmasoutu yhdellä kädellä"
+  },
+  "lantionnosto": {
+   "nimi": "Lantionnosto",
+   "tyyppi": "keho",
+   "rasitus": [
+    "selkä"
+   ],
+   "ohje": [
+    "Selinmakuulla, polvet koukussa ja jalat lattiassa.",
+    "Purista pakarat ja nosta lantio ylös.",
+    "Pysähdy hetkeksi ja laske hitaasti."
+   ],
+   "vaikeampi": "lantionnosto1",
+   "ryhma": "lantio",
+   "xp": 20,
+   "kuva": [
+    "kuvat/lantionnosto.webp",
+    812,
+    400
+   ],
+   "lihakset": "Pakarat, takareidet",
+   "valine": "Ei välineitä",
+   "muut": "glute bridge"
+  },
+  "lantionnosto1": {
+   "nimi": "Lantionnosto yhdellä jalalla",
+   "tyyppi": "keho",
+   "puolet": true,
+   "rasitus": [
+    "selkä",
+    "lonkka"
+   ],
+   "ohje": [
+    "Kuten lantionnosto, mutta toinen jalka on irti lattiasta.",
+    "Pidä lantio suorassa.",
+    "Tee molemmat puolet."
+   ],
+   "ryhma": "lantio",
+   "vaativa": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/lantionnosto1.webp",
+    812,
+    400
+   ],
+   "lihakset": "Pakarat, takareidet",
+   "valine": "Ei välineitä",
+   "muut": "single leg glute bridge"
+  },
+  "lankku": {
+   "nimi": "Lankku",
+   "tyyppi": "aika",
+   "rasitus": [
+    "selkä",
+    "olkapää"
+   ],
+   "ohje": [
+    "Kyynärvarret lattiassa, vartalo suorana.",
+    "Jännitä vatsa ja pakarat.",
+    "Hengitä koko ajan. Lopeta, kun selkä alkaa notkua."
+   ],
+   "ryhma": "keskivartalo",
+   "vaativa": true,
+   "xp": 10,
+   "kuva": [
+    "kuvat/lankku.webp",
+    400,
+    400
+   ],
+   "lihakset": "Vatsa, syvät vatsalihakset",
+   "valine": "Ei välineitä",
+   "muut": "plank"
+  },
+  "sivulankku": {
+   "nimi": "Sivulankku",
+   "tyyppi": "aika",
+   "puolet": true,
+   "rasitus": [
+    "olkapää"
+   ],
+   "ohje": [
+    "Kyynärpää olkapään alla, vartalo suorana kyljellään.",
+    "Nosta lantio irti lattiasta.",
+    "Helpompi: polvet koukussa lattiassa. Tee molemmat puolet."
+   ],
+   "ryhma": "keskivartalo",
+   "vaativa": true,
+   "xp": 10,
+   "kuva": [
+    "kuvat/sivulankku.webp",
+    400,
+    400
+   ],
+   "lihakset": "Vinot vatsalihakset, pakaran sivu",
+   "valine": "Ei välineitä",
+   "muut": "side plank"
+  },
+  "romanialainen": {
+   "nimi": "Romanialainen maastaveto",
+   "tyyppi": "kg",
+   "askel": 2.5,
+   "alku": 10,
+   "rasitus": [
+    "selkä",
+    "lonkka"
+   ],
+   "ohje": [
+    "Polvet hieman koukussa, paino lähellä reisiä.",
+    "Työnnä lantiota taakse ja pidä selkä suorana.",
+    "Nouse, kun takareidet kiristyvät."
+   ],
+   "ryhma": "lantio",
+   "vaativa": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/romanialainen.webp",
+    812,
+    400
+   ],
+   "lihakset": "Takareidet, pakarat, alaselkä",
+   "valine": "Käsipainot",
+   "muut": "romanian deadlift, RDL, suorin jaloin maastaveto"
+  },
+  "pystypunnerrus": {
+   "nimi": "Pystypunnerrus",
+   "tyyppi": "kg",
+   "askel": 1,
+   "alku": 5,
+   "rasitus": [
+    "olkapää",
+    "ranne",
+    "selkä"
+   ],
+   "ohje": [
+    "Painot hartioiden korkeudella, vatsa tiukkana.",
+    "Työnnä suoraan ylös.",
+    "Laske hitaasti. Älä nojaa taakse."
+   ],
+   "ryhma": "hartiat",
+   "vaativa": true,
+   "xp": 15,
+   "kuva": [
+    "kuvat/pystypunnerrus.webp",
+    812,
+    400
+   ],
+   "lihakset": "Olkapäät, ojentajat",
+   "valine": "Käsipainot",
+   "muut": "shoulder press"
+  },
+  "ylatalja": {
+   "nimi": "Ylätalja",
+   "tyyppi": "kg",
+   "askel": 5,
+   "alku": 25,
+   "rasitus": [
+    "olkapää"
+   ],
+   "ohje": [
+    "Ote hieman hartioita leveämmällä.",
+    "Vedä tanko rinnan yläosaan, kyynärpäät alas.",
+    "Palauta hitaasti."
+   ],
+   "ryhma": "veto",
+   "sali": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/ylatalja.webp",
+    812,
+    400
+   ],
+   "lihakset": "Leveä selkälihas, hauis",
+   "valine": "Talja",
+   "muut": "lat pulldown"
+  },
+  "askelkyykky": {
+   "nimi": "Askelkyykky taakse",
+   "tyyppi": "kg",
+   "askel": 1,
+   "alku": 0,
+   "puolet": true,
+   "rasitus": [
+    "polvi",
+    "lonkka",
+    "nilkka"
+   ],
+   "ohje": [
+    "Astu askel taakse ja laske polvi lähelle lattiaa.",
+    "Pidä paino etujalalla.",
+    "Ota tarvittaessa tukea seinästä. Tee molemmat puolet."
+   ],
+   "ryhma": "jalat",
+   "vaativa": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/askelkyykky.webp",
+    812,
+    400
+   ],
+   "lihakset": "Etureidet, pakarat",
+   "valine": "Käsipainot tai ilman",
+   "muut": "reverse lunge"
+  },
+  "tuoliltanousu": {
+   "nimi": "Tuolilta nousu",
+   "tyyppi": "keho",
+   "rasitus": [
+    "polvi",
+    "lonkka"
+   ],
+   "ohje": [
+    "Käytä tukevaa tuolia ilman pyöriä, mielellään seinää vasten.",
+    "Nouse ylös jaloilla, katse eteenpäin.",
+    "Istu hitaasti takaisin."
+   ],
+   "vaikeampi": "maljakyykky",
+   "ryhma": "jalat",
+   "xp": 20,
+   "kuva": [
+    "kuvat/tuoliltanousu.webp",
+    812,
+    400
+   ],
+   "lihakset": "Etureidet, pakarat",
+   "valine": "Tuoli",
+   "muut": "box squat"
+  },
+  "lintukoira": {
+   "nimi": "Vastakkaisen käden ja jalan ojennus",
+   "tyyppi": "keho",
+   "puolet": true,
+   "rasitus": [
+    "polvi",
+    "ranne"
+   ],
+   "ohje": [
+    "Konttausasento, selkä suorana.",
+    "Ojenna vastakkainen käsi ja jalka, pysähdy hetkeksi.",
+    "Lantio ei kierry. Tee molemmat puolet."
+   ],
+   "ryhma": "keskivartalo",
+   "xp": 10,
+   "kuva": [
+    "kuvat/lintukoira.webp",
+    812,
+    400
+   ],
+   "lihakset": "Keskivartalo, pakarat, alaselkä",
+   "valine": "Ei välineitä",
+   "muut": "bird dog"
+  },
+  "porrasnousu": {
+   "nimi": "Askelmalle nousu",
+   "tyyppi": "kg",
+   "ryhma": "jalat",
+   "rasitus": [
+    "polvi",
+    "lonkka",
+    "nilkka"
+   ],
+   "ohje": [
+    "Käytä tukevaa askelmaa tai porrasta.",
+    "Nouse ylös etujalalla työntäen.",
+    "Laske hitaasti. Tee molemmat puolet."
+   ],
+   "askel": 1,
+   "alku": 0,
+   "puolet": true,
+   "vaativa": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/porrasnousu.webp",
+    812,
+    400
+   ],
+   "lihakset": "Etureidet, pakarat",
+   "valine": "Askelma, käsipainot tai ilman",
+   "muut": "step-up"
+  },
+  "polvenojennus": {
+   "nimi": "Polven ojennus laitteessa",
+   "tyyppi": "kg",
+   "ryhma": "jalat",
+   "rasitus": [
+    "polvi"
+   ],
+   "ohje": [
+    "Säädä laite niin, että polvi on sen akselin kohdalla.",
+    "Ojenna jalat hallitusti.",
+    "Laske hitaasti."
+   ],
+   "askel": 2.5,
+   "alku": 15,
+   "sali": true,
+   "xp": 15,
+   "kuva": [
+    "kuvat/polvenojennus.webp",
+    812,
+    400
+   ],
+   "lihakset": "Etureidet",
+   "valine": "Laite",
+   "muut": "leg extension"
+  },
+  "pohjenousu": {
+   "nimi": "Pohjenousu",
+   "tyyppi": "keho",
+   "ryhma": "pohkeet",
+   "rasitus": [
+    "nilkka"
+   ],
+   "ohje": [
+    "Ota tukea seinästä tai tuolista.",
+    "Nouse päkiöille ja pysähdy hetkeksi.",
+    "Laske kantapäät hitaasti."
+   ],
+   "xp": 10,
+   "kuva": [
+    "kuvat/pohjenousu.webp",
+    812,
+    400
+   ],
+   "lihakset": "Pohkeet",
+   "valine": "Ei välineitä",
+   "muut": "calf raise"
+  },
+  "vinopenkki": {
+   "nimi": "Vinopenkkipunnerrus käsipainoilla",
+   "tyyppi": "kg",
+   "ryhma": "työntö",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Säädä penkki loivaan kulmaan.",
+    "Laske painot rinnan sivuille.",
+    "Työnnä ylös hartiat alhaalla."
+   ],
+   "askel": 1,
+   "alku": 6,
+   "sali": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/vinopenkki.webp",
+    812,
+    400
+   ],
+   "lihakset": "Rinnan yläosa, etuolkapäät, ojentajat",
+   "valine": "Käsipainot ja penkki",
+   "muut": "incline dumbbell press"
+  },
+  "hartiaprassi": {
+   "nimi": "Hartiaprässi laitteessa",
+   "tyyppi": "kg",
+   "ryhma": "hartiat",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Säädä istuin niin, että kahvat ovat hartioiden korkeudella.",
+    "Työnnä ylös selkä tuettuna.",
+    "Laske hitaasti."
+   ],
+   "askel": 2.5,
+   "alku": 10,
+   "sali": true,
+   "xp": 15,
+   "kuva": [
+    "kuvat/hartiaprassi.webp",
+    812,
+    400
+   ],
+   "lihakset": "Olkapäät, ojentajat",
+   "valine": "Laite",
+   "muut": "shoulder press"
+  },
+  "vipunosto": {
+   "nimi": "Vipunosto sivulle",
+   "tyyppi": "kg",
+   "ryhma": "hartiat",
+   "rasitus": [
+    "olkapää"
+   ],
+   "ohje": [
+    "Kevyet painot, kyynärpäät hieman koukussa.",
+    "Nosta kädet enintään hartioiden korkeudelle.",
+    "Laske hitaasti ilman heilautusta."
+   ],
+   "askel": 1,
+   "alku": 2,
+   "vaativa": true,
+   "xp": 10,
+   "kuva": [
+    "kuvat/vipunosto.webp",
+    812,
+    400
+   ],
+   "lihakset": "Olkapäiden sivut",
+   "valine": "Käsipainot",
+   "muut": "lateral raise, vipari"
+  },
+  "kulmasoutu": {
+   "nimi": "Kulmasoutu tangolla",
+   "tyyppi": "kg",
+   "ryhma": "veto",
+   "rasitus": [
+    "selkä",
+    "olkapää"
+   ],
+   "ohje": [
+    "Taivuta lonkista, selkä suorana ja polvet hieman koukussa.",
+    "Vedä tanko kohti vatsaa.",
+    "Laske hitaasti. Lopeta, jos selkä pyöristyy."
+   ],
+   "askel": 2.5,
+   "alku": 20,
+   "sali": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/kulmasoutu.webp",
+    812,
+    400
+   ],
+   "tanko": true,
+   "lihakset": "Yläselkä, leveä selkälihas, hauis",
+   "valine": "Tanko",
+   "muut": "barbell row"
+  },
+  "kuminauhaveto": {
+   "nimi": "Soutu kuminauhalla",
+   "tyyppi": "keho",
+   "ryhma": "veto",
+   "rasitus": [
+    "olkapää"
+   ],
+   "ohje": [
+    "Kiinnitä nauha tukevasti rinnan korkeudelle. Varmista kiinnitys vetämällä.",
+    "Vedä kädet kohti kylkiä ja lapaluut yhteen.",
+    "Palauta hitaasti."
+   ],
+   "xp": 15,
+   "kuva": [
+    "kuvat/kuminauhaveto.webp",
+    812,
+    400
+   ],
+   "lihakset": "Yläselkä, leveä selkälihas, hauis",
+   "valine": "Kuminauha",
+   "muut": "band row"
+  },
+  "leuanveto": {
+   "nimi": "Leuanveto",
+   "tyyppi": "keho",
+   "ryhma": "veto",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Vaatii tukevan leuanvetotangon.",
+    "Vedä leuka tangon tasolle ilman heilautusta.",
+    "Laske hitaasti suorille käsille."
+   ],
+   "vaativa": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/leuanveto.webp",
+    812,
+    400
+   ],
+   "lihakset": "Leveä selkälihas, yläselkä, hauis",
+   "valine": "Leuanvetotanko",
+   "muut": "pull-up"
+  },
+  "kahvakuula": {
+   "nimi": "Maastaveto kahvakuulalla",
+   "tyyppi": "kg",
+   "ryhma": "lantio",
+   "rasitus": [
+    "selkä",
+    "lonkka"
+   ],
+   "ohje": [
+    "Kuula jalkojen välissä, selkä suorana.",
+    "Työnnä lantio taakse ja tartu kuulaan.",
+    "Nouse ylös jaloilla ja pakaroilla."
+   ],
+   "askel": 2,
+   "alku": 8,
+   "vaativa": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/kahvakuula.webp",
+    812,
+    400
+   ],
+   "lihakset": "Pakarat, takareidet, alaselkä",
+   "valine": "Kahvakuula",
+   "muut": "kettlebell deadlift"
+  },
+  "reisikoukistus": {
+   "nimi": "Reiden koukistus laitteessa",
+   "tyyppi": "kg",
+   "ryhma": "lantio",
+   "rasitus": [
+    "polvi"
+   ],
+   "ohje": [
+    "Säädä laite niin, että polvi on sen akselin kohdalla.",
+    "Koukista polvia hallitusti.",
+    "Palauta hitaasti."
+   ],
+   "askel": 2.5,
+   "alku": 15,
+   "sali": true,
+   "xp": 15,
+   "kuva": [
+    "kuvat/reisikoukistus.webp",
+    812,
+    400
+   ],
+   "lihakset": "Takareidet",
+   "valine": "Laite",
+   "muut": "leg curl"
+  },
+  "selanojennus": {
+   "nimi": "Selän ojennus lattialla",
+   "tyyppi": "keho",
+   "ryhma": "lantio",
+   "rasitus": [
+    "selkä"
+   ],
+   "ohje": [
+    "Päinmakuulla, katse lattiaan.",
+    "Nosta rintaa hieman irti lattiasta.",
+    "Pysähdy hetkeksi ja laske hitaasti."
+   ],
+   "xp": 15,
+   "kuva": [
+    "kuvat/selanojennus.webp",
+    812,
+    400
+   ],
+   "lihakset": "Alaselkä, pakarat",
+   "valine": "Ei välineitä",
+   "muut": "superman"
+  },
+  "kuollutotokka": {
+   "nimi": "Käden ja jalan lasku selinmakuulla",
+   "tyyppi": "keho",
+   "ryhma": "keskivartalo",
+   "rasitus": [],
+   "ohje": [
+    "Selinmakuulla, kädet ylhäällä ja polvet lonkkien yllä.",
+    "Laske vastakkainen käsi ja jalka kohti lattiaa.",
+    "Alaselkä pysyy lattiassa. Tee molemmat puolet."
+   ],
+   "puolet": true,
+   "xp": 10,
+   "kuva": [
+    "kuvat/kuollutotokka.webp",
+    812,
+    400
+   ],
+   "lihakset": "Vatsa, syvät vatsalihakset",
+   "valine": "Ei välineitä",
+   "muut": "dead bug"
+  },
+  "vatsarutistus": {
+   "nimi": "Vatsarutistus",
+   "tyyppi": "keho",
+   "ryhma": "keskivartalo",
+   "rasitus": [
+    "selkä"
+   ],
+   "ohje": [
+    "Selinmakuulla, polvet koukussa.",
+    "Nosta lapaluut irti lattiasta.",
+    "Laske hitaasti. Älä vedä niskasta."
+   ],
+   "xp": 10,
+   "kuva": [
+    "kuvat/vatsarutistus.webp",
+    812,
+    400
+   ],
+   "lihakset": "Vatsa",
+   "valine": "Ei välineitä",
+   "muut": "crunch"
+  },
+  "kiertoesto": {
+   "nimi": "Kierron vastustus taljassa",
+   "tyyppi": "kg",
+   "ryhma": "keskivartalo",
+   "rasitus": [
+    "selkä"
+   ],
+   "ohje": [
+    "Seiso kylki taljaan päin, kahva rinnan edessä.",
+    "Työnnä kahva suoraan eteen ja pidä vartalo paikallaan.",
+    "Palauta hitaasti. Tee molemmat puolet."
+   ],
+   "askel": 2.5,
+   "alku": 5,
+   "puolet": true,
+   "sali": true,
+   "xp": 10,
+   "lihakset": "Vinot vatsalihakset, vatsa",
+   "valine": "Talja",
+   "muut": "pallof press"
+  },
+  "takakyykky": {
+   "nimi": "Takakyykky",
+   "tyyppi": "kg",
+   "ryhma": "jalat",
+   "rasitus": [
+    "polvi",
+    "lonkka",
+    "selkä"
+   ],
+   "ohje": [
+    "Tanko yläselän päällä, jalat hartioiden levyisesti.",
+    "Laske hallitusti niin syvälle kuin selkä pysyy suorana.",
+    "Nouse ylös koko jalkapohjalla. Käytä turvarautoja."
+   ],
+   "askel": 2.5,
+   "alku": 20,
+   "sali": true,
+   "vaativa": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/takakyykky.webp",
+    812,
+    400
+   ],
+   "tanko": true,
+   "lihakset": "Etureidet, pakarat, keskivartalo",
+   "valine": "Tanko ja teline",
+   "muut": "back squat, jalkakyykky"
+  },
+  "maastaveto": {
+   "nimi": "Maastaveto",
+   "tyyppi": "kg",
+   "ryhma": "lantio",
+   "rasitus": [
+    "selkä",
+    "lonkka",
+    "polvi"
+   ],
+   "ohje": [
+    "Tanko lähellä sääriä, selkä suorana ja vatsa tiukkana.",
+    "Työnnä lattiaa jaloilla ja pidä tanko lähellä vartaloa.",
+    "Laske hallitusti. Lopeta, jos selkä pyöristyy."
+   ],
+   "askel": 5,
+   "alku": 30,
+   "sali": true,
+   "vaativa": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/maastaveto.webp",
+    812,
+    400
+   ],
+   "tanko": true,
+   "lihakset": "Pakarat, takareidet, selkä",
+   "valine": "Tanko",
+   "muut": "deadlift, mave"
+  },
+  "lantionnostotanko": {
+   "nimi": "Lantionnosto tangolla",
+   "tyyppi": "kg",
+   "ryhma": "lantio",
+   "rasitus": [
+    "selkä",
+    "lonkka"
+   ],
+   "ohje": [
+    "Yläselkä penkin reunalla, pehmustettu tanko lantiolla.",
+    "Nosta lantio ylös pakaroilla.",
+    "Pysähdy hetkeksi ja laske hitaasti."
+   ],
+   "askel": 5,
+   "alku": 20,
+   "sali": true,
+   "vaativa": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/lantionnostotanko.webp",
+    812,
+    400
+   ],
+   "tanko": true,
+   "lihakset": "Pakarat, takareidet",
+   "valine": "Tanko ja penkki",
+   "muut": "hip thrust"
+  },
+  "kpenkki": {
+   "nimi": "Penkkipunnerrus käsipainoilla",
+   "tyyppi": "kg",
+   "ryhma": "työntö",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Lapaluut yhteen, painot rinnan sivuilla.",
+    "Työnnä ylös painot lähelle toisiaan.",
+    "Laske hitaasti."
+   ],
+   "askel": 1,
+   "alku": 6,
+   "sali": true,
+   "xp": 20,
+   "kuva": [
+    "kuvat/kpenkki.webp",
+    812,
+    400
+   ],
+   "lihakset": "Rinta, ojentajat, etuolkapäät",
+   "valine": "Käsipainot ja penkki",
+   "muut": "dumbbell bench press"
+  },
+  "ristitalja": {
+   "nimi": "Rintalihakset taljassa",
+   "tyyppi": "kg",
+   "ryhma": "työntö",
+   "rasitus": [
+    "olkapää"
+   ],
+   "ohje": [
+    "Seiso taljojen välissä, kyynärpäät hieman koukussa.",
+    "Tuo kädet yhteen rinnan edessä.",
+    "Palauta hitaasti."
+   ],
+   "askel": 2.5,
+   "alku": 5,
+   "sali": true,
+   "xp": 15,
+   "kuva": [
+    "kuvat/ristitalja.webp",
+    812,
+    400
+   ],
+   "lihakset": "Rinta",
+   "valine": "Talja",
+   "muut": "cable fly, ristikkäistalja"
+  },
+  "takaolkapaa": {
+   "nimi": "Kasvoveto taljassa (face pull)",
+   "tyyppi": "kg",
+   "ryhma": "takaolkapää",
+   "rasitus": [
+    "olkapää"
+   ],
+   "ohje": [
+    "Köysi kasvojen korkeudella.",
+    "Vedä kohti kasvoja kyynärpäät sivuilla.",
+    "Palauta hitaasti."
+   ],
+   "askel": 2.5,
+   "alku": 10,
+   "sali": true,
+   "xp": 10,
+   "kuva": [
+    "kuvat/takaolkapaa.webp",
+    812,
+    400
+   ],
+   "lihakset": "Takaolkapäät, yläselkä",
+   "valine": "Talja",
+   "muut": "face pull, facepull"
+  },
+  "kvipu": {
+   "nimi": "Takaolkapäät käsipainoilla",
+   "tyyppi": "kg",
+   "ryhma": "takaolkapää",
+   "rasitus": [
+    "olkapää",
+    "selkä"
+   ],
+   "ohje": [
+    "Taivuta lonkista, selkä suorana.",
+    "Nosta kädet sivuille kyynärpäät hieman koukussa.",
+    "Laske hitaasti."
+   ],
+   "askel": 1,
+   "alku": 2,
+   "xp": 10,
+   "kuva": [
+    "kuvat/kvipu.webp",
+    812,
+    400
+   ],
+   "lihakset": "Takaolkapäät, yläselkä",
+   "valine": "Käsipainot",
+   "muut": "rear delt fly"
+  },
+  "hauiskaanto": {
+   "nimi": "Hauiskääntö käsipainoilla",
+   "tyyppi": "kg",
+   "ryhma": "hauis",
+   "rasitus": [
+    "ranne"
+   ],
+   "ohje": [
+    "Kyynärpäät kylkien vieressä.",
+    "Nosta paino kohti olkapäätä.",
+    "Laske hitaasti ilman heilautusta."
+   ],
+   "askel": 1,
+   "alku": 4,
+   "xp": 10,
+   "kuva": [
+    "kuvat/hauiskaanto.webp",
+    812,
+    400
+   ],
+   "lihakset": "Hauis",
+   "valine": "Käsipainot",
+   "muut": "biceps curl"
+  },
+  "vasarakaanto": {
+   "nimi": "Vasarakääntö",
+   "tyyppi": "kg",
+   "ryhma": "hauis",
+   "rasitus": [
+    "ranne"
+   ],
+   "ohje": [
+    "Peukalot ylöspäin, kyynärpäät paikallaan.",
+    "Nosta paino kohti olkapäätä.",
+    "Laske hitaasti."
+   ],
+   "askel": 1,
+   "alku": 4,
+   "xp": 10,
+   "kuva": [
+    "kuvat/vasarakaanto.webp",
+    812,
+    400
+   ],
+   "lihakset": "Hauis, kyynärvarret",
+   "valine": "Käsipainot",
+   "muut": "hammer curl"
+  },
+  "hauistalja": {
+   "nimi": "Hauiskääntö taljassa",
+   "tyyppi": "kg",
+   "ryhma": "hauis",
+   "rasitus": [
+    "ranne"
+   ],
+   "ohje": [
+    "Kyynärpäät kylkien vieressä.",
+    "Vedä kahva kohti hartioita.",
+    "Palauta hitaasti."
+   ],
+   "askel": 2.5,
+   "alku": 10,
+   "sali": true,
+   "xp": 10,
+   "kuva": [
+    "kuvat/hauistalja.webp",
+    812,
+    400
+   ],
+   "lihakset": "Hauis",
+   "valine": "Talja",
+   "muut": "cable curl"
+  },
+  "ojentajatalja": {
+   "nimi": "Ojentajapunnerrus taljassa",
+   "tyyppi": "kg",
+   "ryhma": "ojentajat",
+   "rasitus": [
+    "ranne"
+   ],
+   "ohje": [
+    "Kyynärpäät kylkien vieressä.",
+    "Paina kahva alas suorille käsille.",
+    "Palauta hitaasti."
+   ],
+   "askel": 2.5,
+   "alku": 10,
+   "sali": true,
+   "xp": 10,
+   "kuva": [
+    "kuvat/ojentajatalja.webp",
+    812,
+    400
+   ],
+   "lihakset": "Ojentajat",
+   "valine": "Talja",
+   "muut": "triceps pushdown"
+  },
+  "ojentajakp": {
+   "nimi": "Ojentajat pään takaa",
+   "tyyppi": "kg",
+   "ryhma": "ojentajat",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Pidä painoa kaksin käsin pään yläpuolella.",
+    "Laske paino pään taakse vain kyynärpäistä koukistaen.",
+    "Ojenna kädet ylös."
+   ],
+   "askel": 1,
+   "alku": 4,
+   "xp": 10,
+   "kuva": [
+    "kuvat/ojentajakp.webp",
+    812,
+    400
+   ],
+   "lihakset": "Ojentajat",
+   "valine": "Käsipaino",
+   "muut": "overhead triceps extension, ranskalainen punnerrus"
+  },
+  "pohjeprassi": {
+   "nimi": "Pohkeet laitteessa",
+   "tyyppi": "kg",
+   "ryhma": "pohkeet",
+   "rasitus": [
+    "nilkka"
+   ],
+   "ohje": [
+    "Päkiät levyn reunalla.",
+    "Työnnä päkiöille ja pysähdy hetkeksi.",
+    "Palauta hitaasti venytykseen."
+   ],
+   "askel": 5,
+   "alku": 20,
+   "sali": true,
+   "xp": 10,
+   "kuva": [
+    "kuvat/pohjeprassi.webp",
+    812,
+    400
+   ],
+   "lihakset": "Pohkeet",
+   "valine": "Laite",
+   "muut": "machine calf raise"
+  },
+  "polvennosto": {
+   "nimi": "Polvien nosto riipunnassa",
+   "tyyppi": "keho",
+   "ryhma": "keskivartalo",
+   "rasitus": [
+    "olkapää"
+   ],
+   "ohje": [
+    "Roiku tangossa tai nojaa kyynärtukiin.",
+    "Nosta polvet kohti rintaa.",
+    "Laske hitaasti ilman heilautusta."
+   ],
+   "sali": true,
+   "vaativa": true,
+   "xp": 10,
+   "kuva": [
+    "kuvat/polvennosto.webp",
+    812,
+    400
+   ],
+   "lihakset": "Vatsa, lonkankoukistajat",
+   "valine": "Tanko tai kyynärtuet",
+   "muut": "hanging knee raise"
+  },
+  "kuminaylaveto": {
+   "nimi": "Ylhäältä veto kuminauhalla",
+   "tyyppi": "keho",
+   "ryhma": "veto",
+   "rasitus": [
+    "olkapää"
+   ],
+   "ohje": [
+    "Kiinnitä nauha tukevasti pään yläpuolelle, esimerkiksi oven yläreunaan. Varmista kiinnitys vetämällä.",
+    "Vedä kädet rinnan sivuille, kyynärpäät alas.",
+    "Palauta hitaasti."
+   ],
+   "xp": 20,
+   "lihakset": "Leveä selkälihas, hauis",
+   "valine": "Kuminauha",
+   "muut": "band pulldown"
+  },
+  "hack": {
+   "nimi": "Hack-kyykky laitteessa",
+   "tyyppi": "kg",
+   "ryhma": "jalat",
+   "rasitus": [
+    "polvi",
+    "lonkka"
+   ],
+   "ohje": [
+    "Selkä ja hartiat tukevasti pehmusteita vasten.",
+    "Laske hitaasti, polvet varpaiden suuntaan.",
+    "Työnnä ylös koko jalkapohjalla. Älä lukitse polvia."
+   ],
+   "xp": 20,
+   "askel": 5,
+   "alku": 20,
+   "sali": true,
+   "kuva": [
+    "kuvat/hack.webp",
+    812,
+    400
+   ],
+   "lihakset": "Etureidet, pakarat",
+   "valine": "Laite",
+   "muut": "hack squat"
+  },
+  "bulgaria": {
+   "nimi": "Askelkyykky, takajalka penkillä",
+   "tyyppi": "kg",
+   "ryhma": "jalat",
+   "rasitus": [
+    "polvi",
+    "lonkka",
+    "nilkka"
+   ],
+   "ohje": [
+    "Takajalan nilkka matalalla penkillä tai tukevalla tuolilla.",
+    "Laske suoraan alas, paino etujalalla.",
+    "Työnnä ylös etujalalla. Tee molemmat puolet."
+   ],
+   "xp": 20,
+   "askel": 1,
+   "alku": 0,
+   "vaativa": true,
+   "puolet": true,
+   "kuva": [
+    "kuvat/bulgaria.webp",
+    812,
+    400
+   ],
+   "lihakset": "Etureidet, pakarat",
+   "valine": "Penkki tai tuoli, käsipainot tai ilman",
+   "muut": "bulgarian split squat, bulgarialainen askelkyykky"
+  },
+  "etukyykky": {
+   "nimi": "Etukyykky",
+   "tyyppi": "kg",
+   "ryhma": "jalat",
+   "rasitus": [
+    "polvi",
+    "lonkka",
+    "ranne"
+   ],
+   "ohje": [
+    "Tanko etuolkapäillä, kyynärpäät korkealla.",
+    "Laske selkä pystyssä ja vatsa tiukkana.",
+    "Nouse ylös koko jalkapohjalla. Käytä turvarautoja."
+   ],
+   "xp": 20,
+   "askel": 2.5,
+   "alku": 20,
+   "sali": true,
+   "vaativa": true,
+   "tanko": true,
+   "kuva": [
+    "kuvat/etukyykky.webp",
+    812,
+    400
+   ],
+   "lihakset": "Etureidet, pakarat, keskivartalo",
+   "valine": "Tanko ja teline",
+   "muut": "front squat"
+  },
+  "sumokyykky": {
+   "nimi": "Leveä kyykky käsipainolla",
+   "tyyppi": "kg",
+   "ryhma": "jalat",
+   "rasitus": [
+    "polvi",
+    "lonkka"
+   ],
+   "ohje": [
+    "Jalat leveällä, varpaat hieman ulospäin.",
+    "Pidä painoa kaksin käsin edessä ja laske hitaasti.",
+    "Polvet kulkevat varpaiden suuntaan. Nouse ylös."
+   ],
+   "xp": 20,
+   "askel": 2,
+   "alku": 8,
+   "kuva": [
+    "kuvat/sumokyykky.webp",
+    812,
+    400
+   ],
+   "lihakset": "Pakarat, etureidet, lähentäjät",
+   "valine": "Käsipaino",
+   "muut": "sumo squat"
+  },
+  "kavelyaskel": {
+   "nimi": "Kävelevä askelkyykky",
+   "tyyppi": "keho",
+   "ryhma": "jalat",
+   "rasitus": [
+    "polvi",
+    "lonkka",
+    "nilkka"
+   ],
+   "ohje": [
+    "Astu pitkä askel eteen ja laske takapolvi lähelle lattiaa.",
+    "Työnnä etujalalla ja astu suoraan seuraavaan askeleeseen.",
+    "Laske molempien jalkojen askeleet yhteen."
+   ],
+   "xp": 20,
+   "vaativa": true,
+   "kuva": [
+    "kuvat/kavelyaskel.webp",
+    812,
+    400
+   ],
+   "lihakset": "Etureidet, pakarat",
+   "valine": "Ei välineitä",
+   "muut": "walking lunge"
+  },
+  "loitonnus": {
+   "nimi": "Lonkan loitonnus laitteessa",
+   "tyyppi": "kg",
+   "ryhma": "lonkka",
+   "rasitus": [
+    "lonkka"
+   ],
+   "ohje": [
+    "Istu selkä tuettuna, pehmusteet polvien ulkosivuilla.",
+    "Avaa jalat hitaasti sivuille.",
+    "Palauta hitaasti. Painot eivät kolahda."
+   ],
+   "xp": 10,
+   "askel": 5,
+   "alku": 20,
+   "sali": true,
+   "kuva": [
+    "kuvat/loitonnus.webp",
+    812,
+    400
+   ],
+   "lihakset": "Pakaran sivu",
+   "valine": "Laite",
+   "muut": "hip abduction"
+  },
+  "lahennys": {
+   "nimi": "Lonkan lähennys laitteessa",
+   "tyyppi": "kg",
+   "ryhma": "lonkka",
+   "rasitus": [
+    "lonkka"
+   ],
+   "ohje": [
+    "Istu selkä tuettuna, pehmusteet polvien sisäsivuilla.",
+    "Purista jalat hitaasti yhteen.",
+    "Palauta hitaasti vain niin auki kuin tuntuu hyvältä."
+   ],
+   "xp": 10,
+   "askel": 5,
+   "alku": 20,
+   "sali": true,
+   "kuva": [
+    "kuvat/lahennys.webp",
+    812,
+    400
+   ],
+   "lihakset": "Lähentäjät",
+   "valine": "Laite",
+   "muut": "hip adduction"
+  },
+  "simpukka": {
+   "nimi": "Polven avaus kylkimakuulla",
+   "tyyppi": "keho",
+   "ryhma": "lonkka",
+   "rasitus": [
+    "lonkka"
+   ],
+   "ohje": [
+    "Kylkimakuulla polvet koukussa ja jalat päällekkäin.",
+    "Nosta ylempää polvea, kantapäät pysyvät yhdessä.",
+    "Lantio ei kierry taakse. Tee molemmat puolet."
+   ],
+   "xp": 10,
+   "puolet": true,
+   "kuva": [
+    "kuvat/simpukka.webp",
+    812,
+    400
+   ],
+   "lihakset": "Pakaran sivu",
+   "valine": "Ei välineitä",
+   "muut": "clamshell"
+  },
+  "sivuaskel": {
+   "nimi": "Sivuaskel kuminauhalla",
+   "tyyppi": "keho",
+   "ryhma": "lonkka",
+   "rasitus": [
+    "polvi",
+    "lonkka"
+   ],
+   "ohje": [
+    "Rengasnauha nilkkojen yläpuolella, polvet hieman koukussa.",
+    "Astu sivulle ja pidä nauha koko ajan kireänä.",
+    "Tee samat askeleet toiseen suuntaan."
+   ],
+   "xp": 10,
+   "puolet": true,
+   "kuva": [
+    "kuvat/sivuaskel.webp",
+    812,
+    400
+   ],
+   "lihakset": "Pakaran sivu",
+   "valine": "Rengaskuminauha",
+   "muut": "lateral band walk"
+  },
+  "heilautus": {
+   "nimi": "Kahvakuulaheilautus",
+   "tyyppi": "kg",
+   "ryhma": "lantio",
+   "rasitus": [
+    "selkä",
+    "lonkka"
+   ],
+   "ohje": [
+    "Työnnä lantio taakse ja vie kuula jalkojen väliin selkä suorana.",
+    "Ojenna lantio napakasti. Kuula nousee lantion voimalla, ei käsillä.",
+    "Lopeta, jos selkä pyöristyy."
+   ],
+   "xp": 20,
+   "askel": 2,
+   "alku": 8,
+   "vaativa": true,
+   "kuva": [
+    "kuvat/heilautus.webp",
+    812,
+    400
+   ],
+   "lihakset": "Pakarat, takareidet, alaselkä",
+   "valine": "Kahvakuula",
+   "muut": "kettlebell swing, etuheilautus"
+  },
+  "selkapenkki": {
+   "nimi": "Selän ojennus penkissä",
+   "tyyppi": "keho",
+   "ryhma": "lantio",
+   "rasitus": [
+    "selkä"
+   ],
+   "ohje": [
+    "Säädä tuki lantion alapuolelle, jotta vartalo pääsee taipumaan.",
+    "Laske ylävartalo hitaasti alas.",
+    "Nouse suoraksi. Älä taivuta selkää yli."
+   ],
+   "xp": 15,
+   "sali": true,
+   "kuva": [
+    "kuvat/selkapenkki.webp",
+    812,
+    400
+   ],
+   "lihakset": "Alaselkä, pakarat, takareidet",
+   "valine": "Selkäpenkki",
+   "muut": "back extension"
+  },
+  "takapotku": {
+   "nimi": "Jalan nosto taakse konttausasennossa",
+   "tyyppi": "keho",
+   "ryhma": "lantio",
+   "rasitus": [
+    "polvi",
+    "ranne"
+   ],
+   "ohje": [
+    "Konttausasento, selkä suorana ja vatsa tiukkana.",
+    "Nosta toinen jalka polvi koukussa kohti kattoa.",
+    "Laske hitaasti. Alaselkä ei notkahda. Tee molemmat puolet."
+   ],
+   "xp": 10,
+   "puolet": true,
+   "kuva": [
+    "kuvat/takapotku.webp",
+    812,
+    400
+   ],
+   "lihakset": "Pakarat",
+   "valine": "Ei välineitä",
+   "muut": "glute kickback"
+  },
+  "dippi": {
+   "nimi": "Dippi",
+   "tyyppi": "keho",
+   "ryhma": "työntö",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Nojaa kädet suorina tankoihin, hartiat alhaalla.",
+    "Laske, kunnes olkavarret ovat noin lattian suuntaiset.",
+    "Työnnä ylös. Lopeta, jos olkapää tuntuu kipeältä."
+   ],
+   "xp": 20,
+   "sali": true,
+   "vaativa": true,
+   "kuva": [
+    "kuvat/dippi.webp",
+    812,
+    400
+   ],
+   "lihakset": "Rinta, ojentajat, etuolkapäät",
+   "valine": "Dippitelineet",
+   "muut": "dip"
+  },
+  "avdippi": {
+   "nimi": "Dippi avustavassa laitteessa",
+   "tyyppi": "keho",
+   "ryhma": "työntö",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Polvet alustalle. Suurempi paino laitteessa auttaa enemmän.",
+    "Laske hallitusti hartiat alhaalla.",
+    "Työnnä ylös. Kirjoita avustuksen määrä muistiinpanoon."
+   ],
+   "xp": 20,
+   "sali": true,
+   "kuva": [
+    "kuvat/avdippi.webp",
+    812,
+    400
+   ],
+   "vaikeampi": "dippi",
+   "lihakset": "Rinta, ojentajat, etuolkapäät",
+   "valine": "Laite",
+   "muut": "assisted dip"
+  },
+  "pecdeck": {
+   "nimi": "Rintalihakset laitteessa",
+   "tyyppi": "kg",
+   "ryhma": "työntö",
+   "rasitus": [
+    "olkapää"
+   ],
+   "ohje": [
+    "Säädä istuin niin, että kahvat ovat rinnan korkeudella.",
+    "Tuo kahvat yhteen kyynärpäät hieman koukussa.",
+    "Palauta hitaasti. Kädet eivät mene vartalon taakse."
+   ],
+   "xp": 15,
+   "askel": 5,
+   "alku": 15,
+   "sali": true,
+   "kuva": [
+    "kuvat/pecdeck.webp",
+    812,
+    400
+   ],
+   "lihakset": "Rinta",
+   "valine": "Laite",
+   "muut": "pec deck, peck deck"
+  },
+  "polvipunnerrus": {
+   "nimi": "Punnerrus polvet maassa",
+   "tyyppi": "keho",
+   "ryhma": "työntö",
+   "rasitus": [
+    "olkapää",
+    "ranne",
+    "polvi"
+   ],
+   "ohje": [
+    "Polvet pehmusteella, vartalo suorana polvista päähän.",
+    "Laske rinta lähelle lattiaa.",
+    "Työnnä ylös. Lantio ei notkahda."
+   ],
+   "xp": 20,
+   "kuva": [
+    "kuvat/polvipunnerrus.webp",
+    812,
+    400
+   ],
+   "vaikeampi": "punnerrus",
+   "lihakset": "Rinta, ojentajat, etuolkapäät",
+   "valine": "Ei välineitä",
+   "muut": "knee push-up"
+  },
+  "lattiapunnerrus": {
+   "nimi": "Punnerrus lattialla käsipainoilla",
+   "tyyppi": "kg",
+   "ryhma": "työntö",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Selinmakuulla lattialla, polvet koukussa.",
+    "Laske painot, kunnes olkavarret koskettavat lattiaa.",
+    "Työnnä ylös painot rinnan yläpuolelle."
+   ],
+   "xp": 20,
+   "askel": 1,
+   "alku": 5,
+   "kuva": [
+    "kuvat/lattiapunnerrus.webp",
+    812,
+    400
+   ],
+   "lihakset": "Rinta, ojentajat",
+   "valine": "Käsipainot",
+   "muut": "floor press"
+  },
+  "vinotanko": {
+   "nimi": "Vinopenkkipunnerrus tangolla",
+   "tyyppi": "kg",
+   "ryhma": "työntö",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Penkki loivassa kulmassa, lapaluut yhteen.",
+    "Laske tanko hallitusti rinnan yläosaan.",
+    "Työnnä ylös. Käytä varmistajaa tai turvarautoja."
+   ],
+   "xp": 20,
+   "askel": 2.5,
+   "alku": 20,
+   "sali": true,
+   "vaativa": true,
+   "tanko": true,
+   "kuva": [
+    "kuvat/vinotanko.webp",
+    812,
+    400
+   ],
+   "lihakset": "Rinnan yläosa, etuolkapäät, ojentajat",
+   "valine": "Tanko ja penkki",
+   "muut": "incline bench press"
+  },
+  "avleuka": {
+   "nimi": "Leuanveto avustavassa laitteessa",
+   "tyyppi": "keho",
+   "ryhma": "veto",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Polvet tai jalat alustalle. Suurempi paino laitteessa auttaa enemmän.",
+    "Vedä leuka kahvojen tasolle, kyynärpäät alas.",
+    "Laske hitaasti. Kirjoita avustuksen määrä muistiinpanoon."
+   ],
+   "xp": 20,
+   "sali": true,
+   "kuva": [
+    "kuvat/avleuka.webp",
+    812,
+    400
+   ],
+   "vaikeampi": "leuanveto",
+   "lihakset": "Leveä selkälihas, hauis",
+   "valine": "Laite",
+   "muut": "assisted pull-up"
+  },
+  "vastaleuka": {
+   "nimi": "Leuanveto vastaotteella",
+   "tyyppi": "keho",
+   "ryhma": "veto",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Vaatii tukevan leuanvetotangon. Kämmenet itseesi päin.",
+    "Vedä leuka tangon tasolle ilman heilautusta.",
+    "Laske hitaasti suorille käsille."
+   ],
+   "xp": 20,
+   "vaativa": true,
+   "kuva": [
+    "kuvat/vastaleuka.webp",
+    812,
+    400
+   ],
+   "lihakset": "Leveä selkälihas, hauis",
+   "valine": "Leuanvetotanko",
+   "muut": "chin-up"
+  },
+  "penkkisoutu": {
+   "nimi": "Soutu rinta penkkiä vasten",
+   "tyyppi": "kg",
+   "ryhma": "veto",
+   "rasitus": [
+    "olkapää"
+   ],
+   "ohje": [
+    "Penkki loivaan kulmaan, rinta penkkiä vasten.",
+    "Vedä painot kohti kylkiä ja lapaluut yhteen.",
+    "Laske hitaasti. Rinta pysyy penkissä."
+   ],
+   "xp": 20,
+   "askel": 1,
+   "alku": 6,
+   "sali": true,
+   "kuva": [
+    "kuvat/penkkisoutu.webp",
+    812,
+    400
+   ],
+   "lihakset": "Yläselkä, leveä selkälihas, hauis",
+   "valine": "Käsipainot ja penkki",
+   "muut": "chest supported row"
+  },
+  "vaakaleuka": {
+   "nimi": "Vaakasoutu tangon alla",
+   "tyyppi": "keho",
+   "ryhma": "veto",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Tanko lukittuna telineeseen, vartalo suorana tangon alla.",
+    "Vedä rinta kohti tankoa.",
+    "Laske hitaasti. Helpompi, kun tanko on korkeammalla."
+   ],
+   "xp": 20,
+   "sali": true,
+   "kuva": [
+    "kuvat/vaakaleuka.webp",
+    812,
+    400
+   ],
+   "lihakset": "Yläselkä, leveä selkälihas, hauis",
+   "valine": "Tanko ja teline",
+   "muut": "inverted row"
+  },
+  "laitesoutu": {
+   "nimi": "Soutulaite, rinta tuettuna",
+   "tyyppi": "kg",
+   "ryhma": "veto",
+   "rasitus": [
+    "olkapää"
+   ],
+   "ohje": [
+    "Säädä rintatuki niin, että yllät kahvoihin kädet suorina.",
+    "Vedä kahvat kohti kylkiä ja lapaluut yhteen.",
+    "Palauta hitaasti."
+   ],
+   "xp": 20,
+   "askel": 5,
+   "alku": 20,
+   "sali": true,
+   "kuva": [
+    "kuvat/laitesoutu.webp",
+    812,
+    400
+   ],
+   "lihakset": "Yläselkä, leveä selkälihas, hauis",
+   "valine": "Laite",
+   "muut": "machine row"
+  },
+  "tankopysty": {
+   "nimi": "Pystypunnerrus tangolla",
+   "tyyppi": "kg",
+   "ryhma": "hartiat",
+   "rasitus": [
+    "olkapää",
+    "ranne",
+    "selkä"
+   ],
+   "ohje": [
+    "Tanko etuolkapäiden korkeudella, vatsa ja pakarat tiukkana.",
+    "Työnnä tanko suoraan ylös.",
+    "Laske hitaasti. Älä nojaa taakse."
+   ],
+   "xp": 20,
+   "askel": 2.5,
+   "alku": 20,
+   "sali": true,
+   "vaativa": true,
+   "tanko": true,
+   "kuva": [
+    "kuvat/tankopysty.webp",
+    812,
+    400
+   ],
+   "lihakset": "Olkapäät, ojentajat, keskivartalo",
+   "valine": "Tanko",
+   "muut": "overhead press, OHP"
+  },
+  "taljavipu": {
+   "nimi": "Vipunosto sivulle taljassa",
+   "tyyppi": "kg",
+   "ryhma": "hartiat",
+   "rasitus": [
+    "olkapää"
+   ],
+   "ohje": [
+    "Seiso kylki taljaan päin, kahva ulommassa kädessä.",
+    "Nosta käsi sivulle enintään hartian korkeudelle.",
+    "Laske hitaasti. Tee molemmat puolet."
+   ],
+   "xp": 10,
+   "askel": 2.5,
+   "alku": 2.5,
+   "sali": true,
+   "puolet": true,
+   "kuva": [
+    "kuvat/taljavipu.webp",
+    812,
+    400
+   ],
+   "lihakset": "Olkapäiden sivut",
+   "valine": "Talja",
+   "muut": "cable lateral raise"
+  },
+  "takalaite": {
+   "nimi": "Takaolkapäät laitteessa",
+   "tyyppi": "kg",
+   "ryhma": "takaolkapää",
+   "rasitus": [
+    "olkapää"
+   ],
+   "ohje": [
+    "Istu rinta tukea vasten, kahvat hartioiden korkeudella.",
+    "Vie kädet sivuille kyynärpäät hieman koukussa.",
+    "Palauta hitaasti."
+   ],
+   "xp": 10,
+   "askel": 5,
+   "alku": 10,
+   "sali": true,
+   "kuva": [
+    "kuvat/takalaite.webp",
+    812,
+    400
+   ],
+   "lihakset": "Takaolkapäät, yläselkä",
+   "valine": "Laite",
+   "muut": "reverse fly, reverse pec deck"
+  },
+  "nauhasivulle": {
+   "nimi": "Nauhan veto sivuille",
+   "tyyppi": "keho",
+   "ryhma": "takaolkapää",
+   "rasitus": [
+    "olkapää"
+   ],
+   "ohje": [
+    "Pidä nauhaa suorin käsin rinnan korkeudella.",
+    "Vedä kädet sivuille ja lapaluut yhteen.",
+    "Palauta hitaasti."
+   ],
+   "xp": 10,
+   "kuva": [
+    "kuvat/nauhasivulle.webp",
+    400,
+    400
+   ],
+   "lihakset": "Takaolkapäät, yläselkä",
+   "valine": "Kuminauha",
+   "muut": "band pull-apart"
+  },
+  "tankohauis": {
+   "nimi": "Hauiskääntö tangolla",
+   "tyyppi": "kg",
+   "ryhma": "hauis",
+   "rasitus": [
+    "ranne"
+   ],
+   "ohje": [
+    "Kyynärpäät kylkien vieressä, vartalo paikallaan.",
+    "Nosta tanko kohti hartioita.",
+    "Laske hitaasti ilman heilautusta."
+   ],
+   "xp": 10,
+   "askel": 2.5,
+   "alku": 10,
+   "sali": true,
+   "kuva": [
+    "kuvat/tankohauis.webp",
+    812,
+    400
+   ],
+   "lihakset": "Hauis",
+   "valine": "Tanko",
+   "muut": "barbell curl"
+  },
+  "otsaojennus": {
+   "nimi": "Ojentajat selinmakuulla",
+   "tyyppi": "kg",
+   "ryhma": "ojentajat",
+   "rasitus": [
+    "ranne"
+   ],
+   "ohje": [
+    "Selinmakuulla penkillä, paino kaksin käsin rinnan yläpuolella.",
+    "Laske paino pään suuntaan vain kyynärpäistä koukistaen.",
+    "Ojenna kädet. Pidä paino tukevassa otteessa."
+   ],
+   "xp": 10,
+   "askel": 1,
+   "alku": 4,
+   "sali": true,
+   "kuva": [
+    "kuvat/otsaojennus.webp",
+    812,
+    400
+   ],
+   "lihakset": "Ojentajat",
+   "valine": "Käsipaino ja penkki",
+   "muut": "lying triceps extension, skull crusher"
+  },
+  "kapeapenkki": {
+   "nimi": "Penkkipunnerrus kapealla otteella",
+   "tyyppi": "kg",
+   "ryhma": "ojentajat",
+   "rasitus": [
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Ote noin hartioiden levyinen, lapaluut yhteen.",
+    "Laske tanko rinnan alaosaan, kyynärpäät lähellä kylkiä.",
+    "Työnnä ylös. Käytä varmistajaa tai turvarautoja."
+   ],
+   "xp": 15,
+   "askel": 2.5,
+   "alku": 20,
+   "sali": true,
+   "vaativa": true,
+   "tanko": true,
+   "kuva": [
+    "kuvat/kapeapenkki.webp",
+    812,
+    400
+   ],
+   "lihakset": "Ojentajat, rinta",
+   "valine": "Tanko ja penkki",
+   "muut": "close grip bench press"
+  },
+  "istupohje": {
+   "nimi": "Pohkeet istuen laitteessa",
+   "tyyppi": "kg",
+   "ryhma": "pohkeet",
+   "rasitus": [
+    "nilkka"
+   ],
+   "ohje": [
+    "Päkiät levyn reunalla, pehmuste reisien päällä.",
+    "Nosta kantapäät ylös ja pysähdy hetkeksi.",
+    "Laske hitaasti venytykseen."
+   ],
+   "xp": 10,
+   "askel": 5,
+   "alku": 10,
+   "sali": true,
+   "kuva": [
+    "kuvat/istupohje.webp",
+    812,
+    400
+   ],
+   "lihakset": "Pohkeet",
+   "valine": "Laite",
+   "muut": "seated calf raise"
+  },
+  "kppohje": {
+   "nimi": "Pohjenousu käsipainoilla",
+   "tyyppi": "kg",
+   "ryhma": "pohkeet",
+   "rasitus": [
+    "nilkka"
+   ],
+   "ohje": [
+    "Seiso painot sivuilla, jalat lantion levyisesti.",
+    "Nouse päkiöille ja pysähdy hetkeksi.",
+    "Laske kantapäät hitaasti."
+   ],
+   "xp": 10,
+   "askel": 1,
+   "alku": 4,
+   "kuva": [
+    "kuvat/kppohje.webp",
+    812,
+    400
+   ],
+   "lihakset": "Pohkeet",
+   "valine": "Käsipainot",
+   "muut": "dumbbell calf raise"
+  },
+  "taljarutistus": {
+   "nimi": "Vatsarutistus taljassa",
+   "tyyppi": "kg",
+   "ryhma": "keskivartalo",
+   "rasitus": [
+    "selkä",
+    "polvi"
+   ],
+   "ohje": [
+    "Polvillaan taljan edessä, köysi pään vieressä.",
+    "Rutista kylkiluut kohti lantiota. Älä vedä käsillä.",
+    "Palauta hitaasti."
+   ],
+   "xp": 10,
+   "askel": 2.5,
+   "alku": 10,
+   "sali": true,
+   "kuva": [
+    "kuvat/taljarutistus.webp",
+    812,
+    400
+   ],
+   "lihakset": "Vatsa",
+   "valine": "Talja",
+   "muut": "cable crunch"
+  },
+  "lantiorutistus": {
+   "nimi": "Käänteinen vatsarutistus",
+   "tyyppi": "keho",
+   "ryhma": "keskivartalo",
+   "rasitus": [
+    "selkä"
+   ],
+   "ohje": [
+    "Selinmakuulla, polvet koukussa lantion yläpuolella.",
+    "Nosta lantio irti lattiasta vatsalihaksilla.",
+    "Laske hitaasti ilman vauhtia."
+   ],
+   "xp": 10,
+   "kuva": [
+    "kuvat/lantiorutistus.webp",
+    812,
+    400
+   ],
+   "lihakset": "Vatsa",
+   "valine": "Ei välineitä",
+   "muut": "reverse crunch"
+  },
+  "vatsapyora": {
+   "nimi": "Vatsapyörä",
+   "tyyppi": "keho",
+   "ryhma": "keskivartalo",
+   "rasitus": [
+    "selkä",
+    "olkapää",
+    "ranne"
+   ],
+   "ohje": [
+    "Polvillaan pehmusteella, pyörä hartioiden alla.",
+    "Rullaa eteen vain niin pitkälle, että selkä ei notkahda.",
+    "Vedä takaisin vatsa tiukkana."
+   ],
+   "xp": 10,
+   "vaativa": true,
+   "kuva": [
+    "kuvat/vatsapyora.webp",
+    812,
+    400
+   ],
+   "lihakset": "Vatsa, leveä selkälihas",
+   "valine": "Vatsapyörä",
+   "muut": "ab wheel"
+  },
+  "kantokavely": {
+   "nimi": "Kävely painot käsissä",
+   "tyyppi": "aika",
+   "ryhma": "keskivartalo",
+   "rasitus": [
+    "selkä",
+    "ranne"
+   ],
+   "ohje": [
+    "Ota raskaahkot painot molempiin käsiin, selkä suorana.",
+    "Kävele lyhyin askelin hartiat alhaalla.",
+    "Laske painot lattialle jalat koukistaen."
+   ],
+   "xp": 10,
+   "kuva": [
+    "kuvat/kantokavely.webp",
+    400,
+    400
+   ],
+   "lihakset": "Keskivartalo, epäkkäät, kyynärvarret",
+   "valine": "Käsipainot",
+   "muut": "farmer's walk, farmarikävely"
+  }
+ },
+ "erikoiset": [],
+ "xp": {
+  "treeni": 30,
+  "minuutti": 2,
+  "maxMin": 60,
+  "viikko": 100,
+  "tehtava": 50
+ },
+ "lopetus": {
+  "min": 5,
+  "xp": 10,
+  "a": [
+   {
+    "nimi": "Yhdellä jalalla seisominen",
+    "kesto": "30 s kummallakin jalalla",
+    "ohje": "Seiso seinän tai tukevan tuolin vieressä. Ota tukea, jos horjut.",
+    "rasitus": [
+     "polvi",
+     "lonkka",
+     "nilkka"
+    ],
+    "kuva": [
+     "kuvat/v_jalka.webp",
+     400,
+     400
+    ]
+   },
+   {
+    "nimi": "Lonkan etuosan venytys",
+    "kesto": "30 s kummallekin puolelle",
+    "ohje": "Mene toispolviseisontaan, polven alla pehmuste. Jännitä pakara ja työnnä lantiota eteen.",
+    "rasitus": [
+     "polvi",
+     "lonkka"
+    ],
+    "kuva": [
+     "kuvat/v_lonkka.webp",
+     400,
+     400
+    ]
+   },
+   {
+    "nimi": "Ylävartalon kierto istuen",
+    "kesto": "6 kertaa kummallekin puolelle",
+    "ohje": "Istu ryhdikkäästi, kädet ristissä rinnalla. Kierrä hitaasti sivulle.",
+    "rasitus": [
+     "selkä"
+    ]
+   },
+   {
+    "nimi": "Käsien nosto seinää vasten",
+    "kesto": "10 kertaa",
+    "ohje": "Seiso selkä seinää vasten. Liu'uta käsiä ylös ja alas sen verran kuin liike on kivuton.",
+    "rasitus": [
+     "olkapää"
+    ]
+   }
+  ],
+  "b": [
+   {
+    "nimi": "Viivakävely",
+    "kesto": "2 kertaa 10 askelta",
+    "ohje": "Kävele seinän vieressä niin, että kantapää osuu toisen jalan varpaisiin.",
+    "rasitus": [
+     "polvi",
+     "lonkka",
+     "nilkka"
+    ],
+    "kuva": [
+     "kuvat/v_viiva.webp",
+     400,
+     400
+    ]
+   },
+   {
+    "nimi": "Takareiden venytys",
+    "kesto": "30 s kummallekin puolelle",
+    "ohje": "Nosta kantapää matalalle askelmalle. Pidä selkä suorana ja kallistu lonkista eteen.",
+    "rasitus": [
+     "selkä",
+     "lonkka"
+    ]
+   },
+   {
+    "nimi": "Yläselän pyöristys ja avaus",
+    "kesto": "8 kertaa",
+    "ohje": "Istu tuolin reunalla. Pyöristä yläselkä ja avaa sitten rinta hitaasti.",
+    "rasitus": [
+     "selkä"
+    ]
+   },
+   {
+    "nimi": "Rintalihasten venytys",
+    "kesto": "30 s kummallekin puolelle",
+    "ohje": "Kyynärvarsi ovenkarmia vasten hartian korkeudella. Käännä vartaloa poispäin.",
+    "rasitus": [
+     "olkapää"
+    ]
+   }
+  ],
+  "c": [
+   {
+    "nimi": "Yhdellä jalalla, pää kääntyy",
+    "kesto": "20 s kummallakin jalalla",
+    "ohje": "Seiso seinän vieressä ja käännä päätä hitaasti sivulta sivulle. Ota tukea heti, jos horjut.",
+    "rasitus": [
+     "polvi",
+     "lonkka",
+     "nilkka"
+    ]
+   },
+   {
+    "nimi": "Kurotus yhdellä jalalla",
+    "kesto": "6 kertaa kummallakin jalalla",
+    "ohje": "Seiso seinän vieressä ja kosketa toisen jalan varpailla lattiaa eteen, sivulle ja taakse.",
+    "rasitus": [
+     "polvi",
+     "lonkka",
+     "nilkka"
+    ]
+   },
+   {
+    "nimi": "Lonkan etuosan venytys",
+    "kesto": "30 s kummallekin puolelle",
+    "ohje": "Mene toispolviseisontaan, polven alla pehmuste. Jännitä pakara ja työnnä lantiota eteen.",
+    "rasitus": [
+     "polvi",
+     "lonkka"
+    ],
+    "kuva": [
+     "kuvat/v_lonkka.webp",
+     400,
+     400
+    ]
+   },
+   {
+    "nimi": "Ylävartalon kierto istuen",
+    "kesto": "6 kertaa kummallekin puolelle",
+    "ohje": "Istu ryhdikkäästi, kädet ristissä rinnalla. Kierrä hitaasti sivulle.",
+    "rasitus": [
+     "selkä"
+    ]
+   }
+  ]
+ },
+ "aamu": [
+  {
+   "nimi": "Ryhdin avaus",
+   "kesto": "8 kertaa",
+   "ohje": "Seiso ja nosta kädet hengittäen ylös. Laske ne sivukautta alas.",
+   "rasitus": [
+    "olkapää"
+   ]
+  },
+  {
+   "nimi": "Lonkkien pyöritys",
+   "kesto": "8 kertaa kumpaankin suuntaan",
+   "ohje": "Kädet lantiolla. Pyöritä lantiota rauhassa.",
+   "rasitus": [
+    "lonkka",
+    "selkä"
+   ]
+  },
+  {
+   "nimi": "Kyykky tuolille",
+   "kesto": "8 kertaa",
+   "ohje": "Istu tuolin reunalle ja nouse ylös omaan tahtiin.",
+   "rasitus": [
+    "polvi",
+    "lonkka"
+   ]
+  },
+  {
+   "nimi": "Nilkkojen nosto",
+   "kesto": "12 kertaa",
+   "ohje": "Pidä kiinni tuolista. Nouse päkiöille ja laske hitaasti.",
+   "rasitus": [
+    "nilkka"
+   ]
+  },
+  {
+   "nimi": "Ylävartalon kierto",
+   "kesto": "8 kertaa kumpaankin suuntaan",
+   "ohje": "Seiso tukevasti ja kierrä ylävartaloa kevyesti, kädet rentoina.",
+   "rasitus": [
+    "selkä"
+   ]
+  }
+ ],
+ "lammittely": {
+  "min": 5,
+  "yla": [
+   {
+    "nimi": "Käsien nosto ylös",
+    "kesto": "10 kertaa",
+    "ohje": "Nosta kädet hartioilta suoraan ylös ja laske hitaasti.",
+    "rasitus": [
+     "olkapää"
+    ],
+    "kuva": [
+     "kuvat/v_ylos.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Käsien nosto sivulle",
+    "kesto": "10 kertaa",
+    "ohje": "Nosta kädet sivuille hartioiden korkeudelle ja laske hitaasti.",
+    "rasitus": [
+     "olkapää"
+    ],
+    "kuva": [
+     "kuvat/v_sivulle.webp",
+     812,
+     400
+    ]
+   }
+  ],
+  "ala": [
+   {
+    "nimi": "Kyykky ilman painoa",
+    "kesto": "10 kertaa",
+    "ohje": "Laske rauhassa niin alas kuin se tuntuu hyvältä.",
+    "rasitus": [
+     "polvi",
+     "lonkka"
+    ],
+    "kuva": [
+     "kuvat/v_kyykky.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Jalan heilautus",
+    "kesto": "10 kertaa kummallakin jalalla",
+    "ohje": "Ota tukea seinästä. Heilauta jalkaa rennosti eteen ja taakse.",
+    "rasitus": [
+     "lonkka",
+     "nilkka"
+    ],
+    "kuva": [
+     "kuvat/v_heilautus.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Taivutus lonkista",
+    "kesto": "8 kertaa",
+    "ohje": "Vie lantiota taakse selkä suorana ja nouse ylös.",
+    "rasitus": [
+     "selkä",
+     "lonkka"
+    ],
+    "kuva": [
+     "kuvat/v_taivutus.webp",
+     812,
+     400
+    ]
+   }
+  ],
+  "koko": [
+   {
+    "nimi": "Kyykky ilman painoa",
+    "kesto": "10 kertaa",
+    "ohje": "Laske rauhassa niin alas kuin se tuntuu hyvältä.",
+    "rasitus": [
+     "polvi",
+     "lonkka"
+    ],
+    "kuva": [
+     "kuvat/v_kyykky.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Taivutus lonkista",
+    "kesto": "8 kertaa",
+    "ohje": "Vie lantiota taakse selkä suorana ja nouse ylös.",
+    "rasitus": [
+     "selkä",
+     "lonkka"
+    ],
+    "kuva": [
+     "kuvat/v_taivutus.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Käsien nosto ylös",
+    "kesto": "10 kertaa",
+    "ohje": "Nosta kädet hartioilta suoraan ylös ja laske hitaasti.",
+    "rasitus": [
+     "olkapää"
+    ],
+    "kuva": [
+     "kuvat/v_ylos.webp",
+     812,
+     400
+    ]
+   }
+  ]
+ },
+ "kuntopiiri": {
+  "tyo": 40,
+  "lepo": 20,
+  "kierroslepo": 90,
+  "kierrokset": [
+   3,
+   4,
+   5
+  ],
+  "xpKierros": 20,
+  "sali": [
+   {
+    "nimi": "Soutulaite",
+    "ohje": "Työnnä jaloilla, vedä kahva vatsaan. Selkä pysyy suorana.",
+    "helpompi": "Souda rauhallisemmin.",
+    "kuva": [
+     "kuvat/k_soutu.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Kyykky, paino rinnalla",
+    "ohje": "Laske syvälle, nouse nopeasti. Valitse paino, jolla jaksat 40 sekuntia.",
+    "helpompi": "Tee ilman painoa.",
+    "kuva": [
+     "kuvat/maljakyykky.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Punnerrus",
+    "ohje": "Vartalo suorana, rinta lähelle lattiaa.",
+    "helpompi": "Polvet maassa.",
+    "kuva": [
+     "kuvat/punnerrus.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Kahvakuulaheilautus",
+    "ohje": "Lantio tekee työn, selkä pysyy suorana.",
+    "helpompi": "Kevyempi kuula tai maastaveto kuulalla.",
+    "kuva": [
+     "kuvat/heilautus.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Vaakasoutu tangon alla",
+    "ohje": "Vedä rinta kohti tankoa, vartalo suorana.",
+    "helpompi": "Nosta tanko korkeammalle.",
+    "kuva": [
+     "kuvat/vaakaleuka.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Askelmalle nousu",
+    "ohje": "Vaihda jalkaa jokaisella nousulla. Ei painoja.",
+    "helpompi": "Käytä matalampaa askelmaa.",
+    "kuva": [
+     "kuvat/porrasnousu.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Pallon paiskaus",
+    "ohje": "Nosta pallo pään yläpuolelle ja paiskaa lattiaan. Kyykisty nostamaan.",
+    "helpompi": "Kevyempi pallo.",
+    "kuva": [
+     "kuvat/k_pallo.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Vuorikiipeilijä",
+    "ohje": "Punnerrusasento. Vie polvia vuorotellen nopeasti rintaa kohti.",
+    "helpompi": "Astu jalat rauhassa eteen yksi kerrallaan.",
+    "kuva": [
+     "kuvat/k_kiipeily.webp",
+     812,
+     400
+    ]
+   }
+  ],
+  "koti": [
+   {
+    "nimi": "Haaraperushyppy",
+    "ohje": "Jalat auki ja kädet ylös, sitten takaisin yhteen.",
+    "helpompi": "Astu sivulle hyppäämättä.",
+    "kuva": [
+     "kuvat/k_haara.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Punnerrus",
+    "ohje": "Vartalo suorana, rinta lähelle lattiaa.",
+    "helpompi": "Polvet maassa.",
+    "kuva": [
+     "kuvat/punnerrus.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Kyykkyhyppy",
+    "ohje": "Kyykisty, hyppää ylös ja laskeudu pehmeästi.",
+    "helpompi": "Kyykky ilman hyppyä.",
+    "kuva": [
+     "kuvat/k_kyykkyhyppy.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Vuorikiipeilijä",
+    "ohje": "Punnerrusasento. Vie polvia vuorotellen nopeasti rintaa kohti.",
+    "helpompi": "Astu jalat rauhassa eteen yksi kerrallaan.",
+    "kuva": [
+     "kuvat/k_kiipeily.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Kävelevä askelkyykky",
+    "ohje": "Pitkä askel eteen, polvi lähelle lattiaa. Vaihda jalkaa.",
+    "helpompi": "Lyhyempi askel tai tuki seinästä.",
+    "kuva": [
+     "kuvat/kavelyaskel.webp",
+     812,
+     400
+    ]
+   },
+   {
+    "nimi": "Burpee",
+    "ohje": "Kyykky, jalat taakse, punnerrus, jalat eteen ja hyppy ylös.",
+    "helpompi": "Astu jalat taakse ja eteen, jätä hyppy ja punnerrus pois.",
+    "kuva": [
+     "kuvat/k_burpee.webp",
+     400,
+     400
+    ]
+   },
+   {
+    "nimi": "Polvennostojuoksu",
+    "ohje": "Juokse paikallaan polvet korkealla.",
+    "helpompi": "Marssi paikallaan.",
+    "kuva": [
+     "kuvat/k_polvi.webp",
+     400,
+     400
+    ]
+   },
+   {
+    "nimi": "Lankku",
+    "ohje": "Vartalo suorana, vatsa ja pakarat tiukkana.",
+    "helpompi": "Polvet maassa.",
+    "kuva": [
+     "kuvat/lankku.webp",
+     400,
+     400
+    ]
+   }
+  ]
+ }
+}

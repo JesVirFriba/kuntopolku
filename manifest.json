@@ -1,0 +1,18 @@
+{
+ "id": "./",
+ "name": "Kuntopolku",
+ "short_name": "Kuntopolku",
+ "description": "Kuntosali- ja peruskuntosovellus: valmis ohjelma, kirjaus ja kehitys.",
+ "lang": "fi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f2f4f3",
+ "theme_color": "#f2f4f3",
+ "icons": [
+  {"src": "kuvake-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "kuvake-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "kuvake-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+  {"src": "kuvake.svg", "sizes": "any", "type": "image/svg+xml"}
+ ]
+}

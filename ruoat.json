@@ -1,0 +1,2465 @@
+{
+ "versio": 1,
+ "paivitetty": "2026-12-25",
+ "ainekset": {
+  "kaura": {
+   "n": "kaurahiutaleita",
+   "y": "dl",
+   "o": "Kuivat",
+   "al": [
+    "gluteeni"
+   ],
+   "korv": {
+    "gluteeni": "gluteenittomia kaurahiutaleita"
+   }
+  },
+  "mysli": {
+   "n": "sokeroimatonta mysliä",
+   "y": "dl",
+   "o": "Kuivat",
+   "al": [
+    "gluteeni",
+    "pähkinä"
+   ],
+   "korv": {
+    "gluteeni": "gluteenitonta mysliä"
+   }
+  },
+  "riisi": {
+   "n": "täysjyväriisiä",
+   "y": "dl",
+   "o": "Kuivat"
+  },
+  "pasta": {
+   "n": "täysjyväpastaa",
+   "y": "g",
+   "o": "Kuivat",
+   "al": [
+    "gluteeni"
+   ],
+   "korv": {
+    "gluteeni": "gluteenitonta pastaa"
+   }
+  },
+  "nuudeli": {
+   "n": "täysjyvänuudeleita",
+   "y": "g",
+   "o": "Kuivat",
+   "al": [
+    "gluteeni"
+   ],
+   "korv": {
+    "gluteeni": "riisinuudeleita"
+   }
+  },
+  "kvinoa": {
+   "n": "kvinoaa",
+   "y": "dl",
+   "o": "Kuivat"
+  },
+  "linssi": {
+   "n": "punaisia linssejä",
+   "y": "dl",
+   "o": "Kuivat"
+  },
+  "tortilla": {
+   "n": "täysjyvätortilloja",
+   "y": "kpl",
+   "o": "Kuivat",
+   "al": [
+    "gluteeni"
+   ],
+   "korv": {
+    "gluteeni": "maissitortilloja"
+   }
+  },
+  "ruisleipa": {
+   "n": "ruisleipäviipaleita",
+   "y": "kpl",
+   "o": "Leipä",
+   "al": [
+    "gluteeni"
+   ],
+   "korv": {
+    "gluteeni": "gluteenittomia leipäviipaleita"
+   }
+  },
+  "nakki": {
+   "n": "täysjyvänäkkileipiä",
+   "y": "kpl",
+   "o": "Leipä",
+   "al": [
+    "gluteeni"
+   ],
+   "korv": {
+    "gluteeni": "gluteenittomia näkkileipiä"
+   }
+  },
+  "peruna": {
+   "n": "perunoita",
+   "y": "kpl",
+   "o": "Vihannekset"
+  },
+  "bataatti": {
+   "n": "bataattia",
+   "y": "g",
+   "o": "Vihannekset"
+  },
+  "porkkana": {
+   "n": "porkkanoita",
+   "y": "kpl",
+   "o": "Vihannekset"
+  },
+  "sipuli": {
+   "n": "sipuleita",
+   "y": "kpl",
+   "o": "Vihannekset"
+  },
+  "vsipuli": {
+   "n": "valkosipulinkynsiä",
+   "y": "kpl",
+   "o": "Vihannekset"
+  },
+  "paprika": {
+   "n": "paprikoita",
+   "y": "kpl",
+   "o": "Vihannekset"
+  },
+  "tomaatti": {
+   "n": "tomaatteja",
+   "y": "kpl",
+   "o": "Vihannekset"
+  },
+  "kurkku": {
+   "n": "kurkkua",
+   "y": "g",
+   "o": "Vihannekset"
+  },
+  "salaatti": {
+   "n": "salaattia",
+   "y": "g",
+   "o": "Vihannekset"
+  },
+  "pinaatti": {
+   "n": "pinaattia",
+   "y": "g",
+   "o": "Vihannekset"
+  },
+  "parsakaali": {
+   "n": "parsakaalia",
+   "y": "g",
+   "o": "Vihannekset"
+  },
+  "kaali": {
+   "n": "kaalia",
+   "y": "g",
+   "o": "Vihannekset"
+  },
+  "avokado": {
+   "n": "avokadoja",
+   "y": "kpl",
+   "o": "Vihannekset"
+  },
+  "punajuuri": {
+   "n": "keitettyä punajuurta",
+   "y": "g",
+   "o": "Vihannekset"
+  },
+  "sitruuna": {
+   "n": "sitruunoita",
+   "y": "kpl",
+   "o": "Vihannekset"
+  },
+  "yrtti": {
+   "n": "tuoreita yrttejä",
+   "y": "ruukku",
+   "o": "Vihannekset"
+  },
+  "omena": {
+   "n": "omenoita",
+   "y": "kpl",
+   "o": "Hedelmät"
+  },
+  "banaani": {
+   "n": "banaaneja",
+   "y": "kpl",
+   "o": "Hedelmät"
+  },
+  "hedelma": {
+   "n": "hedelmiä",
+   "y": "kpl",
+   "o": "Hedelmät"
+  },
+  "marja": {
+   "n": "marjoja",
+   "y": "dl",
+   "o": "Pakasteet"
+  },
+  "herne": {
+   "n": "herneitä",
+   "y": "dl",
+   "o": "Pakasteet"
+  },
+  "wokvih": {
+   "n": "wokkivihanneksia",
+   "y": "g",
+   "o": "Pakasteet"
+  },
+  "keittovih": {
+   "n": "keittojuureksia",
+   "y": "g",
+   "o": "Pakasteet",
+   "al": [
+    "selleri"
+   ]
+  },
+  "edamame": {
+   "n": "edamamepapuja",
+   "y": "g",
+   "o": "Pakasteet",
+   "al": [
+    "soija"
+   ]
+  },
+  "lohi": {
+   "n": "lohta",
+   "y": "g",
+   "o": "Kala",
+   "al": [
+    "kala"
+   ],
+   "el": "K"
+  },
+  "kirjolohi": {
+   "n": "kirjolohta",
+   "y": "g",
+   "o": "Kala",
+   "al": [
+    "kala"
+   ],
+   "el": "K"
+  },
+  "seiti": {
+   "n": "seitä",
+   "y": "g",
+   "o": "Kala",
+   "al": [
+    "kala"
+   ],
+   "el": "K"
+  },
+  "tonnikala": {
+   "n": "tonnikalaa vedessä, valutettuna",
+   "y": "g",
+   "o": "Säilykkeet",
+   "al": [
+    "kala"
+   ],
+   "el": "K"
+  },
+  "broileri": {
+   "n": "broilerin fileetä",
+   "y": "g",
+   "o": "Liha",
+   "el": "S"
+  },
+  "kypsabro": {
+   "n": "kypsää broileria",
+   "y": "g",
+   "o": "Liha",
+   "el": "S"
+  },
+  "nauta": {
+   "n": "naudan suikaleita",
+   "y": "g",
+   "o": "Liha",
+   "el": "L"
+  },
+  "jauheliha": {
+   "n": "vähärasvaista naudan jauhelihaa",
+   "y": "g",
+   "o": "Liha",
+   "el": "L"
+  },
+  "tofu": {
+   "n": "tofua",
+   "y": "g",
+   "o": "Maito ja kasviproteiinit",
+   "al": [
+    "soija"
+   ]
+  },
+  "harkis": {
+   "n": "härkäpapumuruja",
+   "y": "g",
+   "o": "Maito ja kasviproteiinit"
+  },
+  "falafel": {
+   "n": "falafeleja",
+   "y": "g",
+   "o": "Maito ja kasviproteiinit",
+   "al": [
+    "gluteeni"
+   ],
+   "korv": {
+    "gluteeni": "gluteenittomia falafeleja"
+   }
+  },
+  "hummus": {
+   "n": "hummusta",
+   "y": "g",
+   "o": "Maito ja kasviproteiinit",
+   "al": [
+    "seesami"
+   ]
+  },
+  "maito": {
+   "n": "rasvatonta maitoa",
+   "y": "dl",
+   "o": "Maito ja kasviproteiinit",
+   "al": [
+    "maito"
+   ],
+   "el": "M",
+   "korv": {
+    "maito": "täydennettyä kasvijuomaa"
+   }
+  },
+  "jogurtti": {
+   "n": "maustamatonta jogurttia",
+   "y": "dl",
+   "o": "Maito ja kasviproteiinit",
+   "al": [
+    "maito"
+   ],
+   "el": "M",
+   "korv": {
+    "maito": "maustamatonta kasvigurttia"
+   }
+  },
+  "rahka": {
+   "n": "maitorahkaa",
+   "y": "g",
+   "o": "Maito ja kasviproteiinit",
+   "al": [
+    "maito"
+   ],
+   "el": "M",
+   "korv": {
+    "maito": "kasvipohjaista rahkaa"
+   }
+  },
+  "raejuusto": {
+   "n": "raejuustoa",
+   "y": "g",
+   "o": "Maito ja kasviproteiinit",
+   "al": [
+    "maito"
+   ],
+   "el": "M"
+  },
+  "feta": {
+   "n": "salaattijuustoa",
+   "y": "g",
+   "o": "Maito ja kasviproteiinit",
+   "al": [
+    "maito"
+   ],
+   "el": "M"
+  },
+  "ruokakerma": {
+   "n": "kevyttä ruokakermaa",
+   "y": "dl",
+   "o": "Maito ja kasviproteiinit",
+   "al": [
+    "maito"
+   ],
+   "el": "M",
+   "korv": {
+    "maito": "kasvipohjaista ruokakermaa"
+   }
+  },
+  "muna": {
+   "n": "kananmunia",
+   "y": "kpl",
+   "o": "Maito ja kasviproteiinit",
+   "al": [
+    "muna"
+   ],
+   "el": "U"
+  },
+  "tomaattim": {
+   "n": "tomaattimurskaa",
+   "y": "g",
+   "o": "Säilykkeet"
+  },
+  "kikherne": {
+   "n": "keitettyjä kikherneitä",
+   "y": "g",
+   "o": "Säilykkeet"
+  },
+  "papu": {
+   "n": "keitettyjä papuja",
+   "y": "g",
+   "o": "Säilykkeet"
+  },
+  "vlinssi": {
+   "n": "keitettyjä linssejä",
+   "y": "g",
+   "o": "Säilykkeet"
+  },
+  "maissi": {
+   "n": "maissia",
+   "y": "g",
+   "o": "Säilykkeet"
+  },
+  "kookos": {
+   "n": "kevyttä kookosmaitoa",
+   "y": "dl",
+   "o": "Säilykkeet"
+  },
+  "pahkina": {
+   "n": "suolaamattomia pähkinöitä",
+   "y": "g",
+   "o": "Kuivat",
+   "al": [
+    "pähkinä"
+   ]
+  },
+  "siemen": {
+   "n": "siemeniä",
+   "y": "rkl",
+   "o": "Kuivat"
+  },
+  "mpvoi": {
+   "n": "maapähkinävoita",
+   "y": "rkl",
+   "o": "Kuivat",
+   "al": [
+    "pähkinä"
+   ]
+  },
+  "oljy": {
+   "n": "rypsiöljyä",
+   "y": "rkl",
+   "o": "Kaapista"
+  },
+  "soijak": {
+   "n": "soijakastiketta",
+   "y": "rkl",
+   "o": "Kaapista",
+   "al": [
+    "gluteeni",
+    "soija"
+   ],
+   "korv": {
+    "gluteeni": "gluteenitonta soijakastiketta"
+   }
+  },
+  "liemi": {
+   "n": "kasvisliemikuutioita",
+   "y": "kpl",
+   "o": "Kaapista",
+   "al": [
+    "gluteeni",
+    "selleri"
+   ],
+   "korv": {
+    "gluteeni": "gluteenittomia kasvisliemikuutioita"
+   }
+  },
+  "curry": {
+   "n": "currya",
+   "y": "tl",
+   "o": "Kaapista",
+   "al": [
+    "sinappi"
+   ]
+  },
+  "juustokumina": {
+   "n": "juustokuminaa",
+   "y": "tl",
+   "o": "Kaapista"
+  },
+  "paprikaj": {
+   "n": "paprikajauhetta",
+   "y": "tl",
+   "o": "Kaapista"
+  },
+  "kaneli": {
+   "n": "kanelia",
+   "y": "tl",
+   "o": "Kaapista"
+  }
+ },
+ "ateriat": {
+  "puuro": {
+   "nimi": "Kaurapuuro ja marjat",
+   "tyyppi": "aamu",
+   "luokka": "vilja",
+   "min": 10,
+   "aines": [
+    [
+     "kaura",
+     1
+    ],
+    [
+     "maito",
+     2
+    ],
+    [
+     "marja",
+     1.5
+    ],
+    [
+     "siemen",
+     1
+    ]
+   ],
+   "ohje": [
+    "Keitä hiutaleet maidossa miedolla lämmöllä noin 5 minuuttia.",
+    "Lisää päälle marjat ja siemenet."
+   ]
+  },
+  "tuorepuuro": {
+   "nimi": "Tuorepuuro yön yli",
+   "tyyppi": "aamu",
+   "luokka": "vilja",
+   "min": 5,
+   "aines": [
+    [
+     "kaura",
+     1
+    ],
+    [
+     "jogurtti",
+     1.5
+    ],
+    [
+     "maito",
+     0.5
+    ],
+    [
+     "marja",
+     1
+    ],
+    [
+     "siemen",
+     1
+    ]
+   ],
+   "ohje": [
+    "Sekoita kaikki purkissa illalla.",
+    "Anna olla jääkaapissa yön yli."
+   ]
+  },
+  "omenapuuro": {
+   "nimi": "Omena-kanelipuuro",
+   "tyyppi": "aamu",
+   "luokka": "vilja",
+   "min": 10,
+   "aines": [
+    [
+     "kaura",
+     1
+    ],
+    [
+     "maito",
+     2
+    ],
+    [
+     "omena",
+     1
+    ],
+    [
+     "kaneli",
+     0.5
+    ],
+    [
+     "pahkina",
+     20
+    ]
+   ],
+   "ohje": [
+    "Raasta omena ja keitä se hiutaleiden ja maidon kanssa.",
+    "Lisää kaneli ja pähkinät."
+   ]
+  },
+  "rahkakulho": {
+   "nimi": "Rahka, mysli ja marjat",
+   "tyyppi": "aamu",
+   "luokka": "maito",
+   "min": 5,
+   "aines": [
+    [
+     "rahka",
+     200
+    ],
+    [
+     "mysli",
+     0.75
+    ],
+    [
+     "marja",
+     1.5
+    ]
+   ],
+   "ohje": [
+    "Sulata marjat.",
+    "Kokoa rahka, mysli ja marjat kulhoon."
+   ]
+  },
+  "jogumysli": {
+   "nimi": "Jogurtti, banaani ja mysli",
+   "tyyppi": "aamu",
+   "luokka": "maito",
+   "min": 5,
+   "aines": [
+    [
+     "jogurtti",
+     2
+    ],
+    [
+     "banaani",
+     1
+    ],
+    [
+     "mysli",
+     0.75
+    ],
+    [
+     "siemen",
+     1
+    ]
+   ],
+   "ohje": [
+    "Viipaloi banaani.",
+    "Sekoita kaikki kulhossa."
+   ]
+  },
+  "munaleipa": {
+   "nimi": "Ruisleipä, kananmuna ja kasvikset",
+   "tyyppi": "aamu",
+   "luokka": "muna",
+   "min": 10,
+   "aines": [
+    [
+     "ruisleipa",
+     2
+    ],
+    [
+     "muna",
+     2
+    ],
+    [
+     "tomaatti",
+     1
+    ],
+    [
+     "kurkku",
+     50
+    ]
+   ],
+   "ohje": [
+    "Keitä munia 8 minuuttia.",
+    "Kokoa leivät ja syö kasvikset lisäksi."
+   ]
+  },
+  "munakokkeli": {
+   "nimi": "Munakokkeli ja pinaatti",
+   "tyyppi": "aamu",
+   "luokka": "muna",
+   "min": 10,
+   "aines": [
+    [
+     "muna",
+     2
+    ],
+    [
+     "pinaatti",
+     50
+    ],
+    [
+     "ruisleipa",
+     1
+    ],
+    [
+     "tomaatti",
+     1
+    ],
+    [
+     "oljy",
+     0.5
+    ]
+   ],
+   "ohje": [
+    "Paista pinaatti nopeasti öljyssä.",
+    "Lisää vatkatut munat ja sekoita, kunnes ne hyytyvät."
+   ]
+  },
+  "raejleipa": {
+   "nimi": "Ruisleipä, raejuusto ja kurkku",
+   "tyyppi": "aamu",
+   "luokka": "maito",
+   "min": 5,
+   "aines": [
+    [
+     "ruisleipa",
+     2
+    ],
+    [
+     "raejuusto",
+     100
+    ],
+    [
+     "kurkku",
+     80
+    ],
+    [
+     "hedelma",
+     1
+    ]
+   ],
+   "ohje": [
+    "Levitä raejuusto leiville ja lisää kurkku.",
+    "Syö hedelmä lisäksi."
+   ]
+  },
+  "avoleipa": {
+   "nimi": "Avokado-papuleipä",
+   "tyyppi": "aamu",
+   "luokka": "palko",
+   "min": 10,
+   "aines": [
+    [
+     "ruisleipa",
+     2
+    ],
+    [
+     "avokado",
+     0.5
+    ],
+    [
+     "papu",
+     80
+    ],
+    [
+     "tomaatti",
+     1
+    ],
+    [
+     "sitruuna",
+     0.25
+    ]
+   ],
+   "ohje": [
+    "Soseuta avokado ja pavut haarukalla ja mausta sitruunalla.",
+    "Levitä leiville ja lisää tomaatti."
+   ]
+  },
+  "hummusleipa": {
+   "nimi": "Hummusleipä ja kasvikset",
+   "tyyppi": "aamu",
+   "luokka": "palko",
+   "min": 5,
+   "aines": [
+    [
+     "ruisleipa",
+     2
+    ],
+    [
+     "hummus",
+     60
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "hedelma",
+     1
+    ]
+   ],
+   "ohje": [
+    "Levitä hummus leiville ja lisää paprika.",
+    "Syö hedelmä lisäksi."
+   ]
+  },
+  "smoothieaamu": {
+   "nimi": "Marja-kaurasmoothie",
+   "tyyppi": "aamu",
+   "luokka": "vilja",
+   "min": 5,
+   "aines": [
+    [
+     "marja",
+     2
+    ],
+    [
+     "banaani",
+     1
+    ],
+    [
+     "kaura",
+     0.5
+    ],
+    [
+     "maito",
+     2
+    ],
+    [
+     "siemen",
+     1
+    ]
+   ],
+   "ohje": [
+    "Aja kaikki tasaiseksi tehosekoittimessa.",
+    "Juo heti."
+   ]
+  },
+  "tofukokkeli": {
+   "nimi": "Tofukokkeli ja leipä",
+   "tyyppi": "aamu",
+   "luokka": "palko",
+   "min": 10,
+   "aines": [
+    [
+     "tofu",
+     120
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "pinaatti",
+     40
+    ],
+    [
+     "ruisleipa",
+     1
+    ],
+    [
+     "oljy",
+     0.5
+    ],
+    [
+     "curry",
+     0.5
+    ]
+   ],
+   "ohje": [
+    "Murenna tofu ja paista se paprikan ja curryn kanssa.",
+    "Lisää lopuksi pinaatti."
+   ]
+  },
+  "uunilohi": {
+   "nimi": "Uunilohi, perunat ja parsakaali",
+   "tyyppi": "ateria",
+   "luokka": "kala",
+   "min": 40,
+   "aines": [
+    [
+     "lohi",
+     130
+    ],
+    [
+     "peruna",
+     3
+    ],
+    [
+     "parsakaali",
+     200
+    ],
+    [
+     "sitruuna",
+     0.25
+    ],
+    [
+     "oljy",
+     1
+    ]
+   ],
+   "ohje": [
+    "Kuutioi perunat ja paahda niitä öljyssä 225 asteessa 15 minuuttia.",
+    "Lisää lohi ja parsakaali samalle pellille ja jatka 15 minuuttia. Lohi on kypsä, kun se lohkeaa helposti.",
+    "Purista päälle sitruunaa."
+   ]
+  },
+  "lohikeitto": {
+   "nimi": "Lohikeitto",
+   "tyyppi": "ateria",
+   "luokka": "kala",
+   "min": 35,
+   "aines": [
+    [
+     "lohi",
+     120
+    ],
+    [
+     "peruna",
+     3
+    ],
+    [
+     "porkkana",
+     1
+    ],
+    [
+     "sipuli",
+     0.5
+    ],
+    [
+     "ruokakerma",
+     0.75
+    ],
+    [
+     "liemi",
+     0.5
+    ],
+    [
+     "yrtti",
+     0.2
+    ]
+   ],
+   "ohje": [
+    "Keitä kuutioituja perunoita, porkkanaa ja sipulia liemessä 15 minuuttia.",
+    "Lisää ruokakerma ja lohikuutiot ja kypsennä 5 minuuttia.",
+    "Lisää yrtit."
+   ]
+  },
+  "tonnikalapasta": {
+   "nimi": "Tonnikala-tomaattipasta",
+   "tyyppi": "ateria",
+   "luokka": "kala",
+   "min": 20,
+   "aines": [
+    [
+     "pasta",
+     80
+    ],
+    [
+     "tonnikala",
+     100
+    ],
+    [
+     "tomaattim",
+     200
+    ],
+    [
+     "vsipuli",
+     1
+    ],
+    [
+     "pinaatti",
+     60
+    ],
+    [
+     "oljy",
+     0.5
+    ]
+   ],
+   "ohje": [
+    "Keitä pasta.",
+    "Kuullota valkosipuli, lisää tomaattimurska ja keitä 10 minuuttia.",
+    "Lisää tonnikala, pinaatti ja pasta."
+   ]
+  },
+  "seiti": {
+   "nimi": "Seiti, perunat ja porkkanaraaste",
+   "tyyppi": "ateria",
+   "luokka": "kala",
+   "min": 30,
+   "aines": [
+    [
+     "seiti",
+     150
+    ],
+    [
+     "peruna",
+     3
+    ],
+    [
+     "porkkana",
+     1.5
+    ],
+    [
+     "sitruuna",
+     0.25
+    ],
+    [
+     "jogurtti",
+     0.5
+    ],
+    [
+     "oljy",
+     1
+    ]
+   ],
+   "ohje": [
+    "Keitä perunat.",
+    "Paista seiti öljyssä 3–4 minuuttia puolelta.",
+    "Raasta porkkana ja mausta sitruunalla. Tarjoa jogurtin kanssa."
+   ]
+  },
+  "lohikulho": {
+   "nimi": "Lohi-riisikulho",
+   "tyyppi": "ateria",
+   "luokka": "kala",
+   "min": 30,
+   "aines": [
+    [
+     "lohi",
+     120
+    ],
+    [
+     "riisi",
+     0.75
+    ],
+    [
+     "kurkku",
+     100
+    ],
+    [
+     "porkkana",
+     1
+    ],
+    [
+     "edamame",
+     60
+    ],
+    [
+     "soijak",
+     1
+    ]
+   ],
+   "ohje": [
+    "Keitä riisi.",
+    "Paista lohi kypsäksi.",
+    "Kokoa kulho ja mausta soijakastikkeella."
+   ]
+  },
+  "kirjolohisal": {
+   "nimi": "Kirjolohi ja kvinoasalaatti",
+   "tyyppi": "ateria",
+   "luokka": "kala",
+   "min": 30,
+   "aines": [
+    [
+     "kirjolohi",
+     120
+    ],
+    [
+     "kvinoa",
+     0.75
+    ],
+    [
+     "tomaatti",
+     1
+    ],
+    [
+     "kurkku",
+     100
+    ],
+    [
+     "pinaatti",
+     40
+    ],
+    [
+     "sitruuna",
+     0.25
+    ],
+    [
+     "oljy",
+     1
+    ]
+   ],
+   "ohje": [
+    "Keitä kvinoa ja paista kirjolohi kypsäksi.",
+    "Sekoita kvinoaan pilkotut kasvikset, öljy ja sitruuna.",
+    "Nosta kala päälle."
+   ]
+  },
+  "tonnikalasal": {
+   "nimi": "Tonnikala-papusalaatti",
+   "tyyppi": "ateria",
+   "luokka": "kala",
+   "min": 10,
+   "aines": [
+    [
+     "tonnikala",
+     100
+    ],
+    [
+     "papu",
+     120
+    ],
+    [
+     "tomaatti",
+     1
+    ],
+    [
+     "kurkku",
+     100
+    ],
+    [
+     "salaatti",
+     50
+    ],
+    [
+     "ruisleipa",
+     1
+    ],
+    [
+     "oljy",
+     1
+    ],
+    [
+     "sitruuna",
+     0.25
+    ]
+   ],
+   "ohje": [
+    "Huuhtele pavut ja pilko kasvikset.",
+    "Sekoita kaikki ja mausta öljyllä ja sitruunalla.",
+    "Syö leivän kanssa."
+   ]
+  },
+  "brokulho": {
+   "nimi": "Broileri-riisikulho",
+   "tyyppi": "ateria",
+   "luokka": "siipi",
+   "min": 30,
+   "aines": [
+    [
+     "broileri",
+     130
+    ],
+    [
+     "riisi",
+     0.75
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "maissi",
+     60
+    ],
+    [
+     "salaatti",
+     40
+    ],
+    [
+     "avokado",
+     0.25
+    ],
+    [
+     "oljy",
+     0.5
+    ],
+    [
+     "paprikaj",
+     0.5
+    ]
+   ],
+   "ohje": [
+    "Keitä riisi.",
+    "Mausta broileri ja paista se täysin kypsäksi.",
+    "Kokoa kulho kasvisten kanssa."
+   ]
+  },
+  "browok": {
+   "nimi": "Broileri-nuudeliwokki",
+   "tyyppi": "ateria",
+   "luokka": "siipi",
+   "min": 20,
+   "aines": [
+    [
+     "broileri",
+     130
+    ],
+    [
+     "nuudeli",
+     70
+    ],
+    [
+     "wokvih",
+     250
+    ],
+    [
+     "soijak",
+     1
+    ],
+    [
+     "vsipuli",
+     1
+    ],
+    [
+     "oljy",
+     1
+    ]
+   ],
+   "ohje": [
+    "Paista broilerisuikaleet täysin kypsiksi.",
+    "Lisää vihannekset ja valkosipuli ja paista 5 minuuttia.",
+    "Lisää keitetyt nuudelit ja soijakastike."
+   ]
+  },
+  "bropelti": {
+   "nimi": "Broileri-bataattipelti",
+   "tyyppi": "ateria",
+   "luokka": "siipi",
+   "min": 45,
+   "aines": [
+    [
+     "broileri",
+     130
+    ],
+    [
+     "bataatti",
+     200
+    ],
+    [
+     "parsakaali",
+     150
+    ],
+    [
+     "sipuli",
+     0.5
+    ],
+    [
+     "jogurtti",
+     0.5
+    ],
+    [
+     "oljy",
+     1
+    ],
+    [
+     "paprikaj",
+     0.5
+    ]
+   ],
+   "ohje": [
+    "Kuutioi bataatti ja sipuli, mausta ja paahda 200 asteessa 15 minuuttia.",
+    "Lisää broileri ja parsakaali ja jatka noin 20 minuuttia, kunnes broileri on täysin kypsä.",
+    "Tarjoa jogurtin kanssa."
+   ]
+  },
+  "brotortilla": {
+   "nimi": "Broileritortillat",
+   "tyyppi": "ateria",
+   "luokka": "siipi",
+   "min": 20,
+   "aines": [
+    [
+     "broileri",
+     120
+    ],
+    [
+     "tortilla",
+     2
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "salaatti",
+     50
+    ],
+    [
+     "tomaatti",
+     1
+    ],
+    [
+     "jogurtti",
+     0.5
+    ],
+    [
+     "juustokumina",
+     0.5
+    ],
+    [
+     "oljy",
+     0.5
+    ]
+   ],
+   "ohje": [
+    "Paista broilerisuikaleet ja paprika, kunnes broileri on täysin kypsää.",
+    "Täytä tortillat kasviksilla, broilerilla ja jogurtilla."
+   ]
+  },
+  "browrap": {
+   "nimi": "Nopea broileriwrap",
+   "tyyppi": "ateria",
+   "luokka": "siipi",
+   "min": 10,
+   "aines": [
+    [
+     "kypsabro",
+     100
+    ],
+    [
+     "tortilla",
+     2
+    ],
+    [
+     "salaatti",
+     50
+    ],
+    [
+     "kurkku",
+     80
+    ],
+    [
+     "porkkana",
+     1
+    ],
+    [
+     "raejuusto",
+     50
+    ]
+   ],
+   "ohje": [
+    "Raasta porkkana ja pilko kurkku.",
+    "Täytä tortillat ja rullaa."
+   ]
+  },
+  "brolinssi": {
+   "nimi": "Broileri-linssikeitto",
+   "tyyppi": "ateria",
+   "luokka": "siipi",
+   "min": 35,
+   "aines": [
+    [
+     "broileri",
+     90
+    ],
+    [
+     "linssi",
+     0.5
+    ],
+    [
+     "porkkana",
+     1
+    ],
+    [
+     "tomaattim",
+     150
+    ],
+    [
+     "sipuli",
+     0.5
+    ],
+    [
+     "liemi",
+     0.5
+    ],
+    [
+     "curry",
+     1
+    ],
+    [
+     "oljy",
+     0.5
+    ]
+   ],
+   "ohje": [
+    "Ruskista sipuli, curry ja broilerikuutiot.",
+    "Lisää muut ainekset ja 3 dl vettä annosta kohti.",
+    "Keitä 20 minuuttia, kunnes linssit ja broileri ovat kypsiä."
+   ]
+  },
+  "jaulikeitto": {
+   "nimi": "Jauheliha-juureskeitto",
+   "tyyppi": "ateria",
+   "luokka": "puna",
+   "min": 40,
+   "aines": [
+    [
+     "jauheliha",
+     110
+    ],
+    [
+     "keittovih",
+     250
+    ],
+    [
+     "peruna",
+     2
+    ],
+    [
+     "liemi",
+     0.5
+    ],
+    [
+     "ruisleipa",
+     1
+    ]
+   ],
+   "ohje": [
+    "Ruskista jauheliha.",
+    "Lisää kuutioidut perunat, juurekset, liemi ja vettä niin, että ne peittyvät.",
+    "Keitä 20 minuuttia ja syö leivän kanssa."
+   ]
+  },
+  "bolognese": {
+   "nimi": "Jauheliha-linssibolognese",
+   "tyyppi": "ateria",
+   "luokka": "puna",
+   "min": 35,
+   "aines": [
+    [
+     "jauheliha",
+     80
+    ],
+    [
+     "linssi",
+     0.3
+    ],
+    [
+     "pasta",
+     70
+    ],
+    [
+     "tomaattim",
+     200
+    ],
+    [
+     "porkkana",
+     1
+    ],
+    [
+     "sipuli",
+     0.5
+    ],
+    [
+     "vsipuli",
+     1
+    ],
+    [
+     "salaatti",
+     50
+    ]
+   ],
+   "ohje": [
+    "Ruskista jauheliha, sipuli ja raastettu porkkana.",
+    "Lisää tomaattimurska, linssit ja 1 dl vettä annosta kohti ja keitä 15 minuuttia.",
+    "Tarjoa pastan ja salaatin kanssa."
+   ]
+  },
+  "nautawok": {
+   "nimi": "Nauta-parsakaaliwokki",
+   "tyyppi": "ateria",
+   "luokka": "puna",
+   "min": 25,
+   "aines": [
+    [
+     "nauta",
+     110
+    ],
+    [
+     "parsakaali",
+     200
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "riisi",
+     0.75
+    ],
+    [
+     "soijak",
+     1
+    ],
+    [
+     "vsipuli",
+     1
+    ],
+    [
+     "oljy",
+     1
+    ]
+   ],
+   "ohje": [
+    "Keitä riisi.",
+    "Paista naudanliha kuumalla pannulla ja nosta sivuun.",
+    "Paista kasvikset, lisää liha, valkosipuli ja soijakastike."
+   ]
+  },
+  "linssibol": {
+   "nimi": "Linssibolognese",
+   "tyyppi": "ateria",
+   "luokka": "palko",
+   "min": 30,
+   "aines": [
+    [
+     "linssi",
+     0.75
+    ],
+    [
+     "pasta",
+     80
+    ],
+    [
+     "tomaattim",
+     200
+    ],
+    [
+     "porkkana",
+     1
+    ],
+    [
+     "sipuli",
+     0.5
+    ],
+    [
+     "vsipuli",
+     1
+    ],
+    [
+     "oljy",
+     1
+    ],
+    [
+     "salaatti",
+     50
+    ]
+   ],
+   "ohje": [
+    "Kuullota sipuli, valkosipuli ja raastettu porkkana.",
+    "Lisää linssit, tomaattimurska ja 2 dl vettä annosta kohti ja keitä 15 minuuttia.",
+    "Tarjoa pastan ja salaatin kanssa."
+   ]
+  },
+  "chili": {
+   "nimi": "Papuchili",
+   "tyyppi": "ateria",
+   "luokka": "palko",
+   "min": 35,
+   "aines": [
+    [
+     "papu",
+     200
+    ],
+    [
+     "tomaattim",
+     200
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "maissi",
+     60
+    ],
+    [
+     "sipuli",
+     0.5
+    ],
+    [
+     "riisi",
+     0.75
+    ],
+    [
+     "juustokumina",
+     1
+    ],
+    [
+     "paprikaj",
+     1
+    ],
+    [
+     "oljy",
+     1
+    ]
+   ],
+   "ohje": [
+    "Keitä riisi.",
+    "Kuullota sipuli, paprika ja mausteet.",
+    "Lisää pavut, maissi ja tomaattimurska ja keitä 15 minuuttia."
+   ]
+  },
+  "kikcurry": {
+   "nimi": "Kikhernecurry",
+   "tyyppi": "ateria",
+   "luokka": "palko",
+   "min": 25,
+   "aines": [
+    [
+     "kikherne",
+     180
+    ],
+    [
+     "kookos",
+     1
+    ],
+    [
+     "tomaattim",
+     100
+    ],
+    [
+     "pinaatti",
+     80
+    ],
+    [
+     "sipuli",
+     0.5
+    ],
+    [
+     "riisi",
+     0.75
+    ],
+    [
+     "curry",
+     2
+    ],
+    [
+     "oljy",
+     0.5
+    ]
+   ],
+   "ohje": [
+    "Keitä riisi.",
+    "Kuullota sipuli ja curry.",
+    "Lisää kikherneet, kookosmaito ja tomaattimurska, keitä 10 minuuttia ja lisää pinaatti."
+   ]
+  },
+  "tofuwok": {
+   "nimi": "Tofu-nuudeliwokki",
+   "tyyppi": "ateria",
+   "luokka": "palko",
+   "min": 20,
+   "aines": [
+    [
+     "tofu",
+     150
+    ],
+    [
+     "nuudeli",
+     70
+    ],
+    [
+     "wokvih",
+     250
+    ],
+    [
+     "soijak",
+     1
+    ],
+    [
+     "vsipuli",
+     1
+    ],
+    [
+     "oljy",
+     1
+    ]
+   ],
+   "ohje": [
+    "Paista tofukuutiot rapeiksi.",
+    "Lisää vihannekset ja valkosipuli ja paista 5 minuuttia.",
+    "Lisää keitetyt nuudelit ja soijakastike."
+   ]
+  },
+  "tofukulho": {
+   "nimi": "Tofu-riisikulho",
+   "tyyppi": "ateria",
+   "luokka": "palko",
+   "min": 30,
+   "aines": [
+    [
+     "tofu",
+     150
+    ],
+    [
+     "riisi",
+     0.75
+    ],
+    [
+     "kurkku",
+     80
+    ],
+    [
+     "porkkana",
+     1
+    ],
+    [
+     "edamame",
+     60
+    ],
+    [
+     "soijak",
+     1
+    ],
+    [
+     "oljy",
+     0.5
+    ]
+   ],
+   "ohje": [
+    "Keitä riisi.",
+    "Paista tofu rapeaksi.",
+    "Kokoa kulho ja mausta soijakastikkeella."
+   ]
+  },
+  "hernekeitto": {
+   "nimi": "Herne-minttukeitto ja leipä",
+   "tyyppi": "ateria",
+   "luokka": "palko",
+   "min": 20,
+   "aines": [
+    [
+     "herne",
+     4
+    ],
+    [
+     "peruna",
+     1
+    ],
+    [
+     "sipuli",
+     0.5
+    ],
+    [
+     "liemi",
+     0.5
+    ],
+    [
+     "ruokakerma",
+     0.5
+    ],
+    [
+     "yrtti",
+     0.2
+    ],
+    [
+     "ruisleipa",
+     2
+    ]
+   ],
+   "ohje": [
+    "Keitä pieneksi kuutioitua perunaa ja sipulia liemessä 10 minuuttia.",
+    "Lisää herneet, keitä 3 minuuttia ja soseuta.",
+    "Lisää ruokakerma ja yrtit. Syö leivän kanssa."
+   ]
+  },
+  "paputortilla": {
+   "nimi": "Paputortillat",
+   "tyyppi": "ateria",
+   "luokka": "palko",
+   "min": 15,
+   "aines": [
+    [
+     "papu",
+     150
+    ],
+    [
+     "tortilla",
+     2
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "maissi",
+     50
+    ],
+    [
+     "salaatti",
+     50
+    ],
+    [
+     "avokado",
+     0.5
+    ],
+    [
+     "juustokumina",
+     0.5
+    ],
+    [
+     "oljy",
+     0.5
+    ]
+   ],
+   "ohje": [
+    "Lämmitä pavut, paprika ja mausteet pannulla.",
+    "Täytä tortillat ja lisää salaatti ja avokado."
+   ]
+  },
+  "linssikeitto": {
+   "nimi": "Tomaattinen linssikeitto",
+   "tyyppi": "ateria",
+   "luokka": "palko",
+   "min": 30,
+   "aines": [
+    [
+     "linssi",
+     1
+    ],
+    [
+     "tomaattim",
+     200
+    ],
+    [
+     "porkkana",
+     1.5
+    ],
+    [
+     "sipuli",
+     0.5
+    ],
+    [
+     "vsipuli",
+     1
+    ],
+    [
+     "liemi",
+     0.5
+    ],
+    [
+     "juustokumina",
+     1
+    ],
+    [
+     "oljy",
+     1
+    ],
+    [
+     "ruisleipa",
+     1
+    ]
+   ],
+   "ohje": [
+    "Kuullota sipuli, valkosipuli ja mausteet.",
+    "Lisää muut ainekset ja 4 dl vettä annosta kohti.",
+    "Keitä 20 minuuttia ja syö leivän kanssa."
+   ]
+  },
+  "harkispasta": {
+   "nimi": "Härkäpapupasta",
+   "tyyppi": "ateria",
+   "luokka": "palko",
+   "min": 20,
+   "aines": [
+    [
+     "harkis",
+     100
+    ],
+    [
+     "pasta",
+     80
+    ],
+    [
+     "tomaattim",
+     200
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "pinaatti",
+     50
+    ],
+    [
+     "vsipuli",
+     1
+    ],
+    [
+     "oljy",
+     0.5
+    ]
+   ],
+   "ohje": [
+    "Keitä pasta.",
+    "Paista härkäpapu, paprika ja valkosipuli.",
+    "Lisää tomaattimurska, keitä 8 minuuttia ja lisää pinaatti ja pasta."
+   ]
+  },
+  "falafelkulho": {
+   "nimi": "Falafelkulho",
+   "tyyppi": "ateria",
+   "luokka": "palko",
+   "min": 20,
+   "aines": [
+    [
+     "falafel",
+     130
+    ],
+    [
+     "kvinoa",
+     0.75
+    ],
+    [
+     "tomaatti",
+     1
+    ],
+    [
+     "kurkku",
+     100
+    ],
+    [
+     "salaatti",
+     50
+    ],
+    [
+     "hummus",
+     40
+    ]
+   ],
+   "ohje": [
+    "Keitä kvinoa ja kuumenna falafelit.",
+    "Kokoa kulho kasvisten ja hummuksen kanssa."
+   ]
+  },
+  "fetasal": {
+   "nimi": "Kikherne-salaattijuustosalaatti",
+   "tyyppi": "ateria",
+   "luokka": "palko",
+   "min": 10,
+   "aines": [
+    [
+     "kikherne",
+     150
+    ],
+    [
+     "feta",
+     50
+    ],
+    [
+     "tomaatti",
+     1
+    ],
+    [
+     "kurkku",
+     100
+    ],
+    [
+     "salaatti",
+     60
+    ],
+    [
+     "ruisleipa",
+     1
+    ],
+    [
+     "oljy",
+     1
+    ],
+    [
+     "sitruuna",
+     0.25
+    ]
+   ],
+   "ohje": [
+    "Huuhtele kikherneet ja pilko kasvikset.",
+    "Sekoita kaikki ja syö leivän kanssa."
+   ]
+  },
+  "punajsal": {
+   "nimi": "Punajuuri-linssisalaatti",
+   "tyyppi": "ateria",
+   "luokka": "palko",
+   "min": 10,
+   "aines": [
+    [
+     "vlinssi",
+     180
+    ],
+    [
+     "punajuuri",
+     120
+    ],
+    [
+     "salaatti",
+     60
+    ],
+    [
+     "omena",
+     0.5
+    ],
+    [
+     "siemen",
+     2
+    ],
+    [
+     "ruisleipa",
+     1
+    ],
+    [
+     "oljy",
+     1
+    ],
+    [
+     "sitruuna",
+     0.25
+    ]
+   ],
+   "ohje": [
+    "Huuhtele linssit ja kuutioi punajuuri ja omena.",
+    "Sekoita kaikki ja mausta öljyllä ja sitruunalla."
+   ]
+  },
+  "kikulho": {
+   "nimi": "Nopea kikhernekulho",
+   "tyyppi": "ateria",
+   "luokka": "palko",
+   "min": 10,
+   "aines": [
+    [
+     "kikherne",
+     180
+    ],
+    [
+     "maissi",
+     60
+    ],
+    [
+     "avokado",
+     0.5
+    ],
+    [
+     "tomaatti",
+     1
+    ],
+    [
+     "salaatti",
+     60
+    ],
+    [
+     "sitruuna",
+     0.25
+    ],
+    [
+     "tortilla",
+     1
+    ],
+    [
+     "oljy",
+     0.5
+    ]
+   ],
+   "ohje": [
+    "Huuhtele kikherneet ja maissi.",
+    "Kokoa kulhoon kasvisten kanssa ja mausta öljyllä ja sitruunalla. Syö tortillan kanssa."
+   ]
+  },
+  "munakas": {
+   "nimi": "Kasvismunakas ja leipä",
+   "tyyppi": "ateria",
+   "luokka": "muu",
+   "min": 15,
+   "aines": [
+    [
+     "muna",
+     3
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "pinaatti",
+     50
+    ],
+    [
+     "tomaatti",
+     1
+    ],
+    [
+     "ruisleipa",
+     2
+    ],
+    [
+     "oljy",
+     0.5
+    ]
+   ],
+   "ohje": [
+    "Paista kasvikset.",
+    "Kaada päälle vatkatut munat ja kypsennä kannen alla.",
+    "Syö leivän ja tomaatin kanssa."
+   ]
+  },
+  "shakshuka": {
+   "nimi": "Munat tomaattikastikkeessa",
+   "tyyppi": "ateria",
+   "luokka": "muu",
+   "min": 25,
+   "aines": [
+    [
+     "muna",
+     2
+    ],
+    [
+     "tomaattim",
+     300
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "sipuli",
+     0.5
+    ],
+    [
+     "vsipuli",
+     1
+    ],
+    [
+     "juustokumina",
+     1
+    ],
+    [
+     "ruisleipa",
+     2
+    ],
+    [
+     "oljy",
+     1
+    ]
+   ],
+   "ohje": [
+    "Kuullota sipuli, paprika ja valkosipuli.",
+    "Lisää tomaattimurska ja mausteet ja keitä 10 minuuttia.",
+    "Riko munat joukkoon ja kypsennä kannen alla."
+   ]
+  },
+  "uuniperuna": {
+   "nimi": "Uuniperuna ja raejuustotäyte",
+   "tyyppi": "ateria",
+   "luokka": "muu",
+   "min": 15,
+   "aines": [
+    [
+     "peruna",
+     4
+    ],
+    [
+     "raejuusto",
+     200
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "maissi",
+     50
+    ],
+    [
+     "salaatti",
+     60
+    ],
+    [
+     "yrtti",
+     0.2
+    ]
+   ],
+   "ohje": [
+    "Pistele perunat ja kypsennä mikrossa 8–12 minuuttia.",
+    "Sekoita raejuusto, paprika, maissi ja yrtit täytteeksi.",
+    "Syö salaatin kanssa."
+   ]
+  },
+  "pytti": {
+   "nimi": "Kasvispyttipannu ja muna",
+   "tyyppi": "ateria",
+   "luokka": "muu",
+   "min": 30,
+   "aines": [
+    [
+     "peruna",
+     3
+    ],
+    [
+     "papu",
+     100
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "sipuli",
+     0.5
+    ],
+    [
+     "kaali",
+     80
+    ],
+    [
+     "muna",
+     2
+    ],
+    [
+     "oljy",
+     1
+    ]
+   ],
+   "ohje": [
+    "Paista kuutioituja perunoita 15 minuuttia.",
+    "Lisää sipuli, paprika, kaali ja pavut ja paista 8 minuuttia.",
+    "Paista munat ja nosta päälle."
+   ]
+  },
+  "v_omena": {
+   "nimi": "Omena ja maapähkinävoi",
+   "tyyppi": "vali",
+   "luokka": "kasvi",
+   "min": 2,
+   "aines": [
+    [
+     "omena",
+     1
+    ],
+    [
+     "mpvoi",
+     1
+    ]
+   ],
+   "ohje": [
+    "Viipaloi omena ja dippaa maapähkinävoihin."
+   ]
+  },
+  "v_jogu": {
+   "nimi": "Jogurtti ja marjat",
+   "tyyppi": "vali",
+   "luokka": "maito",
+   "min": 2,
+   "aines": [
+    [
+     "jogurtti",
+     2
+    ],
+    [
+     "marja",
+     1
+    ]
+   ],
+   "ohje": [
+    "Sekoita marjat jogurttiin."
+   ]
+  },
+  "v_rahka": {
+   "nimi": "Rahka ja banaani",
+   "tyyppi": "vali",
+   "luokka": "maito",
+   "min": 3,
+   "aines": [
+    [
+     "rahka",
+     200
+    ],
+    [
+     "banaani",
+     1
+    ]
+   ],
+   "ohje": [
+    "Viipaloi banaani rahkan päälle."
+   ]
+  },
+  "v_hummus": {
+   "nimi": "Hummus ja porkkana",
+   "tyyppi": "vali",
+   "luokka": "kasvi",
+   "min": 5,
+   "aines": [
+    [
+     "hummus",
+     50
+    ],
+    [
+     "porkkana",
+     2
+    ]
+   ],
+   "ohje": [
+    "Leikkaa porkkanat tikuiksi ja dippaa hummukseen."
+   ]
+  },
+  "v_raeleipa": {
+   "nimi": "Näkkileipä ja raejuusto",
+   "tyyppi": "vali",
+   "luokka": "maito",
+   "min": 3,
+   "aines": [
+    [
+     "nakki",
+     2
+    ],
+    [
+     "raejuusto",
+     80
+    ],
+    [
+     "tomaatti",
+     1
+    ]
+   ],
+   "ohje": [
+    "Levitä raejuusto näkkileiville ja lisää tomaatti."
+   ]
+  },
+  "v_smoothie": {
+   "nimi": "Marjasmoothie",
+   "tyyppi": "vali",
+   "luokka": "kasvi",
+   "min": 5,
+   "aines": [
+    [
+     "marja",
+     1.5
+    ],
+    [
+     "banaani",
+     0.5
+    ],
+    [
+     "maito",
+     2
+    ]
+   ],
+   "ohje": [
+    "Aja kaikki tasaiseksi tehosekoittimessa."
+   ]
+  },
+  "v_pahkina": {
+   "nimi": "Hedelmä ja pähkinät",
+   "tyyppi": "vali",
+   "luokka": "kasvi",
+   "min": 1,
+   "aines": [
+    [
+     "hedelma",
+     1
+    ],
+    [
+     "pahkina",
+     30
+    ]
+   ],
+   "ohje": [
+    "Syö hedelmä ja pähkinät."
+   ]
+  },
+  "v_munat": {
+   "nimi": "Keitetyt munat ja tomaatti",
+   "tyyppi": "vali",
+   "luokka": "muna",
+   "min": 10,
+   "aines": [
+    [
+     "muna",
+     2
+    ],
+    [
+     "tomaatti",
+     1
+    ]
+   ],
+   "ohje": [
+    "Keitä munia 8 minuuttia ja syö tomaatin kanssa."
+   ]
+  },
+  "v_edamame": {
+   "nimi": "Edamame ja hedelmä",
+   "tyyppi": "vali",
+   "luokka": "kasvi",
+   "min": 5,
+   "aines": [
+    [
+     "edamame",
+     120
+    ],
+    [
+     "hedelma",
+     1
+    ]
+   ],
+   "ohje": [
+    "Lämmitä edamamet ohjeen mukaan.",
+    "Syö hedelmä lisäksi."
+   ]
+  },
+  "v_avonakki": {
+   "nimi": "Avokadonäkkileipä",
+   "tyyppi": "vali",
+   "luokka": "kasvi",
+   "min": 5,
+   "aines": [
+    [
+     "nakki",
+     2
+    ],
+    [
+     "avokado",
+     0.5
+    ],
+    [
+     "siemen",
+     1
+    ],
+    [
+     "sitruuna",
+     0.25
+    ]
+   ],
+   "ohje": [
+    "Levitä avokado näkkileiville ja lisää siemenet ja sitruuna."
+   ]
+  },
+  "v_iltapuuro": {
+   "nimi": "Pieni kaurapuuro",
+   "tyyppi": "vali",
+   "luokka": "kasvi",
+   "min": 10,
+   "aines": [
+    [
+     "kaura",
+     0.75
+    ],
+    [
+     "maito",
+     1.5
+    ],
+    [
+     "omena",
+     0.5
+    ]
+   ],
+   "ohje": [
+    "Keitä hiutaleet maidossa.",
+    "Lisää raastettu omena."
+   ]
+  },
+  "v_hedelma": {
+   "nimi": "Hedelmä ja siemenet",
+   "tyyppi": "vali",
+   "luokka": "kasvi",
+   "min": 2,
+   "aines": [
+    [
+     "hedelma",
+     2
+    ],
+    [
+     "siemen",
+     2
+    ]
+   ],
+   "ohje": [
+    "Pilko hedelmät ja ripottele siemenet päälle."
+   ]
+  }
+ }
+}
