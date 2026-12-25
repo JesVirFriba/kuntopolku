@@ -1165,6 +1165,6 @@ function esimerkki(){
   let pv=tanaan();document.addEventListener('visibilitychange',()=>{valvo();if(document.hidden)return;if(S?.piiri)return piirra();if(tanaan()!==pv){pv=tanaan();if(!treenissa){tyhjaUi();return piirra()}}if(treenissa)lepo()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ui.kuvat&&!kValinta){kSammuta();ui={};piirra(1)}}else if(kValinta)setTimeout(()=>{kValinta=false},3000)});
   document.addEventListener('click',e=>{if(e.target.matches?.('#kf,#kpal'))kValinta=true},true); // puhelimen kuvanvalitsin piilottaa sivun hetkeksi // kuvat piiloon, kun sovelluksesta poistutaan
-  if('serviceWorker'in navigator&&/\.github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker'in navigator&&/\.github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage('tayta')).catch(()=>{});
 })();
 }
