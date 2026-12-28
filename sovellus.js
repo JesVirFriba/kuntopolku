@@ -1,19 +1,21 @@
 {
 'use strict';
-const AVAIN='kuntopolku_v1',OHJ='kuntopolku_ohjelma';
+const TESTI=/[?&]testi(=|&|$)/.test(location.search); // testitila: omat tiedot erillään, päivää voi siirtää
+const AVAIN=TESTI?'kuntopolku_testi':'kuntopolku_v1',OHJ='kuntopolku_ohjelma',PAL=TESTI?'kuntopolku_testi_palaute':'kuntopolku_palaute',VERSIO='demo 16';
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PV=['Ma','Ti','Ke','To','Pe','La','Su'],PVP=['Maanantai','Tiistai','Keskiviikko','Torstai','Perjantai','Lauantai','Sunnuntai'];
 const OSAT=['polvi','lonkka','nilkka','selkä','olkapää','ranne'];
 const PAIVAT={2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,4,5]};
 const muisti={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
+let siirto=TESTI?+muisti.get('kuntopolku_testi_pv')||0:0;
 let O=null,S=null,esim=false,nakyma='tanaan',al=null,ui={},ilmo='',treenissa=false;
 
 // ---------- päivämäärät (aina paikallinen aika)
 const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c,12)};
 const plus=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
-const tanaan=()=>ds(new Date()),vp=s=>(pd(s).getDay()+6)%7,ma=s=>plus(s,-vp(s));
+const tanaan=()=>siirto?plus(ds(new Date()),siirto):ds(new Date()),vp=s=>(pd(s).getDay()+6)%7,ma=s=>plus(s,-vp(s));
 const fi=s=>{const d=pd(s);return d.getDate()+'.'+(d.getMonth()+1)+'.'};
 const num=n=>String(Math.round(n*100)/100).replace('.',',');
 
@@ -60,7 +62,10 @@ const OMAR={'työntö':['Rinta',['olkapää','ranne'],15],veto:['Selkä',['olkap
 const OMIA_L=20,LEPO_MIN=15,LEPO_MAX=300;
 function liitaOmat(s){for(const k of Object.keys(O.liikkeet))if(/^m\d+$/.test(k))delete O.liikkeet[k];
   for(const[k,v]of Object.entries(s?.omatL||{})){const g=OMAR[v.r];O.liikkeet[k]={nimi:v.nimi,tyyppi:v.ty,ryhma:v.r,rasitus:g[1],xp:g[2],lihakset:g[0],valine:'Oma liike',ohje:v.ohje?[v.ohje]:['Tee liike hallitusti ja lopeta, jos se sattuu.'],oma:true,...(v.sali?{sali:true}:{}),...(v.pois?{pois:true}:{}),...(v.ty==='kg'?{askel:2.5,alku:0}:{})}}}
-const uusi=()=>({v:2,nahty:1,piilo:false,vari:'kuusi',teema:'vaalea',tausta:'',jousto:{},painop:'',aamut:{},muist:{},varm:'',treenaaja:'aloitteleva',ohjelma:'koko',paikka:'sali',aika:45,paivat:[0,3],kunto:null,tiedot:{ika:null,ikaPvm:null,pituus:null},painot:[],alku:tanaan(),kierros:1,logit:[],viikot:{},siirrot:{},vointi:{},vaihdot:{},valinnat:{},omat:[],piiri:null,aani:true,lomat:[],toip:null,sairasOk:'',lepot:{},omatL:{},varmM:'',ruoka:null,kuvaPv:'',kuvaM:true,tapa:null,vaikeus:'normaali',kysytty:'',saav:{},saavN:[],teht:{},kesken:null});
+// ---------- kevyt näkymä: aluksi vain treeni ja seuranta, lisää tulee esiin treenatessa. Täyden näkymän saa asetuksista.
+const voimia=()=>S.logit.filter(l=>l.tyyppi==='voima'&&!l.loma).length;
+const esilla=k=>S.taysi||({tehtava:voimia()>=2,kirjasto:S.logit.length>0&&erot(S.logit.reduce((a,l)=>l.pvm<a?l.pvm:a,tanaan()),tanaan())>=7,oma:avattu('oma'),ruoka:!!S.ruoka,kuvat:!!S.kuvaPv})[k];
+const uusi=()=>({v:2,nahty:1,piilo:false,vari:'kuusi',teema:'vaalea',tausta:'',jousto:{},painop:'',aamut:{},muist:{},varm:'',treenaaja:'aloitteleva',ohjelma:'koko',paikka:'sali',aika:45,paivat:[0,3],kunto:null,tiedot:{ika:null,ikaPvm:null,pituus:null},painot:[],alku:tanaan(),kierros:1,logit:[],viikot:{},siirrot:{},vointi:{},vaihdot:{},valinnat:{},omat:[],piiri:null,aani:true,lomat:[],toip:null,sairasOk:'',lepot:{},omatL:{},varmM:'',ruoka:null,kuvaPv:'',kuvaM:true,taysi:false,tapa:null,vaikeus:'normaali',kysytty:'',saav:{},saavN:[],teht:{},kesken:null});
 function tallenna(){if(!esim&&S&&!muisti.set(AVAIN,JSON.stringify(S)))ilmo='Tallennus ei onnistu tässä selaimessa. Kirjaukset katoavat, kun suljet sivun.'}
 const PVM=/^\d{4}-\d\d-\d\d$/,obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 function avaa(s){ // tarkistaa tallennuksen ja muuntaa version 1 uuteen muotoon
@@ -72,6 +77,7 @@ function avaa(s){ // tarkistaa tallennuksen ja muuntaa version 1 uuteen muotoon
   if(!['koti','sali'].includes(s.paikka)||![30,45,60].includes(s.aika)||!PVM.test(s.alku)||!Array.isArray(s.paivat)||!s.paivat.every(d=>Number.isInteger(d)&&d>=0&&d<7)||new Set(s.paivat).size!==s.paivat.length)return null;
   if(!Array.isArray(s.logit)||!s.logit.every(logOk)||![s.viikot,s.siirrot,s.vointi,s.vaihdot,s.valinnat,s.tiedot].every(obj))return null;
   if(!Array.isArray(s.painot)||!s.painot.every(x=>obj(x)&&PVM.test(x.pvm)&&Number.isFinite(x.kg)))return null;
+  {const t=s.tiedot,ok=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b?Math.round(v):null;s.tiedot={ika:ok(t.ika,1,110),ikaPvm:PVM.test(t.ikaPvm)?t.ikaPvm:tanaan(),pituus:ok(t.pituus,100,250)}}
   if(!O.ohjelmat[s.ohjelma])s.ohjelma='koko';if(!O.tyypit[s.treenaaja])s.treenaaja='aloitteleva';
   if(!Object.hasOwn(VAIK,s.vaikeus))s.vaikeus='normaali';
   s.omatL=Object.fromEntries(Object.entries(obj(s.omatL)?s.omatL:{}).filter(([k,v])=>/^m\d{1,3}$/.test(k)&&obj(v)&&typeof v.nimi==='string'&&v.nimi.trim()&&Object.hasOwn(OMAR,v.r)&&['kg','keho','aika'].includes(v.ty)).map(([k,v])=>[k,{nimi:v.nimi.slice(0,40),r:v.r,ty:v.ty,sali:v.sali===true,ohje:typeof v.ohje==='string'?v.ohje.slice(0,140):'',...(v.pois===true?{pois:true}:{})}]));liitaOmat(s);
@@ -87,7 +93,7 @@ function avaa(s){ // tarkistaa tallennuksen ja muuntaa version 1 uuteen muotoon
   s.painop=Object.hasOwn(PAINOP,s.painop)?s.painop:'';s.varm=PVM.test(s.varm)?s.varm:'';
   s.aamut=Object.fromEntries(Object.entries(obj(s.aamut)?s.aamut:{}).filter(([k,v])=>PVM.test(k)&&v===1));s.muist=Object.fromEntries(Object.entries(obj(s.muist)?s.muist:{}).filter(([k,v])=>O.liikkeet[k]&&typeof v==='string').map(([k,v])=>[k,v.slice(0,80)]));
   s.lomat=(Array.isArray(s.lomat)?s.lomat:[]).filter(x=>obj(x)&&PVM.test(x.a)&&PVM.test(x.l)&&x.a<=x.l&&erot(x.a,x.l)<=LOMA_MAX).map(x=>({a:x.a,l:x.l}));s.toip=obj(s.toip)&&[1,2,3].includes(s.toip.v)&&PVM.test(s.toip.alku)?{v:s.toip.v,alku:s.toip.alku,...(PVM.test(s.toip.teh)?{teh:s.toip.teh}:{})}:null;s.sairasOk=PVM.test(s.sairasOk)?s.sairasOk:'';
-  s.aani=s.aani!==false;s.piiri=O.kuntopiiri&&obj(s.piiri)&&['sali','koti'].includes(s.piiri.paikka)&&O.kuntopiiri.kierrokset.includes(s.piiri.kier)&&Number.isFinite(s.piiri.k0)&&Math.abs(Date.now()-s.piiri.k0)<6*36e5?s.piiri:null;
+  s.aani=s.aani!==false;s.taysi=s.taysi===true;s.piiri=O.kuntopiiri&&obj(s.piiri)&&['sali','koti'].includes(s.piiri.paikka)&&O.kuntopiiri.kierrokset.includes(s.piiri.kier)&&Number.isFinite(s.piiri.k0)&&Math.abs(Date.now()-s.piiri.k0)<6*36e5?s.piiri:null;
   s.omat=(Array.isArray(s.omat)?s.omat:[]).filter(t=>obj(t)&&/^o\d{1,4}$/.test(t.id)&&typeof t.nimi==='string'&&Array.isArray(t.ls)).slice(0,OMIA).map(t=>({id:t.id,nimi:t.nimi.slice(0,30),ls:t.ls.filter((x,i,a)=>obj(x)&&Object.hasOwn(O.liikkeet,x.l)&&a.findIndex(y=>y?.l===x.l)===i).slice(0,OMAN_LIIKKEET).map(x=>({l:x.l,s:Number.isInteger(x.s)&&x.s>=1&&x.s<=6?x.s:3,t:toistoLista(x.l).find(y=>String(y)===String(x.t))||toistoOletus(x.l)}))}));
   s.teht=Object.fromEntries(Object.entries(obj(s.teht)?s.teht:{}).filter(([k,v])=>PVM.test(k)&&obj(v)&&Object.hasOwn(TEHT,v.id)&&v.tav>0&&v.tav<=2000).map(([k,v])=>[k,{id:v.id,tav:+v.tav,ok:v.ok===true}]));
   return s;
@@ -145,7 +151,7 @@ function vaikKysely(){
 }
 
 // ---------- levelit: jokaisesta saa jotain sovellukseen. [level, tunnus, nimi, mistä löytyy, tulossa]
-const LEVELIT=[[1,'alku','Ohjelma, ohjeet ja historia ovat heti auki',''],[2,'vari','Korostusvärin valinta','Valitse väri alta tai Omat-sivulta.'],[3,'pika','Pikatreenit, noin 15 min','Löydät ne Tänään-sivulta kohdasta "Vaihda treeni".'],[4,'jousto1','Joustokortti','Yksi treeni jää väliin, ja viikko on silti täysi. Käytä se Viikko-sivulla.'],[5,'painop','Painopiste','Lisäliike valitsemallesi lihasryhmälle. Valitse se Omat-sivulla.'],[6,'tausta','Tausta: Tunturi','Valitse tausta alta tai Omat-sivulta.'],[7,'intervallit','Intervallit peruskuntoon','Valitse muoto peruskuntopäivänä.'],[8,'ennatykset','Ennätysseinä','Parhaat tuloksesi ovat Kehitys-sivulla.'],[9,'tumma','Tumma teema ja toinen joustokortti','Valitse teema alta tai Omat-sivulta.'],[10,'oma','Oma treeni: kokoa treeni itse','Kokoa se Treenit-sivulla kohdassa Oma treeni.'],[11,'aamu','Aamuliikkeet, 5 min','Löydät ne Tänään-sivulta.'],[12,'piiri','Kuntopiiri, erittäin rankka','Löydät sen Tänään-sivulta. Vain terveenä ja levänneenä.'],[13,'tausta2','Tausta: Järvi','Valitse tausta alta tai Omat-sivulta.'],[14,'haaste','Kuukausihaaste','',1],[15,'leuka','Leuanvetopolku ja erikoisteema','',1],[16,'kartta','Lihaskartta','',1]];
+const LEVELIT=[[1,'alku','Ohjelma, ohjeet ja historia ovat heti auki',''],[2,'vari','Korostusvärin valinta','Valitse väri alta tai Omat-sivun asetuksista.'],[3,'pika','Pikatreenit, noin 15 min','Löydät ne Tänään-sivulta kohdasta "Vaihda treeni".'],[4,'jousto1','Joustokortti','Yksi treeni jää väliin, ja viikko on silti täysi. Käytä se Viikko-sivulla.'],[5,'painop','Painopiste','Lisäliike valitsemallesi lihasryhmälle. Valitse se Omat-sivun asetuksissa.'],[6,'tausta','Tausta: Tunturi','Valitse tausta alta tai Omat-sivun asetuksista.'],[7,'intervallit','Intervallit peruskuntoon','Valitse muoto peruskuntopäivänä.'],[8,'ennatykset','Ennätysseinä','Parhaat tuloksesi ovat Kehitys-sivulla.'],[9,'tumma','Tumma teema ja toinen joustokortti','Valitse teema alta tai Omat-sivun asetuksista.'],[10,'oma','Oma treeni: kokoa treeni itse','Kokoa se Treenit-sivulla kohdassa Oma treeni.'],[11,'aamu','Aamuliikkeet, 5 min','Löydät ne Tänään-sivulta.'],[12,'piiri','Kuntopiiri, erittäin rankka','Löydät sen Tänään-sivulta. Vain terveenä ja levänneenä.'],[13,'tausta2','Tausta: Järvi','Valitse tausta alta tai Omat-sivun asetuksista.'],[14,'haaste','Kuukausihaaste','',1],[15,'leuka','Leuanvetopolku ja erikoisteema','',1],[16,'kartta','Lihaskartta','',1]];
 // Väri: [nimi, vaalea teema, tumma teema: nappi, tumma teema: teksti]
 const VARIT={kuusi:['Kuusi','#0f5f5c','#1b7a75','#78cdc5'],jarvi:['Järvi','#1d57a6','#2d6cc0','#93bdf5'],puolukka:['Puolukka','#b3261e','#c9372c','#ff9a8c'],kanerva:['Kanerva','#7a3a86','#8f4d9c','#dba3e6'],ruska:['Ruska','#9c430d','#b1500f','#f5ab78']};
 // Maisemat ovat väliaikaisia piirroksia. Lopulliset kuvat tehdään kuvageneraattorilla. [nimi, taivas ylä, taivas ala, 4 harjannetta, avaus]
@@ -271,7 +277,7 @@ const merkki=on=>`<svg class="merkki" viewBox="0 0 40 44" aria-hidden="true"><pa
 function saavIlmo(){const u=S.saavN.map(id=>SAAV.find(x=>x[0]===id)),p=u.filter(x=>x[3]);
   return u.length?`<div class="saav" role="status">${merkki(true)}<p><b>${u.length>1?'Uudet saavutukset':'Uusi saavutus'}: ${u.map(x=>x[1]).join(', ')}</b>${p.length?`<small>Sait: ${p.map(x=>x[3]).join(', ')}.</small>`:''}</p><button data-a="saavOk">Selvä</button></div>`:''}
 const saavRivi=([id,n,e,p,pii])=>`<li style="justify-content:start">${merkki(S.saav[id])}<span><b>${pii&&!S.saav[id]?'Piilotettu':n}</b><small>${S.saav[id]?'Saatu '+fi(S.saav[id]):pii?'Löytyy treenaamalla.':e+'.'}${p?' Palkinto: '+p+'.':''}</small></span></li>`;
-const saavLista=()=>{const avoin=SAAV.filter(x=>!S.saav[x[0]]&&!x[4]),saatu=SAAV.filter(x=>S.saav[x[0]]);return`<h2>Saavutukset ${saatu.length} / ${SAAV.length}</h2>${ui.kaikkiS?`<ul class="l">${[...saatu,...avoin,...SAAV.filter(x=>!S.saav[x[0]]&&x[4])].map(saavRivi).join('')}</ul>`:`<p class="mut">Seuraavaksi tarjolla:</p><ul class="l">${avoin.slice(0,3).map(saavRivi).join('')}</ul><button data-a="kaikkiS">Näytä kaikki saavutukset</button>`}`};
+const saavLista=()=>{const avoin=SAAV.filter(x=>!S.saav[x[0]]&&!x[4]),saatu=SAAV.filter(x=>S.saav[x[0]]);return`<h2>Saavutukset ${saatu.length} / ${SAAV.length}</h2>${ui.kaikkiS?`<ul class="l">${[...saatu,...avoin,...SAAV.filter(x=>!S.saav[x[0]]&&x[4])].map(saavRivi).join('')}</ul>`:`<p class="mut">Seuraavaksi tarjolla:</p><ul class="l">${avoin.slice(0,S.taysi?3:1).map(saavRivi).join('')}</ul><button data-a="kaikkiS">Näytä kaikki saavutukset</button>`}`};
 const varmAlku=()=>S.varm||S.logit.map(l=>l.pvm).sort()[0],varmUusia=()=>S.logit.filter(l=>!S.varm||l.pvm>S.varm).length;
 const varmMuistutus=()=>!esim&&S.logit.length&&varmUusia()>=4&&erot(varmAlku(),tanaan())>=28&&(!S.varmM||erot(S.varmM,tanaan())>=7)?`<div class="box"><h3>Ota varmuuskopio</h3><p>${varmUusia()} treeniä on vain tässä puhelimessa.</p><button data-a="vieTiedosto">Tallenna varmuuskopio</button><button class="text" data-a="varmEi">Muistuta viikon päästä</button></div>`:'';
 
@@ -461,14 +467,14 @@ const lopVuoro=()=>{const v=['a','b'];return v[S.logit.filter(l=>l.lop).length%v
 const kevNappi=k=>`<button data-a="kevyt" aria-pressed="${k}">${k?'Kevennetty. Palauta täysi treeni':'Kevennä tämä treeni'}</button>`;
 const tNimi=x=>x.tyyppi==='voima'?x.treeni.nimi:'Peruskunto '+x.min+' min';
 function voimaKortti(x,siirtyi){
-  const kev=kevytOn(),ls=koosta(x.treeni,vk(),kev),muut=[...omatT(),...treenit(),...lisat(),...pikat()].filter(t=>t.id!==x.treeni.id),kp=kipeat(),pois=mukana(x.treeni).filter(y=>L(omaT(x.treeni,y.l)).rasitus.some(r=>kp.includes(r))).length;
+  const kev=kevytOn(),mt=S.taysi||ui.mt||kev,ls=koosta(x.treeni,vk(),kev),muut=[...omatT(),...treenit(),...lisat(),...pikat()].filter(t=>t.id!==x.treeni.id),kp=kipeat(),pois=mukana(x.treeni).filter(y=>L(omaT(x.treeni,y.l)).rasitus.some(r=>kp.includes(r))).length;
   return`<div><h1>${esc(x.treeni.nimi)}</h1><p class="mut" style="margin-top:6px">${x.treeni.oma?'Oma treeni':VAIK[vaikeus()][0]}. ${ls.length} liikettä, noin ${kesto(ls)-5} min + lämmittely 5 min${siirtyi}</p><p class="xpt">+${treeniXp(ls)+(ls.length?kipuXp(x.treeni):0)} XP</p></div>${vointiRivi()}
   ${ls.length?`<button class="go" data-a="aloitaTreeni" data-key="${x.key}">Aloita treeni</button>`:'<p>Tälle päivälle ei jäänyt sopivia liikkeitä. Lepää.</p>'}
   ${paluuTxt()}
-  <div class="row t"><button data-a="tvAuki" aria-expanded="${!!ui.tv}">Vaihda treeni</button><button data-a="kevyt" aria-pressed="${kev}">${kev?'Kevennetty':'Kevennä'}</button></div>
+  ${mt?'':`<button data-a="mtAuki">Muokkaa treeniä</button>`}${mt?`<div class="row t"><button data-a="tvAuki" aria-expanded="${!!ui.tv}">Vaihda treeni</button><button data-a="kevyt" aria-pressed="${kev}">${kev?'Kevennetty':'Kevennä'}</button></div>`:''}
   ${ui.tv?`<div class="s2 box">${muut.map(t=>`<button data-a="tv" data-key="${x.key}" data-v="${t.id}">${esc(t.nimi)}<small>${esc(t.kuvaus)}, noin ${kesto(koosta(t,vk(),false))} min, ${treeniXp(koosta(t,vk(),false))} XP</small></button>`).join('')}</div>`:''}
   ${pois?`<p class="tag">${pois} ${pois===1?'liike':'liikettä'} jätetty pois kivun takia.</p>`:''}
-  <ul class="l">${ls.map(y=>{const e=viimeksi(y.id);return`<li><span><button class="nimi" data-a="liike" data-v="${y.id}">${esc(L(y.id).nimi)}</button><small>${y.s} × ${y.lo}–${y.hi}${L(y.id).tyyppi==='aika'?' s':''}${e?'. Viimeksi '+sarjaTxt(y.id,e.sarjat):''}. ${y.ex?'Painopiste':liikeXp(y.id)+' XP'}</small></span>${x.treeni.oma?'':`<button data-a="lvAuki" data-v="${y.a}" aria-expanded="${ui.lv===y.a}" aria-label="Vaihda ${esc(L(y.id).nimi)}" style="flex:none">Vaihda</button>`}</li>${ui.lv===y.a&&!x.treeni.oma?`<li style="border:0;padding-top:0"><div class="s2" style="flex:1">${vaihtoNapit(vaihdot(y.id,ls.map(z=>z.id)),'lv','')||'<p>Tälle liikkeelle ei ole nyt muuta vaihtoehtoa.</p>'}</div></li>`:''}`}).join('')}${ls.length&&lopetus().length?`<li><span><b>Loppuverryttely</b><small>5–15 min lisäksi, vapaaehtoinen. ${O.lopetus.xp} XP</small></span></li>`:''}</ul>${x.treeni.oma?`<button data-a="omaMuokkaa" data-v="${x.treeni.id}">Muokkaa treeniä</button>`:''}`;
+  <ul class="l">${ls.map(y=>{const e=viimeksi(y.id);return`<li><span><button class="nimi" data-a="liike" data-v="${y.id}">${esc(L(y.id).nimi)}</button><small>${y.s} × ${y.lo}–${y.hi}${L(y.id).tyyppi==='aika'?' s':''}${e?'. Viimeksi '+sarjaTxt(y.id,e.sarjat):''}. ${y.ex?'Painopiste':liikeXp(y.id)+' XP'}</small></span>${x.treeni.oma||!mt?'':`<button data-a="lvAuki" data-v="${y.a}" aria-expanded="${ui.lv===y.a}" aria-label="Vaihda ${esc(L(y.id).nimi)}" style="flex:none">Vaihda</button>`}</li>${ui.lv===y.a&&!x.treeni.oma?`<li style="border:0;padding-top:0"><div class="s2" style="flex:1">${vaihtoNapit(vaihdot(y.id,ls.map(z=>z.id)),'lv','')||'<p>Tälle liikkeelle ei ole nyt muuta vaihtoehtoa.</p>'}</div></li>`:''}`}).join('')}${ls.length&&lopetus().length?`<li><span><b>Loppuverryttely</b><small>5–15 min lisäksi, vapaaehtoinen. ${O.lopetus.xp} XP</small></span></li>`:''}</ul>${x.treeni.oma?`<button data-a="omaMuokkaa" data-v="${x.treeni.id}">Muokkaa treeniä</button>`:''}`;
 }
 // Vaihtoehtoja voi olla paljon, joten ensin näkyy kuusi.
 const vaihtoNapit=(a,act,alku)=>(ui.kaikkiV?a:a.slice(0,6)).map(v=>`<button data-a="${act}" data-v="${v}">${alku}${esc(L(v).nimi)}</button>`).join('')+(a.length>6&&!ui.kaikkiV?`<button class="text" data-a="kaikkiV">Näytä kaikki ${a.length} vaihtoehtoa</button>`:'');
@@ -477,7 +483,7 @@ function kuntoKortti(x,siirtyi){
   return`<div><h1>Peruskunto</h1><p class="mut" style="margin-top:6px">${m} min${siirtyi}. ${mu[va].ohje?'':esc(p.tapa)+' Sopiva teho: pystyt puhumaan, mutta et laulamaan.'}</p><p class="xpt" id="kxp">+${kuntoXp(ui.kmin??m,kev)} XP</p></div>${vointiRivi()}
   ${jalkaKipu()?'<p class="box">Kipeä kohta voi kuormittua kävellessä ja juostessa. Vaihda kivuttomaan tapaan, esimerkiksi pyörään, tai lepää.</p>':''}
   ${Object.keys(mu).length>1?`<div class="row t" role="group" aria-label="Muoto">${Object.entries(mu).map(([k,v])=>`<button class="small" data-a="muoto" data-v="${k}" aria-pressed="${k===va}">${v.nimi}</button>`).join('')}</div>`:''}${mu[va].ohje?`<ol class="box" style="padding-left:34px">${mu[va].ohje.map(o=>`<li>${o}</li>`).join('')}</ol>`:''}
-  <div class="row fit" role="group" aria-label="Laji">${p.tavat.map((t,i)=>`<button data-a="tapa" data-v="${i}" aria-pressed="${t===tapa()}">${esc(t)}</button>`).join('')}</div>
+  ${S.taysi||ui.laji||jalkaKipu()?'':`<button data-a="lajiAuki">Laji: ${esc(tapa())}. Vaihda</button>`}<div class="row fit" role="group" aria-label="Laji" ${S.taysi||ui.laji||jalkaKipu()?'':'hidden'}>${p.tavat.map((t,i)=>`<button data-a="tapa" data-v="${i}" aria-pressed="${t===tapa()}">${esc(t)}</button>`).join('')}</div>
   <label class="n" for="kmin">Tein minuutteja<span class="step"><button data-a="askel" data-t="kmin" data-v="-5" aria-label="Vähennä 5 minuuttia">−</button><input id="kmin" inputmode="numeric" value="${ui.kmin??m}"><button data-a="askel" data-t="kmin" data-v="5" aria-label="Lisää 5 minuuttia">+</button></span></label>
   <button class="go" data-a="kuntoTehty" data-key="${x.key}">Merkitse tehdyksi</button>${kevNappi(kev)}`;
 }
@@ -498,7 +504,7 @@ function nTanaan(){
   else if(er)h=er;
   else if(x){const si=x.paiva<t&&!ui.silti?'. Siirtyi: '+PV[x.paiva]:'';h=(x.tyyppi==='voima'?voimaKortti(x,si):kuntoKortti(x,si))+(nyt.length>1&&!ui.silti?`<p class="small mut">Odottaa myös: ${nyt.slice(1).map(tNimi).map(esc).join(', ')}. Tee yksi kerrallaan.</p>`:'')}
   else h=(tt.length?`<h1>Päivän treeni on tehty</h1><div>${tt.map(([l,i])=>lokiRivi(l,i)).join('')}</div>`:`<h1>Lepopäivä</h1><p>${av[0]?'Seuraavana '+PV[av[0].paiva]+': '+esc(tNimi(av[0]))+'.':s.length?'Viikon treenit on tehty. Uusi viikko alkaa maanantaina.':'Valitsemasi päivät ovat jo menneet tältä viikolta. Ohjelma alkaa maanantaina.'}</p>`)+vointiRivi()+(av[0]?`<button data-a="silti" data-v="${av[0].key}">Tee silti nyt: ${esc(tNimi(av[0]))}</button>`:'');
-  return`<div class="pad">${yla}${palk}${x&&!sairas()?'':saavIlmo()}${vaikKysely()}${h}${x&&!sairas()?saavIlmo():''}${sairas()||er&&!lomalla(tanaan())?'':(avattu('aamu')&&!S.aamut[tanaan()]?'<button data-a="aamuAuki">Aamuliikkeet, 5 min</button>':'')+(avattu('piiri')&&O.kuntopiiri&&!kevytTyyppi()?'<button data-a="piiriAuki">Kuntopiiri, erittäin rankka</button>':'')+(lomalla(tanaan())?'':tehtKortti(ws))}${ruTanaan()}${kuvaMuist()}${varmMuistutus()}</div>`;
+  return`<div class="pad">${yla}${palk}${x&&!sairas()?'':saavIlmo()}${vaikKysely()}${h}${x&&!sairas()?saavIlmo():''}${sairas()||er&&!lomalla(tanaan())?'':(avattu('aamu')&&!S.aamut[tanaan()]?'<button data-a="aamuAuki">Aamuliikkeet, 5 min</button>':'')+(avattu('piiri')&&O.kuntopiiri&&!kevytTyyppi()?'<button data-a="piiriAuki">Kuntopiiri, erittäin rankka</button>':'')+(lomalla(tanaan())||!esilla('tehtava')?'':tehtKortti(ws))}${ruTanaan()}${kuvaMuist()}${varmMuistutus()}</div>`;
 }
 
 // ---------- Viikko
@@ -551,7 +557,7 @@ function liikeSivu(id){
 }
 
 // ---------- liikekirjasto: kaikille auki
-const osat=()=>`<div class="row t">${[['','Tehdyt'],['kirjasto','Liikkeet'],['omat','Oma treeni']].map(([k,t])=>`<button data-a="treeniOsa" data-v="${k}" aria-pressed="${(ui.osa||'')===k}">${t}</button>`).join('')}</div>`;
+const osat=()=>{const a=[['','Tehdyt'],['kirjasto','Liikkeet'],['omat','Oma treeni','oma']].filter(([k,,e])=>!k||esilla(e||k));return a.length<2?'':`<div class="row t">${a.map(([k,t])=>`<button data-a="treeniOsa" data-v="${k}" aria-pressed="${(ui.osa||'')===k}">${t}</button>`).join('')}</div>`};
 const LIHAS={rinta:['Rinta',['työntö']],selka:['Selkä',['veto']],hartiat:['Olkapäät',['hartiat','takaolkapää']],kadet:['Kädet',['hauis','ojentajat']],reidet:['Etureidet',['jalat']],pakarat:['Takareidet ja pakarat',['lantio','lonkka']],pohkeet:['Pohkeet',['pohkeet']],vatsa:['Keskivartalo',['keskivartalo']]};
 function haeLiikkeet(){
   const h=(ui.haku||'').trim().toLocaleLowerCase('fi').split(/\s+/).filter(Boolean),g=LIHAS[ui.lihas]?.[1];
@@ -613,33 +619,57 @@ function nKehitys(){
   ${avattu('ennatykset')?ennatysseina():''}
   ${saavLista()}
   ${ids.length?`<h2>Liikkeet</h2><div>${ids.map(id=>{const e=viimeksi(id);return`<button class="rivi" data-a="liike" data-v="${id}"><span>${esc(L(id).nimi)}<small>${fi(e.pvm)} ${sarjaTxt(id,e.sarjat)}</small></span></button>`}).join('')}</div>`:''}
-  ${ikaOk()?'<button class="rivi" data-a="kAuki"><span>Kehityskuvat<small>Vain tässä puhelimessa</small></span></button>':''}
+  ${ikaOk()&&esilla('kuvat')?'<button class="rivi" data-a="kAuki"><span>Kehityskuvat<small>Vain tässä puhelimessa</small></span></button>':''}
   <h2>Oma paino</h2>${kayra(S.painot.map(x=>({pvm:x.pvm,v:x.kg})),'kg')||(paino()?`<p><b>${num(paino())} kg</b>, ${fi(S.painot[S.painot.length-1].pvm)}</p>`:'<p class="mut">Vapaaehtoinen. Kirjaa paino, jos haluat seurata sitä.</p>')}<div class="row t"><input id="f_paino" inputmode="decimal" aria-label="Paino kiloina" placeholder="kg"><button data-a="painoLisaa">Kirjaa paino</button></div>${ui.painoV?`<p class="tag" role="alert">${ui.painoV}</p>`:''}</div>`;
 }
+
+// ---------- palaute: käyttäjä lähettää itse puhelimen jakovalikosta, sovellus ei lähetä mitään
+const PALL={hyva:'Toimi hyvin',vika:'Jokin ei toiminut',idea:'Idea'},palSivut=[];let palM=null;
+const palLue=()=>{if(palM)return palM;let o=null;try{o=JSON.parse(muisti.get(PAL))}catch{}return palM={l:Object.hasOwn(PALL,o?.l)?o.l:'',t:typeof o?.t==='string'?o.t.slice(0,1000):''}};
+const palTalla=()=>muisti.set(PAL,JSON.stringify(palM));
+const sivunNimi=()=>S.piiri?'Kuntopiiri':S.kesken&&treenissa?'Treeni':ui.ru?'Ruokaviikko':ui.kuvat?'Kehityskuvat':ui.liike?'Liikkeen sivu':ui.levelit?'Levelit':{tanaan:'Tänään',viikko:'Viikko',treenit:'Treenit',kehitys:'Kehitys',omat:'Omat'}[nakyma];
+const palLaite=()=>{const u=navigator.userAgent,i=/(iPhone|iPad).*? OS (\d+)/.exec(u),a=/Android (\d+)/.exec(u);return(i?i[1]+', iOS '+i[2]:a?'Android '+a[1]:'Tietokone tai muu laite')+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?', kotinäytöltä':', selaimessa')};
+const palTieto=()=>`Kuntopolku ${VERSIO}, ${palLaite()}. Viimeksi avatut sivut: ${palSivut.join(', ')||'ei tietoa'}.`;
+const palViesti=()=>{const p=palLue();return`Palaute Kuntopolusta${p.l?': '+PALL[p.l]:''}\n\n${p.t.trim()}${p.t.trim()?'\n\n':''}(${palTieto()})`};
+function palSivu(){const p=palLue(),v=ui.palV;
+  return`<div class="pad"><button class="text" data-a="palKiinni" style="width:auto;justify-self:start">Takaisin</button><h1>Anna palautetta</h1>${v==='kysy'?`<p>Kiitos! Lähtikö viesti?</p><button class="go" data-a="palLahti">Lähti</button><button data-a="palEi">Ei vielä</button>`:`
+  <div class="s2">${Object.entries(PALL).map(([k,t])=>`<button data-a="palL" data-v="${k}" aria-pressed="${p.l===k}">${t}</button>`).join('')}</div>
+  <label class="n" for="f_palaute">Kerro omin sanoin<textarea id="f_palaute" maxlength="1000" placeholder="Mitä teit ja mitä tapahtui?">${esc(p.t)}</textarea></label>
+  ${v==='tyhja'?'<p class="tag" role="alert">Valitse jokin vaihtoehto tai kirjoita muutama sana.</p>':''}
+  <button class="go" data-a="palLaheta">${navigator.share?'Lähetä':'Kopioi viesti'}</button>
+  ${v==='kopioitu'?'<p role="status"><b>Viesti on kopioitu.</b> Liitä se WhatsAppiin tai tekstiviestiin ja lähetä sille, jolta sait linkin.</p>':v==='kasin'?`<label class="n" for="palk">Kopioi viesti tästä<textarea id="palk" readonly>${esc(palViesti())}</textarea></label>`:`<p class="small">${navigator.share?'Valitse WhatsApp tai tekstiviesti':'Liitä viesti WhatsAppiin tai tekstiviestiin'} ja lähetä se sille, jolta sait linkin.</p>`}
+  <p class="small mut">Viestin loppuun lisätään: ${esc(palTieto())} Treenejä, terveystietoja tai kuvia ei lisätä.</p>`}</div>`}
 
 // ---------- Omat
 function nOmat(){
   const p=ohj(),v=ui.ohj,q=v&&O.ohjelmat[v];
-  return`<div class="pad"><h1>Omat tiedot</h1>
-  <div class="row t">${[['Ikä',ika()??'–'],['Pituus',S.tiedot.pituus?S.tiedot.pituus+' cm':'–'],['Paino',paino()?num(paino())+' kg':'–']].map(([a,b])=>`<div><p class="mut small">${a}</p><p style="font-size:24px;font-weight:700">${b}</p></div>`).join('')}</div>
-  ${ui.tied?`<div class="box"><label class="n" for="f_ika">Ikä<input id="f_ika" inputmode="numeric" value="${ika()??''}"></label><label class="n" for="f_pituus">Pituus, cm<input id="f_pituus" inputmode="numeric" value="${S.tiedot.pituus??''}"></label><label class="n" for="f_paino">Paino, kg<input id="f_paino" inputmode="decimal" value="${paino()==null?'':num(paino())}"></label>${ui.tiedV?`<p class="tag" role="alert">${ui.tiedV}</p>`:''}<button class="go" data-a="tiedTall">Tallenna</button></div>`:'<button data-a="tiedAuki">Muokkaa tietoja</button>'}
-  <h2>Millainen treenaaja olet?</h2><div class="s2">${Object.entries(O.tyypit).map(([k,t])=>`<button data-a="tyyppi" data-v="${k}" aria-pressed="${S.treenaaja===k}">${esc(t.nimi)}<small>${esc(t.kuvaus)}</small></button>`).join('')}</div>
+  const tiedot=()=>`<div class="row t">${[['Ikä',ika()??'–'],['Pituus',S.tiedot.pituus?S.tiedot.pituus+' cm':'–'],['Paino',paino()?num(paino())+' kg':'–']].map(([a,b])=>`<div><p class="mut small">${a}</p><p style="font-size:24px;font-weight:700">${b}</p></div>`).join('')}</div>
+  ${ui.tied?`<div class="box"><label class="n" for="f_ika">Ikä<input id="f_ika" inputmode="numeric" value="${ika()??''}"></label><label class="n" for="f_pituus">Pituus, cm<input id="f_pituus" inputmode="numeric" value="${S.tiedot.pituus??''}"></label><label class="n" for="f_paino">Paino, kg<input id="f_paino" inputmode="decimal" value="${paino()==null?'':num(paino())}"></label>${ui.tiedV?`<p class="tag" role="alert">${ui.tiedV}</p>`:''}<button class="go" data-a="tiedTall">Tallenna</button></div>`:'<button data-a="tiedAuki">Muokkaa tietoja</button>'}`,
+  ohjelma=()=>`<h2>Millainen treenaaja olet?</h2><div class="s2">${Object.entries(O.tyypit).map(([k,t])=>`<button data-a="tyyppi" data-v="${k}" aria-pressed="${S.treenaaja===k}">${esc(t.nimi)}<small>${esc(t.kuvaus)}</small></button>`).join('')}</div>
   <h2>Ohjelma</h2><div class="row t">${[['sali','Kuntosali'],['koti','Koti']].map(([k,t])=>`<button data-a="paikka" data-v="${k}" aria-pressed="${S.paikka===k}" ${p.treenit[k]?'':'disabled'}>${t}</button>`).join('')}</div>
   <div class="s2">${ohjelmaKortit(S.ohjelma,suos(S.treenaaja,ika()),'ohjAuki',S.paikka)}</div>
-  ${q?`<div class="box" id="ohjbox"><h3>${esc(q.nimi)}</h3><p>${esc(q.sopii)}.</p><ul class="l">${q.treenit[paikassa(q,S.paikka)].map(TR).map(t=>`<li><span>${esc(t.nimi)}<small>${t.liikkeet.map(x=>esc(L(x.l).nimi)).join(', ')}</small></span></li>`).join('')}</ul>${varoitus(S.treenaaja,v)}${v===S.ohjelma?'<p>Tämä on nykyinen ohjelmasi.</p>':`<p>Uusi ohjelma alkaa viikosta 1. Kirjaukset säilyvät. ${S.ohjelma==='paluu'?'Jos sairaus tai vamma rajoittaa liikkumistasi, kysy ensin ammattilaiselta.':''}</p><button class="go" data-a="uusiKierros" data-v="${v}">Ota käyttöön</button>`}<button data-a="ohjKiinni">Sulje</button></div>`:''}
-  <h2>Vaikeustaso</h2>${vaikNapit(vaikeus(),'vaik',S.ohjelma,S.treenaaja)}${aikaHuom(vaikeus(),S.aika)}
+  ${q?`<div class="box" id="ohjbox"><h3>${esc(q.nimi)}</h3><p>${esc(q.sopii)}.</p><ul class="l">${q.treenit[paikassa(q,S.paikka)].map(TR).map(t=>`<li><span>${esc(t.nimi)}<small>${t.liikkeet.map(x=>esc(L(x.l).nimi)).join(', ')}</small></span></li>`).join('')}</ul>${varoitus(S.treenaaja,v)}${v===S.ohjelma?'<p>Tämä on nykyinen ohjelmasi.</p>':`<p>Uusi ohjelma alkaa viikosta 1. Kirjaukset säilyvät. ${S.ohjelma==='paluu'?'Jos sairaus tai vamma rajoittaa liikkumistasi, kysy ensin ammattilaiselta.':''}</p><button class="go" data-a="uusiKierros" data-v="${v}">Ota käyttöön</button>`}<button data-a="ohjKiinni">Sulje</button></div>`:''}`,
+  tyyli=()=>`<h2>Vaikeustaso</h2>${vaikNapit(vaikeus(),'vaik',S.ohjelma,S.treenaaja)}${aikaHuom(vaikeus(),S.aika)}
   ${painopValinta()}
   <h2>Ulkoasu</h2>${ulkoasu()}
-  <div class="row t"><button data-a="levelSivu">Levelit ja palkinnot</button><button data-a="piilo" aria-pressed="${S.piilo}">${S.piilo?'Levelit piilotettu':'Piilota levelit'}</button></div>
-  <h2>Viikko</h2>${krtNapit(p,S.paivat.length,'krt')}${paivaNapit(S.paivat,'asPv',p.jako===1)}<p class="small mut">${taajTxt(p,S.paivat.length)}</p>
+  <div class="row t"><button data-a="levelSivu">Levelit ja palkinnot</button><button data-a="piilo" aria-pressed="${S.piilo}">${S.piilo?'Levelit piilotettu':'Piilota levelit'}</button></div>`,
+  viikko=()=>`<h2>Viikko</h2>${krtNapit(p,S.paivat.length,'krt')}${paivaNapit(S.paivat,'asPv',p.jako===1)}<p class="small mut">${taajTxt(p,S.paivat.length)}</p>
   ${S.ohjelma==='paluu'?'':`<h3>Aikaa kerralla enintään</h3>${aikaNapit(S.aika,'aika')}`}
   <h3>Peruskunto viikossa</h3><div class="row t">${[0,1,2,3].map(i=>`<button data-a="kuntoKrt" data-v="${i}" aria-pressed="${kuntoKrt()===i}">${i}</button>`).join('')}</div>
-  ${Object.entries(S.vaihdot).filter(([a,c])=>L(a)&&L(c)).length?`<h3>Vaihtamasi liikkeet</h3><ul class="l">${Object.entries(S.vaihdot).filter(([a,c])=>L(a)&&L(c)).map(([a,c])=>`<li><span>${esc(L(a).nimi)} → ${esc(L(c).nimi)}</span><button data-a="peruVaihto" data-v="${esc(a)}" style="flex:none">Palauta</button></li>`).join('')}</ul>`:''}
-  <h2>Ajastimen ääni</h2><div class="row t"><button data-a="aani" aria-pressed="${S.aani}">${S.aani?'Ääni päällä':'Ääni pois'}</button></div><p class="small mut">Merkkiääni kuuluu, kun lepo loppuu. Näyttö pysyy päällä treenin ajan, jos puhelin sallii sen.</p>
-  ${asennus()}
-  <h2>Varmuuskopio</h2><p class="small">Kirjaukset ovat vain tässä laitteessa. Kopioi ne talteen ennen puhelimen vaihtoa. Kehityskuville on oma kopio Kehitys-sivulla. ${S.varm?'Viimeisin kopio: '+fi(S.varm):'Kopiota ei ole vielä tehty.'}</p><button data-a="vieTiedosto">Tallenna tiedostoon</button><button data-a="kopioi">Kopioi varmuuskopio</button><details ${ui.palAuki?'open':''}><summary>Palauta varmuuskopio</summary><label class="n" for="palf">Valitse tiedosto<input type="file" id="palf" accept=".json,application/json,text/plain" style="padding:10px"></label><label class="n" for="pal">tai liitä kopio tähän<textarea id="pal"></textarea></label><button data-a="palauta" style="margin-top:8px">Palauta ja korvaa nykyiset</button></details>${ui.vk?`<p class="tag" role="status">${esc(ui.vk)}</p>${ennen&&ui.vk==='Kirjaukset palautettu.'?'<button data-a="palPeru">Peru palautus</button>':''}`:''}${ui.vkTxt?`<label class="n" for="vkt">Kopioi teksti käsin<textarea id="vkt" readonly>${esc(ui.vkTxt)}</textarea></label>`:''}
-  <h2>Tietoa</h2><p class="small">Ohjelmien versio ${esc(O.versio)}, päivitetty ${esc(fi(O.paivitetty)+pd(O.paivitetty).getFullYear())}. Runko perustuu ACSM:n voimaharjoittelun suositukseen (2026), UKK-instituutin liikkumissuositukseen, jako-ohjelmia vertaavaan meta-analyysiin (Ramos-Campo ym. 2024) ja kiireisten voimaharjoittelun katsaukseen (Iversen ym. 2021). Ohjelmat ovat niistä tehty oma kooste, jota ammattilainen ei ole tarkistanut.</p><p class="small">Liikekuvat: <a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p>
-  <button data-a="nollaa">${ui.nollaa?'Vahvista: poista kaikki tiedot':'Poista kaikki tietoni'}</button></div>`;
+  ${Object.entries(S.vaihdot).filter(([a,c])=>L(a)&&L(c)).length?`<h3>Vaihtamasi liikkeet</h3><ul class="l">${Object.entries(S.vaihdot).filter(([a,c])=>L(a)&&L(c)).map(([a,c])=>`<li><span>${esc(L(a).nimi)} → ${esc(L(c).nimi)}</span><button data-a="peruVaihto" data-v="${esc(a)}" style="flex:none">Palauta</button></li>`).join('')}</ul>`:''}`,
+  aani=()=>`<h2>Ajastimen ääni</h2><div class="row t"><button data-a="aani" aria-pressed="${S.aani}">${S.aani?'Ääni päällä':'Ääni pois'}</button></div><p class="small mut">Merkkiääni kuuluu, kun lepo loppuu. Näyttö pysyy päällä treenin ajan, jos puhelin sallii sen.</p>`,
+  kopio=()=>`${asennus()}
+  <h2>Varmuuskopio</h2><p class="small">Kirjaukset ovat vain tässä laitteessa. Kopioi ne talteen ennen puhelimen vaihtoa. ${esilla('kuvat')?'Kehityskuville on oma kopio Kehitys-sivulla. ':''}${S.varm?'Viimeisin kopio: '+fi(S.varm):'Kopiota ei ole vielä tehty.'}</p><button data-a="vieTiedosto">Tallenna tiedostoon</button><button data-a="kopioi">Kopioi varmuuskopio</button><details ${ui.palAuki?'open':''}><summary>Palauta varmuuskopio</summary><label class="n" for="palf">Valitse tiedosto<input type="file" id="palf" accept=".json,application/json,text/plain" style="padding:10px"></label><label class="n" for="pal">tai liitä kopio tähän<textarea id="pal"></textarea></label><button data-a="palauta" style="margin-top:8px">Palauta ja korvaa nykyiset</button></details>${ui.vk?`<p class="tag" role="status">${esc(ui.vk)}</p>${ennen&&ui.vk==='Kirjaukset palautettu.'?'<button data-a="palPeru">Peru palautus</button>':''}`:''}${ui.vkTxt?`<label class="n" for="vkt">Kopioi teksti käsin<textarea id="vkt" readonly>${esc(ui.vkTxt)}</textarea></label>`:''}
+  <h2>Palaute</h2><p class="small">Kerro, mikä toimi ja mikä ei. Palaute lähtee tavallisena viestinä.</p><button data-a="palAuki2">Anna palautetta</button>`,
+  tietoa=()=>`<h2>Tietoa</h2><p class="small">Sovelluksen versio ${VERSIO}. Ohjelmien versio ${esc(O.versio)}, päivitetty ${esc(fi(O.paivitetty)+pd(O.paivitetty).getFullYear())}. Runko perustuu ACSM:n voimaharjoittelun suositukseen (2026), UKK-instituutin liikkumissuositukseen, jako-ohjelmia vertaavaan meta-analyysiin (Ramos-Campo ym. 2024) ja kiireisten voimaharjoittelun katsaukseen (Iversen ym. 2021). Ohjelmat ovat niistä tehty oma kooste, jota ammattilainen ei ole tarkistanut.</p><p class="small">Liikekuvat: <a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p>
+  <button data-a="nollaa">${ui.nollaa?'Vahvista: poista kaikki tiedot':'Poista kaikki tietoni'}</button>`,
+  nakyma2=()=>`<h2>Näkymä</h2><div class="row t"><button data-a="taysi" data-v="" aria-pressed="${!S.taysi}">Kevyt</button><button data-a="taysi" data-v="1" aria-pressed="${S.taysi}">Täysi</button></div><p class="small mut">Täydessä näkymässä ovat heti esillä myös ruokaviikko, kehityskuvat, viikkotehtävä ja liikekirjasto.</p>`;
+  if(S.taysi)return`<div class="pad"><h1>Omat tiedot</h1>${tiedot()}${ohjelma()}${tyyli()}${viikko()}${aani()}${nakyma2()}${kopio()}${tietoa()}</div>`;
+  const tak='<button class="text" data-a="omatOsa" data-v="" style="justify-self:start">Takaisin</button>';
+  if(ui.os==='ohjelma')return`<div class="pad">${tak}<h1>Ohjelma ja viikko</h1>${ohjelma()}${viikko()}</div>`;
+  if(ui.os==='asetukset')return`<div class="pad">${tak}<h1>Asetukset</h1>${tyyli()}${aani()}${nakyma2()}${tietoa()}</div>`;
+  const rivi=(k,t,m)=>`<button class="rivi" data-a="omatOsa" data-v="${k}"><span>${t}<small>${esc(m)}</small></span></button>`;
+  return`<div class="pad"><h1>Omat tiedot</h1>${tiedot()}<div>${rivi('ohjelma','Ohjelma ja viikko',p.nimi+', '+S.paivat.map(d=>PV[d]).join(', '))}${rivi('asetukset','Asetukset','Vaikeustaso, ulkoasu, ääni ja tietoa sovelluksesta')}</div>${kopio()}</div>`;
 }
 
 // ---------- treenin aikana
@@ -834,13 +864,13 @@ function ruokaSivu(){
   <div class="box"><h3>${RT[q.tav][0]}</h3><p>${RT[q.tav][1]}</p><p class="small">Syö kasviksia, marjoja ja hedelmiä 500–800 g päivässä. Aterioihin voi aina lisätä salaattia tai hedelmän.</p></div>
   <button data-a="ruUusi">${ui.ruVarma?'Vahvista: vaihtamasi ateriat poistuvat':'Tee uudet ateriat tälle viikolle'}</button><button data-a="ruOsa" data-v="aset">Muuta asetuksia</button><button class="text" data-a="ruPois">${ui.ruPois?'Vahvista: poista ruokaviikko':'Poista ruokaviikko käytöstä'}</button>${RUHUOM()}</div>`;
 }
-const ruRivi=()=>!ikaOk()||!R?'':`<button class="rivi" data-a="ruAuki"><span>Ruokaviikko<small>${S.ruoka?'Ateriat ja kauppalista':'Tee viikon ateriat ja kauppalista'}</small></span></button>`;
+const ruRivi=()=>!ikaOk()||!R||!esilla('ruoka')?'':`<button class="rivi" data-a="ruAuki"><span>Ruokaviikko<small>${S.ruoka?'Ateriat ja kauppalista':'Tee viikon ateriat ja kauppalista'}</small></span></button>`;
 const ruTanaan=()=>{if(!S.ruoka||!R||!ikaOk())return'';const p=ruokaViikko(ma(tanaan()))[vp(tanaan())];return`<button class="rivi" data-a="ruAuki"><span>Päivän ruoat<small>${['lounas','paiva'].filter(k=>p[k]).map(k=>RS[k]+': '+esc(R.ateriat[p[k].id].nimi)).join('<br>')}</small></span></button>`};
 async function lataaRuoat(){try{const r=await fetch('ruoat.json',{cache:'no-cache'});if(!r.ok)throw 0;const o=await r.json();if(!Object.values(o.ateriat).every(a=>a.nimi&&a.min>0&&a.ohje?.length&&a.aines?.length&&a.aines.every(([k,n])=>o.ainekset[k]&&n>0)))throw 0;R=o}catch{R=R||null}}
 
 // ---------- kehityskuvat: vain tämän laitteen IndexedDB:ssä, ei koskaan verkkoon eikä kirjausten varmuuskopioon
 const KS={edesta:'Edestä',sivulta:'Sivulta',takaa:'Takaa'};let kValinta=false,kk=null,kVirta=null,kLaskuri=null,kOtos=null;
-const kDb=()=>new Promise((ok,ei)=>{try{const r=indexedDB.open('kuntopolku',1);r.onupgradeneeded=()=>r.result.createObjectStore('kuvat',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ei(r.error)}catch(e){ei(e)}});
+const kDb=()=>new Promise((ok,ei)=>{try{const r=indexedDB.open(TESTI?'kuntopolku_testi':'kuntopolku',1);r.onupgradeneeded=()=>r.result.createObjectStore('kuvat',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ei(r.error)}catch(e){ei(e)}});
 const kTee=async(m,f)=>{const d=await kDb();try{return await new Promise((ok,ei)=>{const t=d.transaction('kuvat',m),q=f(t.objectStore('kuvat'));t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>ei(t.error)})}finally{d.close()}};
 const kSulje=()=>{kk?.forEach(x=>URL.revokeObjectURL(x.url));kk=null;if(kOtos){URL.revokeObjectURL(kOtos.url);kOtos=null}};
 async function kLataa(){try{const a=await kTee('readonly',s=>s.getAll());kk?.forEach(x=>URL.revokeObjectURL(x.url));kk=a.filter(x=>x.blob instanceof Blob&&PVM.test(x.pvm)&&KS[x.s]).sort((x,y)=>x.pvm<y.pvm?-1:x.pvm>y.pvm?1:x.id-y.id).map(x=>({...x,url:URL.createObjectURL(x.blob)}));ui.kVika=''}catch{kk=[];ui.kVika='Tämä selain ei salli kuvien tallennusta. Kokeile sovelluksen omaa osoitetta tai toista selainta.'}}
@@ -877,15 +907,40 @@ async function kameraHoito(){
   catch{kSammuta();const e=$('#kVirhe');if(e){e.textContent='Kameraa ei saatu käyttöön. Salli kamera selaimessa tai paina Peru ja valitse kuva puhelimesta.';document.querySelectorAll('[data-a=kOta]').forEach(b=>b.disabled=true)}}
 }
 
+function avaaTreeni(x){const ws=ma(tanaan()),w=vk();S.kesken={ws,key:x.key,nimi:x.treeni.nimi,ls:koosta(x.treeni,w,kevytOn()),sarjat:{},i:0,t0:Date.now(),kevyt:kevytOn(),taso:vaikeus(),kipuXp:kipuXp(x.treeni),paluu:!!paluu(),...(paluu()?{pk:paluu().k}:{}),...(x.treeni.oma?{oma:true}:{})};}
+function talletaTreeni(m){const k=S.kesken;
+    const yht=k.ls.reduce((a,x)=>a+x.s,0),osuma=Math.min(1,k.ls.reduce((a,x)=>a+Math.min(x.s,(k.sarjat[x.id]||[]).filter(y=>y.t>=x.lo).length),0)/yht);
+    S.logit.push({pvm:tanaan(),ws:k.ws,key:teht(k.ws,k.key)?'x'+k.key:k.key,tyyppi:'voima',nimi:k.nimi,min:m,kevyt:k.kevyt,osuma,taso:k.taso,xp:keskenXp(k),...(k.lop?{lop:k.lop}:{}),...(k.aer?.min?{aer:{nimi:k.aer.nimi,min:k.aer.min}}:{}),...(k.paluu?{paluu:true,pk:k.pk??.9}:{}),...(k.loma?{loma:true}:{}),...(k.kipuXp?{saasto:true}:{}),sarjat:Object.fromEntries(Object.entries(k.sarjat).filter(([,a])=>a.length))});if(S.toip?.v>1&&!k.loma)S.toip.teh=tanaan();S.kesken=null;treenissa=false;}
+
+// ---------- testitila (osoitteen loppuun ?testi). Käyttää samoja laskuja kuin oikea sovellus.
+let testiV=false;
+const testiPaiva=()=>{siirto++;muisti.set('kuntopolku_testi_pv',siirto)};
+const testiPalkki=()=>`<div class="ilmo testi"><span><b>Testitila</b> ${PV[vp(tanaan())]} ${fi(tanaan())}${S?', '+voimia()+' voimatreeniä':''}</span><button data-a="testiAuki" aria-expanded="${testiV}">${testiV?'Sulje':'Valinnat'}</button>${S&&!S.kesken&&!S.piiri?'<button class="pari" data-a="testiTreeni">Tee treeni valmiiksi</button><button class="pari" data-a="testiPv">Seuraava päivä</button>':''}${testiV?'<span class="lev">Aloita alusta. Montako voimatreeniä on takana?</span>'+[0,10,30].map(n=>`<button data-a="testiAloita" data-v="${n}">${n}</button>`).join('')+'<span class="lev">Omat oikeat kirjauksesi eivät muutu.</span>':''}</div>`;
+function testiTee(eraantynyt){ // tekee seuraavan treenin. eraantynyt: vain jos se on tälle päivälle tai myöhässä
+  if(vk()>ohj().viikot){kierrosAlkaa(S.ohjelma);S.kesken=null}
+  const ws=ma(tanaan()),av=suunnitelma(ws,vk()).filter(x=>!teht(ws,x.key)&&!x.jousto),x=av.find(y=>y.paiva<=vp(tanaan()))||(eraantynyt?null:av[0]);if(!x)return false;
+  if(x.tyyppi==='kunto'){S.logit.push({pvm:tanaan(),ws,key:x.key,tyyppi:'kunto',nimi:tapa(),min:kuntoMin(x.min,kuntoKev()),kevyt:kuntoKev()});return true}
+  avaaTreeni(x);const k=S.kesken;for(const y of k.ls){const e=ehdotus(y),t=Math.min(y.hi,e.t+(L(y.id).tyyppi==='aika'?0:1));k.sarjat[y.id]=Array.from({length:y.s},()=>L(y.id).tyyppi==='kg'?{kg:e.kg,t}:{t})}
+  talletaTreeni(kesto(k.ls));return true}
+function testiAloita(n){
+  siirto=0;muisti.set('kuntopolku_testi_pv',0);muisti.del(AVAIN);testiV=false;treenissa=false;tyhjaUi();nakyma='tanaan';ilmo='';kTee('readwrite',s=>s.clear()).catch(()=>{});
+  if(!n){S=null;return T.alAlkuun()}
+  const v=Math.ceil(n/3)+1;siirto=-7*v-vp(tanaan()); // alkaa maanantaista menneisyydessä, jotta päivä osuu lähelle tätä päivää
+  S={...uusi(),paivat:[0,2,4],tiedot:{ika:36,ikaPvm:tanaan(),pituus:null}};
+  for(let i=0;i<400&&voimia()<n;i++){liitaOmat(S);testiTee(true);paivitaPalkinnot();if(voimia()<n)siirto++}
+  muisti.set('kuntopolku_testi_pv',siirto);S.nahty=nytL();S.saavN=[];treenissa=false;tyhjaUi();piirra(1)}
+
 // ---------- piirto
 function piirra(ylos){
   const ae=document.activeElement,av=!ylos&&ae&&ae!==document.body?(ae.id?'#'+CSS.escape(ae.id):ae.dataset?.a?'[data-a="'+CSS.escape(ae.dataset.a)+'"]'+['v','i','key','t'].map(k=>ae.dataset[k]!==undefined?'[data-'+k+'="'+CSS.escape(ae.dataset[k])+'"]':'').join(''):''):'';
   if(S)liitaOmat(S);
-  $('#demo').innerHTML=(esim?'<div class="ilmo"><span>Esimerkkitiedot, mitään ei tallenneta.</span><button data-a="esimPois">Lopeta</button></div>':'')+(ilmo?`<div class="ilmo" role="status"><span>${esc(ilmo)}</span><button data-a="ilmoOk">Selvä</button></div>`:'');
+  $('#demo').innerHTML=(TESTI?testiPalkki():'')+(esim?'<div class="ilmo"><span>Esimerkkitiedot, mitään ei tallenneta.</span><button data-a="esimPois">Lopeta</button></div>':'')+(ilmo?`<div class="ilmo" role="status"><span>${esc(ilmo)}</span><button data-a="ilmoOk">Selvä</button></div>`:'');
   teemaPaalle();
   if(!S)aloitus();else{
     $('#nav').hidden=false;paivitaPalkinnot();
+    if(ui.pal&&!S.piiri&&!(S.kesken&&treenissa))app.innerHTML=palSivu();else{const n=sivunNimi();if(palSivut.at(-1)!==n){palSivut.push(n);if(palSivut.length>3)palSivut.shift()}
     app.innerHTML=S.piiri?nPiiri():S.kesken&&treenissa?nTreeni():({tanaan:nTanaan,viikko:nViikko,treenit:nTreenit,kehitys:nKehitys,omat:nOmat}[nakyma])();
+    if(nakyma==='tanaan'&&!S.piiri&&!(S.kesken&&treenissa))app.querySelector('.pad')?.insertAdjacentHTML('beforeend','<p style="text-align:center;margin-top:22px"><button class="text" data-a="palAuki2">Anna palautetta</button></p>')}
     document.querySelectorAll('nav button').forEach(b=>b.dataset.go===nakyma?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
     lepo();piiriKello();tallenna();
   }
@@ -928,6 +983,10 @@ const T={
     if(al.vaihe==='valmis'){S=alTila();al=null;nakyma='tanaan';return piirra(1)}
     al.vaihe=VAIHEET[VAIHEET.indexOf(al.vaihe)+1];piirra(1)},
   alTak(){let v=al.vaihe==='lupa'?'tiedot':VAIHEET[VAIHEET.indexOf(al.vaihe)-1];if(v==='ohjelma'&&al.treenaaja==='palaava')v=al.lupa?'lupa':'treenaaja';al.vaihe=v;piirra(1)},
+  testiAuki(){testiV=!testiV;piirra()},
+  testiPv(){ilmo='';testiPaiva();tyhjaUi();nakyma='tanaan';piirra(1)},
+  testiTreeni(){ilmo=testiTee()?'Testitila teki päivän treenin.':'Tällä viikolla ei ole enää treenejä. Paina Seuraava päivä.';tyhjaUi();nakyma='tanaan';piirra(1)},
+  testiAloita(d){testiAloita(+d.v)},
   alAlkuun(){al=uusiAl();piirra(1)},
   lupa(d){if(d.v==='0'){al.vaihe='stop';return piirra(1)}al.lupa=true;al.treenaaja='palaava';alOletus('paluu');al.vaihe='aika';piirra(1)},
   alTyyppi(d){if(al.treenaaja!==d.v){al.treenaaja=d.v;al.ohjelma=null}piirra()},
@@ -988,12 +1047,24 @@ const T={
   saavOk(){S.saavN=[];piirra()},
   tehtVaihda(){ui.tehtV=true;piirra()},
   tehtValitse(d){const ws=ma(tanaan()),x=tehtVaihtoehdot(ws).find(y=>y.id===d.v);if(x&&!S.teht[ws]?.ok)S.teht[ws]={...x,ok:false};ui.tehtV=false;piirra()},
+  palAuki2(){const y=scrollY;tyhjaUi();ui.pal=1;ui.palY=y;piirra(1)},
+  palKiinni(){const y=ui.palY||0;tyhjaUi();piirra();scrollTo(0,y)},
+  palL(d){const p=palLue();p.l=p.l===d.v?'':d.v;ui.palV='';palTalla();piirra()},
+  async palLaheta(){const p=palLue();if(!p.l&&!p.t.trim()){ui.palV='tyhja';return piirra()}const t=palViesti();
+    if(navigator.share)try{await navigator.share({text:t});if(ui.pal){ui.palV='kysy';piirra(1)}return}catch(e){if(e?.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(t);if(ui.pal)ui.palV='kopioitu'}catch{if(ui.pal)ui.palV='kasin'}piirra()},
+  palLahti(){palM={l:'',t:''};muisti.del(PAL);tyhjaUi();ilmo='Kiitos palautteesta!';piirra(1)},
+  palEi(){ui.palV='';piirra()},
   ilmoOk(){ilmo='';piirra()},
   vointi(d){const t=tanaan(),v=S.vointi[t];if(v?.v===d.v)delete S.vointi[t];else S.vointi[t]={v:d.v};ui.kevyt=undefined;ui.kmin=undefined;piirra()},
   osa(d){const v=S.vointi[tanaan()];if(v?.v!=='kipea')return;v.o=v.o||[];v.o=v.o.includes(d.v)?v.o.filter(x=>x!==d.v):[...v.o,d.v];piirra()},
   kevyt(){ui.kevyt=!kevytOn();ui.kmin=undefined;piirra()},
   lvAuki(d){ui.kaikkiV=false;ui.lv=ui.lv===d.v?null:d.v;piirra()},
   lv(d){if(d.v===ui.lv)delete S.vaihdot[ui.lv];else S.vaihdot[ui.lv]=d.v;ui.lv=null;piirra()},
+  omatOsa(d){ui={os:d.v};piirra(1)},
+  taysi(d){S.taysi=d.v==='1';ui=S.taysi?{}:{os:'asetukset'};piirra(1)},
+  mtAuki(){ui.mt=1;piirra()},
+  lajiAuki(){ui.laji=1;piirra()},
   tvAuki(){ui.tv=!ui.tv;piirra()},
   tv(d){S.valinnat[ma(tanaan())+'|'+d.key]=d.v;ui.tv=false;ui.lv=null;piirra(1)},
   tapa(d){S.tapa=ohj().kunto.tavat[+d.v];piirra()},
@@ -1001,8 +1072,7 @@ const T={
   askel(d){const e=$('#'+d.t),[a,b]=RAJA[d.t],v=(saadaan(d.t)??0)+ +d.v;e.value=num(Math.min(b,Math.max(a,v)));muistaSyote(d.t)},
   kuntoTehty(d){const m=saadaan('kmin');if(!m)return;const ws=ma(tanaan());if(teht(ws,d.key))return piirra();
     S.logit.push({pvm:tanaan(),ws,key:d.key,tyyppi:'kunto',nimi:tapa(),min:m,kevyt:kuntoKev(),...(ui.muoto==='i'&&avattu('intervallit')&&!kevytOn()&&!jalkaKipu()?{muoto:ui.muoto}:{})});tyhjaUi();piirra(1)},
-  aloitaTreeni(d){const ws=ma(tanaan()),w=vk(),x=suunnitelma(ws,w).find(y=>y.key===d.key);if(!x)return piirra();
-    S.kesken={ws,key:x.key,nimi:x.treeni.nimi,ls:koosta(x.treeni,w,kevytOn()),sarjat:{},i:0,t0:Date.now(),kevyt:kevytOn(),taso:vaikeus(),kipuXp:kipuXp(x.treeni),paluu:!!paluu(),...(paluu()?{pk:paluu().k}:{}),...(x.treeni.oma?{oma:true}:{})};treenissa=true;tyhjaUi();piirra(1)},
+  aloitaTreeni(d){const ws=ma(tanaan()),x=suunnitelma(ws,vk()).find(y=>y.key===d.key);if(!x)return piirra();avaaTreeni(x);treenissa=true;tyhjaUi();piirra(1)},
   jatka(){const k=S.kesken;if(k.seis){k.t0+=Date.now()-k.seis;delete k.seis}treenissa=true;piirra(1)},
   tauko(){if(S.kesken&&!S.kesken.loppu)S.kesken.seis=Date.now();treenissa=false;nakyma='tanaan';piirra(1)},
   hylkaa(){if(!ui.varmaH){ui.varmaH=1;return piirra()}T.hylkaaHeti()},
@@ -1069,9 +1139,8 @@ const T={
   edel(){const k=S.kesken;if(k.loppu){k.t0+=Date.now()-k.loppu;delete k.loppu;ui.tmin=undefined}if(k.i>=k.ls.length&&k.lop!==undefined){delete k.lop;return piirra(1)}k.i--;k.syote=null;piirra(1)},
   vaihda(d){const k=S.kesken,x=k.ls[k.i],a=x.a;ui.kaikkiV=false;if(k.oma);else if(d.v===a)delete S.vaihdot[a];else S.vaihdot[a]=d.v;
     if((L(d.v).tyyppi==='aika')!==(L(x.id).tyyppi==='aika'))[x.lo,x.hi]=L(d.v).tyyppi==='aika'?[20,45]:[8,12];x.id=d.v;x.lepo=S.lepot[d.v]??x.lp0??x.lepo;k.syote=null;piirra(1)},
-  tallennaTreeni(){const k=S.kesken,m=saadaan('tmin');if(!m)return;if(!esim&&omaOsoite)navigator.storage?.persist?.().catch(()=>{});
-    const yht=k.ls.reduce((a,x)=>a+x.s,0),osuma=Math.min(1,k.ls.reduce((a,x)=>a+Math.min(x.s,(k.sarjat[x.id]||[]).filter(y=>y.t>=x.lo).length),0)/yht);
-    S.logit.push({pvm:tanaan(),ws:k.ws,key:teht(k.ws,k.key)?'x'+k.key:k.key,tyyppi:'voima',nimi:k.nimi,min:m,kevyt:k.kevyt,osuma,taso:k.taso,xp:keskenXp(k),...(k.lop?{lop:k.lop}:{}),...(k.aer?.min?{aer:{nimi:k.aer.nimi,min:k.aer.min}}:{}),...(k.paluu?{paluu:true,pk:k.pk??.9}:{}),...(k.loma?{loma:true}:{}),...(k.kipuXp?{saasto:true}:{}),sarjat:Object.fromEntries(Object.entries(k.sarjat).filter(([,a])=>a.length))});if(S.toip?.v>1&&!k.loma)S.toip.teh=tanaan();S.kesken=null;treenissa=false;tyhjaUi();nakyma='tanaan';piirra(1)},
+  tallennaTreeni(){const m=saadaan('tmin');if(!m)return;if(!esim&&omaOsoite)navigator.storage?.persist?.().catch(()=>{});
+    talletaTreeni(m);tyhjaUi();nakyma='tanaan';piirra(1)},
   siirraAuki(d){ui.siirra=ui.siirra===d.v?null:d.v;piirra()},
   siirra(d){S.siirrot[ma(tanaan())+'|'+ui.siirra]=+d.v;ui.siirra=null;piirra()},
   loki(d){nakyma='treenit';ui={suod:ui.suod,kpl:ui.kpl,loki:+d.v};piirra(1)},
@@ -1115,7 +1184,7 @@ const T={
   async kopioi(){const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);S.varm=tanaan();ui.vk='Kopioitu. Liitä se esimerkiksi muistiinpanoihin.';ui.vkTxt=null}catch{ui.vk=null;ui.vkTxt=t}piirra()},
   palauta(){let s=null;try{s=avaa(JSON.parse($('#pal').value))}catch{}if(!s){ui.vk='Kopio ei kelpaa. Mitään ei muutettu.';ui.palAuki=1;return piirra()}ennen=S;S={...s,kesken:null,piiri:null};tyhjaUi();ui.vk='Kirjaukset palautettu.';piirra()},
   palPeru(){if(ennen){S=ennen;ennen=null}tyhjaUi();ui.vk='Palautus peruttu.';piirra()},
-  nollaa(){if(!ui.nollaa){ui.nollaa=1;return piirra()}if(!esim){muisti.del(AVAIN);kTee('readwrite',s=>s.clear()).catch(()=>{})}S=null;esim=false;treenissa=false;tyhjaUi();T.alAlkuun()}
+  nollaa(){if(!ui.nollaa){ui.nollaa=1;return piirra()}muisti.del(PAL);palM=null;if(!esim){muisti.del(AVAIN);kTee('readwrite',s=>s.clear()).catch(()=>{})}S=null;esim=false;treenissa=false;tyhjaUi();T.alAlkuun()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;aaniAuki();
   if(b.dataset.go){nakyma=b.dataset.go;ennen=null;tyhjaUi();return piirra(1)}
@@ -1136,6 +1205,7 @@ document.addEventListener('input',e=>{
   if(e.target.dataset?.ruk){const o=ruV(ui.ruW?plus(ma(tanaan()),7):ma(tanaan()));if(e.target.checked)o.k[e.target.dataset.ruk]=1;else delete o.k[e.target.dataset.ruk];return piirra()}
   if(e.target.dataset?.lo){ui.lom[e.target.dataset.lo]=e.target.value;return}
   if(e.target.dataset?.los){ui.lom.sali=e.target.checked;return}
+  if(e.target.id==='f_palaute'){palLue().t=e.target.value.slice(0,1000);palTalla();return}
   if(e.target.id==='f_haku'){ui.haku=e.target.value.slice(0,40);$('#kirj').innerHTML=kirjLista();return}
   if(e.target.id==='f_omanimi'){const t=omaTr(ui.oma);if(t)t.nimi=e.target.value.slice(0,30);return tallenna()}
   if(Object.hasOwn(RAJA,e.target.id))return muistaSyote(e.target.id);
