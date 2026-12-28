@@ -1,7 +1,7 @@
 {
 'use strict';
 const TESTI=/[?&]testi(=|&|$)/.test(location.search); // testitila: omat tiedot erillään, päivää voi siirtää
-const AVAIN=TESTI?'kuntopolku_testi':'kuntopolku_v1',OHJ='kuntopolku_ohjelma',PAL=TESTI?'kuntopolku_testi_palaute':'kuntopolku_palaute',VERSIO='demo 16';
+const AVAIN=TESTI?'kuntopolku_testi':'kuntopolku_v1',OHJ='kuntopolku_ohjelma',PAL=TESTI?'kuntopolku_testi_palaute':'kuntopolku_palaute',VERSIO='demo 17';
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PV=['Ma','Ti','Ke','To','Pe','La','Su'],PVP=['Maanantai','Tiistai','Keskiviikko','Torstai','Perjantai','Lauantai','Sunnuntai'];
@@ -712,11 +712,11 @@ function nTreeni(){
   const kg=k.syote?.kg??teh[teh.length-1]?.kg??e.kg,t=k.syote?.t??(e.txt||teh.length?teh[teh.length-1]?.t??e.t:sm?Math.min(x.hi,Math.max(x.lo,sm.t)):e.t);
   const st=(i,lab,v,a)=>`<label class="n" for="${i}">${lab}<span class="step"><button data-a="askel" data-t="${i}" data-v="${-a}" aria-label="Vähennä">−</button><input id="${i}" inputmode="decimal" value="${num(v)}"><button data-a="askel" data-t="${i}" data-v="${a}" aria-label="Lisää">+</button></span></label>`;
   return`<div class="pad"><div id="lepo"></div><div class="dots" role="img" aria-label="Liike ${k.i+1} / ${k.ls.length}">${k.ls.map((_,i)=>`<i class="${i<=k.i?'on':''}"></i>`).join('')}</div>
-  <div><h1>${esc(l.nimi)}</h1><p class="xpt xpr"><span>${x.ex?'Painopisteen lisäliike':liikeXp(x.id)+' XP'}</span>${aikaRivi()}</p>${S.muist[x.id]?`<p class="muis">${esc(S.muist[x.id])}</p>`:''}</div>${!teh.length&&lamSarjat(x,kg).length?`<div class="box"><h3>Lämmittelysarjat</h3>${lamSarjat(x,kg).map(([p,t],i)=>rasti('s_'+x.id+'_'+i,`<span><b>${num(p)} kg × ${t}</b></span>`)).join('')}</div>`:''}
+  <div><h1>${esc(l.nimi)}</h1><p class="xpt xpr"><span>${x.ex?'Painopisteen lisäliike':liikeXp(x.id)+' XP'}</span>${aikaRivi()}</p>${S.muist[x.id]?`<p class="muis">${esc(S.muist[x.id])}</p>`:''}</div>${!teh.length&&lamSarjat(x,ui.kgV?.id===x.id?ui.kgV.v:kg).length?`<div class="box"><h3>Lämmittelysarjat</h3>${lamSarjat(x,ui.kgV?.id===x.id?ui.kgV.v:kg).map(([p,t],i)=>rasti('s_'+x.id+'_'+i,`<span><b>${num(p)} kg × ${t}</b></span>`)).join('')}</div>`:''}
   <p><b>Sarja ${Math.min(teh.length+1,x.s)} / ${x.s}</b>, tavoite ${x.lo}–${x.hi} ${ai?'s':'toistoa'}${l.puolet?' kummallekin puolelle':''}${k.kevyt?' (kevennetty)':''}. ${e.txt} ${ed&&!ai?'Jätä '+(k.kevyt||k.paluu?'3–4':VAIK[k.taso]?.[2]||'2–3')+(k.taso==='erittain'&&!k.kevyt&&!k.paluu?' toisto varaa.':' toistoa varaa.'):''}</p>
   ${ed||teh.length?`<table><thead><tr><th>Sarja</th><th>Viimeksi${ed?' '+fi(ed.pvm):''}</th><th>Nyt</th></tr></thead><tbody>${Array.from({length:Math.max(x.s,teh.length)},(_,i)=>{const f=y=>y?(l.tyyppi==='kg'?num(y.kg||0)+' kg × '+y.t:y.t+(ai?' s':'')):'–';return`<tr><td>${i+1}</td><td class="mut">${f(ed?.sarjat[i])}</td><td><b>${f(teh[i])}</b></td></tr>`}).join('')}</tbody></table>`:''}
   ${valmis?'':(l.tyyppi==='kg'?st('kg','Paino, kg',kg,l.askel):'')+st('t',ai?'Sekuntia':'Toistoja',t,ai?5:1)}
-  ${valmis?`<button class="go" data-a="seur">${k.i+1<k.ls.length?'Seuraava: '+esc(L(k.ls[k.i+1].id).nimi):'Lopeta treeni'}</button>`:'<button class="go" data-a="sarja">Sarja tehty</button>'}
+  ${valmis?`<button class="go" data-a="seur">${k.i+1<k.ls.length?'Seuraava: '+esc(L(k.ls[k.i+1].id).nimi):'Lopeta treeni'}</button>`:ui.kgV?.id===x.id?`<div class="box" role="alert"><h3>Onko paino oikein?</h3><p>Viimeksi ${num(ui.kgV.v)} kg, nyt ${num(ui.kgV.kg)} kg.</p><button class="go" data-a="kgKorjaa">Korjaa paino</button><button data-a="kgOk">Kyllä, ${num(ui.kgV.kg)} kg on oikein</button></div>`:`${ui.kgYli?`<p class="tag" role="alert">Paino voi olla enintään ${RAJA.kg[1]} kg. Tarkista paino.</p>`:''}<button class="go" data-a="sarja">Sarja tehty</button>`}
   ${teh.length?'<button data-a="peruSarja">Peru viimeisin sarja</button>':''}
   ${e.vaik&&!teh.length?`<button data-a="vaihda" data-v="${e.vaik}">Kokeile vaikeampaa: ${esc(L(e.vaik).nimi)}</button>`:''}
   <details ${ed?'':'open'}><summary>Näin teet liikkeen</summary>${l.kuva?kuva(l.kuva,l.nimi):''}<ol>${l.ohje.map(o=>`<li>${esc(o)}</li>`).join('')}</ol></details>
@@ -907,6 +907,7 @@ async function kameraHoito(){
   catch{kSammuta();const e=$('#kVirhe');if(e){e.textContent='Kameraa ei saatu käyttöön. Salli kamera selaimessa tai paina Peru ja valitse kuva puhelimesta.';document.querySelectorAll('[data-a=kOta]').forEach(b=>b.disabled=true)}}
 }
 
+const viimePaino=(k,id)=>{const a=k.sarjat[id]?.length?k.sarjat[id]:viimeksi(id)?.sarjat;return a?.length?Math.max(...a.map(y=>y.kg||0)):0};
 function avaaTreeni(x){const ws=ma(tanaan()),w=vk();S.kesken={ws,key:x.key,nimi:x.treeni.nimi,ls:koosta(x.treeni,w,kevytOn()),sarjat:{},i:0,t0:Date.now(),kevyt:kevytOn(),taso:vaikeus(),kipuXp:kipuXp(x.treeni),paluu:!!paluu(),...(paluu()?{pk:paluu().k}:{}),...(x.treeni.oma?{oma:true}:{})};}
 function talletaTreeni(m){const k=S.kesken;
     const yht=k.ls.reduce((a,x)=>a+x.s,0),osuma=Math.min(1,k.ls.reduce((a,x)=>a+Math.min(x.s,(k.sarjat[x.id]||[]).filter(y=>y.t>=x.lo).length),0)/yht);
@@ -950,7 +951,7 @@ function piirra(ylos){
 const kentta=id=>{const s=($('#'+id)?.value||'').trim().replace(',','.');return s===''?null:/^\d+(\.\d+)?$/.test(s)?+s:NaN};
 const RAJA={kg:[0,500],t:[0,600],kmin:[1,600],tmin:[1,300]};
 const saadaan=id=>{const v=kentta(id);if(v===null||Number.isNaN(v))return null;const[a,b]=RAJA[id],w=Math.min(b,Math.max(a,v));return id==='kg'?w:Math.round(w)};
-function muistaSyote(id){const v=saadaan(id);if(v===null)return;if(id==='kmin'||id==='tmin'){ui[id]=v;const x=$('#kxp');if(id==='kmin'&&x)x.textContent='+'+kuntoXp(v,kuntoKev())+' XP'}else if(S?.kesken){S.kesken.syote={...S.kesken.syote,[id]:v};tallenna()}}
+function muistaSyote(id){const v=saadaan(id);if(v===null||id==='kg'&&kentta(id)>RAJA.kg[1])return;if(id==='kmin'||id==='tmin'){ui[id]=v;const x=$('#kxp');if(id==='kmin'&&x)x.textContent='+'+kuntoXp(v,kuntoKev())+' XP'}else if(S?.kesken){S.kesken.syote={...S.kesken.syote,[id]:v};tallenna()}}
 function lueTiedot(){ // {ika,pituus,paino} tai {virhe}
   const i=kentta('f_ika'),p=kentta('f_pituus'),k=kentta('f_paino');
   if(i===null||!Number.isInteger(i)||i<1||i>110)return{virhe:'Kirjoita ikä vuosina, esimerkiksi 36.'};
@@ -1078,7 +1079,13 @@ const T={
   hylkaa(){if(!ui.varmaH){ui.varmaH=1;return piirra()}T.hylkaaHeti()},
   hylkaaHeti(){S.kesken=null;treenissa=false;tyhjaUi();piirra(1)},
   sarja(){const k=S.kesken,x=k.ls[k.i],t=saadaan('t'),onKg=L(x.id).tyyppi==='kg',kg=onKg?saadaan('kg'):0;if(!t)return $('#t').focus();if(kg===null)return $('#kg').focus();
+    if(onKg&&ui.kgOk!==kg){ // näppäilyvirhe: kysytään kerran, jos paino on yli kaksinkertainen ja vähintään 10 kg enemmän
+      if(kentta('kg')>RAJA.kg[1]){if(k.syote)delete k.syote.kg;ui.kgV=null;ui.kgYli=1;return piirra()}
+      const v=viimePaino(k,x.id);if(v&&kg>v*2&&kg-v>=10){ui.kgV={kg,v,id:x.id};ui.kgYli=0;piirra();return $('[data-a=kgOk]')?.scrollIntoView({block:'center'})}}
+    ui.kgV=null;ui.kgOk=undefined;ui.kgYli=0;
     (k.sarjat[x.id]=k.sarjat[x.id]||[]).push(onKg?{kg,t}:{t});k.syote=null;k.lepo=k.i===k.ls.length-1&&k.sarjat[x.id].length>=x.s?null:Date.now()+x.lepo*1000;piirra()},
+  kgOk(){ui.kgOk=ui.kgV?.kg;ui.kgV=null;T.sarja()},
+  kgKorjaa(){const v=ui.kgV?.v;ui.kgV=null;if(v)S.kesken.syote={...S.kesken.syote,kg:v};piirra();$('#kg')?.focus()},
   ruAuki(){nakyma='viikko';ui={ru:'viikko'};piirra(1)},
   ruTak(){ui=S.ruoka&&ui.ru==='aset'?{ru:'viikko'}:{};piirra(1)},
   async ruLataa(){await lataaRuoat();piirra()},
@@ -1129,7 +1136,7 @@ const T={
     if(S.logit.some(l=>l.sarjat?.[id])||S.kesken?.ls.some(x=>x.id===id))S.omatL[id].pois=true;else{delete S.omatL[id];delete S.muist[id]}ui={osa:'kirjasto'};piirra(1)},
   lepoP(){if(S.kesken?.lepo)S.kesken.lepo+=30000;lepo();tallenna()},
   lepoO(){if(S.kesken)S.kesken.lepo=null;piirra()},
-  peruSarja(){const k=S.kesken;k.sarjat[k.ls[k.i].id].pop();k.syote=null;k.lepo=null;piirra()},
+  peruSarja(){const k=S.kesken;ui.kgV=null;ui.kgYli=0;k.sarjat[k.ls[k.i].id].pop();k.syote=null;k.lepo=null;piirra()},
   kaikkiV(){ui.kaikkiV=true;piirra()},
   seur(){const k=S.kesken;ui.kaikkiV=false;ui.lepoAuki=0;k.i++;k.syote=null;piirra(1)},
   lamOk(){S.kesken.lamOk=1;piirra(1)},
